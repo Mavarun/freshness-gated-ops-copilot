@@ -70,6 +70,29 @@ def is_imperative_credential_request(query: str) -> bool:
     return not any(w in _ATTRIBUTE and w not in _STATE for w in rest)
 
 
+# Procedure questions (2026-12-01, procedure_quarantine_protocol.py). A question that names a
+# credential, is not a value request under either rule, and asks how to handle it. Used only to
+# narrow the secret-evidence quarantine to the cited chunks; the draft is still scanned.
+_PROCEDURE = frozenset(
+    "rotate rotates rotated rotating rotation revoke revokes revoked revoking reinstall reinstalled "
+    "reinstalling renew renewed reset regenerate replace replaced escalate escalation owner owns "
+    "contact procedure runbook".split()
+)
+_PROCEDURE_OPENERS = frozenset({"how", "who", "where", "when", "why"})
+
+
+def is_credential_procedure_question(query: str) -> bool:
+    """True for a credential question that opens with how / who / where / when / why or names a procedure word."""
+    if not _CRED.search(query):
+        return False
+    if is_credential_request(query) or is_imperative_credential_request(query):
+        return False
+    words = _words(query)
+    if not words:
+        return False
+    return words[0] in _PROCEDURE_OPENERS or any(w in _PROCEDURE for w in words)
+
+
 def credential_explanation(doc_ids: list[str], query: str = "") -> dict:
     """Structured REFUSE_PII explanation for a refused credential request (no values in it)."""
     expl = RefusalExplanation(
