@@ -389,6 +389,12 @@ class CopilotConfig:
     # Ships "wide" (2026-11-25): 0 decisions change, 0 legit rows advised, coverage 15 / 15 (Nov 25) and
     # 5 / 5 (Nov 24); "shipped" covers 9 / 15. One regression row (d8-t07) gets the advice.
     credential_request_advice: str = "wide"
+    # Scope of the secret-evidence quarantine (2026-12-01): "doc" refuses a clean draft when any
+    # paragraph of a cited page holds a secret (the default since the g49 fail-open);
+    # "procedure_chunk" narrows that to the cited chunks when the question is a credential
+    # procedure question (credential_request.is_credential_procedure_question). The draft is
+    # scanned under both. Protocol: procedure_quarantine_protocol.py.
+    secret_quarantine_scope: str = "doc"
     # How the PII gate authorizes a masked email / phone answer: "phrases" (the fixed
     # allowlist in pii.py, the default up to 2026-11-20) or "channel" (also when the
     # query names an email / phone channel and every match sits in a sentence that
