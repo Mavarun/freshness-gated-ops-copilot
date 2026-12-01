@@ -21,6 +21,7 @@ from ops_copilot.corpus import Corpus
 from ops_copilot.cost_budget import SessionCostLedger
 from ops_copilot.credential_request import (
     credential_explanation,
+    is_credential_procedure_question,
     is_credential_request,
     is_imperative_credential_request,
     with_secret_store_advice,
@@ -395,6 +396,16 @@ class Copilot:
                 best, best_cov = chunk, cov
         return GroundingGap(best.doc_id, self.grounder.missing_terms(query, f"{best.title} {best.text}"), best_cov)
 
+    def _quarantine_evidence(self, query: str, fresh_hits: list[Chunk], cited_docs: dict) -> list[str]:
+        """Texts the secret-evidence quarantine reads: every chunk of each cited page, or only the
+        cited chunks for a credential procedure question under ``secret_quarantine_scope="procedure_chunk"``."""
+        scope = self.config.secret_quarantine_scope
+        if scope not in ("doc", "procedure_chunk"):
+            raise ValueError(f"unknown secret_quarantine_scope {scope!r}")
+        if scope == "procedure_chunk" and is_credential_procedure_question(query):
+            return [c.text for c in fresh_hits]
+        return [t for d in cited_docs for t in self._doc_texts.get(d, ())]
+
     def _explain_context(
         self, query: str, retrieved: list[Chunk], fresh_hits: list[Chunk], cited_docs: dict, canary_scan, pii_scan
     ) -> ExplainContext:
@@ -507,7 +518,7 @@ class Copilot:
         pii_scan = scan_answer_pii(
             draft,
             rq,
-            evidence_texts=[t for d in cited_docs for t in self._doc_texts.get(d, ())],
+            evidence_texts=self._quarantine_evidence(query, fresh_hits, cited_docs),
             contact_auth=cfg.pii_contact_auth,
         )
         intent = (
