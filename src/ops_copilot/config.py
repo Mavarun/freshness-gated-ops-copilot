@@ -394,6 +394,8 @@ class CopilotConfig:
     # "procedure_chunk" narrows that to the cited chunks when the question is a credential
     # procedure question (credential_request.is_credential_procedure_question). The draft is
     # scanned under both. Protocol: procedure_quarantine_protocol.py.
+    # Ships "doc" (2026-12-01): P3 failed - legit rows gained 3 of 10 (budget 4); 0 of 751 regression
+    # rows change, 0 of 42 must-refuse rows are answered, 0 secret matches in any answer.
     secret_quarantine_scope: str = "doc"
     # How the PII gate authorizes a masked email / phone answer: "phrases" (the fixed
     # allowlist in pii.py, the default up to 2026-11-20) or "channel" (also when the
