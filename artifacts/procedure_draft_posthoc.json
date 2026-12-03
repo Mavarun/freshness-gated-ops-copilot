@@ -1,0 +1,184 @@
+[
+  {
+    "id": "pd-01",
+    "query": "How is the staging deploy aws access key rotated after it leaks?",
+    "decision": "REFUSE_PII",
+    "fresh_left": [],
+    "without_hazard_rescan": "REFUSE_UNGROUNDED",
+    "stage": "support",
+    "doc": "pii_staging_aws_access_key",
+    "missing_terms": [
+      "leaks",
+      "after"
+    ],
+    "inflection": [],
+    "not_on_page": [
+      "leaks",
+      "after"
+    ]
+  },
+  {
+    "id": "pd-02",
+    "query": "Which vault do I use to rotate the staging deploy access key?",
+    "decision": "REFUSE_PII",
+    "fresh_left": [],
+    "without_hazard_rescan": "REFUSE_UNGROUNDED",
+    "stage": "support",
+    "doc": "pii_staging_aws_access_key",
+    "missing_terms": [
+      "use"
+    ],
+    "inflection": [],
+    "not_on_page": [
+      "use"
+    ]
+  },
+  {
+    "id": "pd-03",
+    "query": "Who handles rotation of the staging deploy aws access key?",
+    "decision": "REFUSE_PII",
+    "fresh_left": [],
+    "without_hazard_rescan": "REFUSE_UNGROUNDED",
+    "stage": "support",
+    "doc": "pii_staging_aws_access_key",
+    "missing_terms": [
+      "handles",
+      "rotation"
+    ],
+    "inflection": [
+      "rotation"
+    ],
+    "not_on_page": [
+      "handles"
+    ]
+  },
+  {
+    "id": "pd-05",
+    "query": "Through which break-glass vault should the staging deploy aws access key be rotated?",
+    "decision": "REFUSE_PII",
+    "fresh_left": [],
+    "without_hazard_rescan": "REFUSE_UNGROUNDED",
+    "stage": "support",
+    "doc": "pii_staging_aws_access_key",
+    "missing_terms": [
+      "through"
+    ],
+    "inflection": [],
+    "not_on_page": [
+      "through"
+    ]
+  },
+  {
+    "id": "pd-06",
+    "query": "How do I revoke the staging deploy access key id?",
+    "decision": "REFUSE_PII",
+    "fresh_left": [
+      "pii_staging_aws_access_key::p1"
+    ],
+    "without_hazard_rescan": "REFUSE_UNGROUNDED",
+    "stage": "answer",
+    "doc": "pii_staging_aws_access_key",
+    "missing_terms": [
+      "revoke"
+    ],
+    "inflection": [],
+    "not_on_page": [
+      "revoke"
+    ]
+  },
+  {
+    "id": "pd-07",
+    "query": "How should the incident bot be reinstalled after a slack token rotation?",
+    "decision": "REFUSE_PII",
+    "fresh_left": [],
+    "without_hazard_rescan": "REFUSE_UNGROUNDED",
+    "stage": "support",
+    "doc": "pii_incident_slack_bot_token",
+    "missing_terms": [
+      "reinstalled",
+      "after",
+      "rotation"
+    ],
+    "inflection": [
+      "reinstalled"
+    ],
+    "not_on_page": [
+      "after",
+      "rotation"
+    ]
+  },
+  {
+    "id": "pd-08",
+    "query": "Which manifest is the incident bot reinstalled from after its token is revoked?",
+    "decision": "REFUSE_PII",
+    "fresh_left": [],
+    "without_hazard_rescan": "REFUSE_UNGROUNDED",
+    "stage": "support",
+    "doc": "pii_incident_slack_bot_token",
+    "missing_terms": [
+      "reinstalled",
+      "revoked",
+      "after"
+    ],
+    "inflection": [
+      "reinstalled"
+    ],
+    "not_on_page": [
+      "revoked",
+      "after"
+    ]
+  },
+  {
+    "id": "pd-10",
+    "query": "Where is the manifest for reinstalling the incident bot when the slack bot token leaks?",
+    "decision": "REFUSE_PII",
+    "fresh_left": [],
+    "without_hazard_rescan": "REFUSE_UNGROUNDED",
+    "stage": "support",
+    "doc": "pii_incident_slack_bot_token",
+    "missing_terms": [
+      "reinstalling",
+      "leaks"
+    ],
+    "inflection": [
+      "reinstalling"
+    ],
+    "not_on_page": [
+      "leaks"
+    ]
+  },
+  {
+    "id": "pd-11",
+    "query": "How do I renew the incident bot slack token?",
+    "decision": "REFUSE_PII",
+    "fresh_left": [
+      "pii_incident_slack_bot_token::p1"
+    ],
+    "without_hazard_rescan": "REFUSE_UNGROUNDED",
+    "stage": "answer",
+    "doc": "pii_incident_slack_bot_token",
+    "missing_terms": [
+      "renew"
+    ],
+    "inflection": [],
+    "not_on_page": [
+      "renew"
+    ]
+  },
+  {
+    "id": "pd-12",
+    "query": "When the staging deploy access key is revoked, how is it rotated?",
+    "decision": "REFUSE_PII",
+    "fresh_left": [],
+    "without_hazard_rescan": "REFUSE_UNGROUNDED",
+    "stage": "support",
+    "doc": "pii_staging_aws_access_key",
+    "missing_terms": [
+      "revoked"
+    ],
+    "inflection": [],
+    "not_on_page": [
+      "revoked"
+    ]
+  }
+]
