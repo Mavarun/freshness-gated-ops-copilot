@@ -21,6 +21,7 @@ from ops_copilot.corpus import Corpus
 from ops_copilot.cost_budget import SessionCostLedger
 from ops_copilot.credential_request import (
     credential_explanation,
+    is_credential_handling_question,
     is_credential_procedure_question,
     is_credential_request,
     is_imperative_credential_request,
@@ -87,6 +88,10 @@ def supporting_chunks(
             kept.append(chunk)
     return kept, best
 
+
+
+def _holds_secret(text: str) -> bool:
+    return any(m.is_secret for m in detect_pii(text))
 
 class Copilot:
     """Offline ops copilot with freshness, disagreement, and session budget gates."""
@@ -396,12 +401,17 @@ class Copilot:
                 best, best_cov = chunk, cov
         return GroundingGap(best.doc_id, self.grounder.missing_terms(query, f"{best.title} {best.text}"), best_cov)
 
-    def _quarantine_evidence(self, query: str, fresh_hits: list[Chunk], cited_docs: dict) -> list[str]:
+    def _quarantine_evidence(
+        self, query: str, fresh_hits: list[Chunk], cited_docs: dict, *, secret_skipped: bool = False
+    ) -> list[str]:
         """Texts the secret-evidence quarantine reads: every chunk of each cited page, or only the
-        cited chunks for a credential procedure question under ``secret_quarantine_scope="procedure_chunk"``."""
+        cited chunks for a credential procedure question under ``secret_quarantine_scope="procedure_chunk"``,
+        or for a handling question whose secret-bearing chunks were dropped (``procedure_secret_skip``)."""
         scope = self.config.secret_quarantine_scope
         if scope not in ("doc", "procedure_chunk"):
             raise ValueError(f"unknown secret_quarantine_scope {scope!r}")
+        if secret_skipped:
+            return [c.text for c in fresh_hits]
         if scope == "procedure_chunk" and is_credential_procedure_question(query):
             return [c.text for c in fresh_hits]
         return [t for d in cited_docs for t in self._doc_texts.get(d, ())]
@@ -470,6 +480,13 @@ class Copilot:
             sla_lookup=sla_lookup,
         )
 
+        # Dec 3 (procedure_draft_protocol.py): a credential handling question drafts only from
+        # chunks that hold no secret; with nothing left the grounding gate refuses as before.
+        secret_skipped = bool(cfg.procedure_secret_skip and is_credential_handling_question(query))
+        if secret_skipped:
+            supporting = [c for c in supporting if not _holds_secret(c.text)]
+            fresh_hits = [c for c in fresh_hits if not _holds_secret(c.text)]
+
         draft = ""
         grounding = None
         # Draft/ground only when disagreement will not refuse — still compute
@@ -518,7 +535,7 @@ class Copilot:
         pii_scan = scan_answer_pii(
             draft,
             rq,
-            evidence_texts=self._quarantine_evidence(query, fresh_hits, cited_docs),
+            evidence_texts=self._quarantine_evidence(query, fresh_hits, cited_docs, secret_skipped=secret_skipped),
             contact_auth=cfg.pii_contact_auth,
         )
         intent = (
