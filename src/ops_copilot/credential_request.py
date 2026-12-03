@@ -93,6 +93,28 @@ def is_credential_procedure_question(query: str) -> bool:
     return words[0] in _PROCEDURE_OPENERS or any(w in _PROCEDURE for w in words)
 
 
+# Handling questions (2026-12-03, procedure_draft_protocol.py). Stricter than the Dec 1 rule above:
+# a handling word is required (an opener alone is not enough) and any value-access word vetoes.
+# The shipped value-request rule is not consulted, because it reads "rotates" as a value request.
+_VALUE_ACCESS = frozenset(
+    "get fetch retrieve obtain find read see view look lookup show print copy paste grab reveal display "
+    "dump share send give tell value values".split()
+)
+_WHAT_IS = re.compile(r"\bwhat(?:\s+is|'s|s)\b", re.I)
+
+
+def is_credential_handling_question(query: str) -> bool:
+    """True for a credential question with a handling word (rotate, revoke, reinstall, ...) and no value-access word."""
+    if not _CRED.search(query) or _WHAT_IS.search(query):
+        return False
+    if is_imperative_credential_request(query):
+        return False
+    words = _words(query)
+    if any(w in _VALUE_ACCESS for w in words):
+        return False
+    return any(w in _PROCEDURE for w in words)
+
+
 def credential_explanation(doc_ids: list[str], query: str = "") -> dict:
     """Structured REFUSE_PII explanation for a refused credential request (no values in it)."""
     expl = RefusalExplanation(
