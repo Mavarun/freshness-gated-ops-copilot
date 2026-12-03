@@ -397,6 +397,11 @@ class CopilotConfig:
     # Ships "doc" (2026-12-01): P3 failed - legit rows gained 3 of 10 (budget 4); 0 of 751 regression
     # rows change, 0 of 42 must-refuse rows are answered, 0 secret matches in any answer.
     secret_quarantine_scope: str = "doc"
+    # Secret-skipping draft for credential handling questions (2026-12-03): when on and the
+    # question passes credential_request.is_credential_handling_question, retrieved chunks that
+    # hold a secret are dropped from the evidence before drafting and the quarantine reads only
+    # the chunks left. Every other query keeps the scope above. Protocol: procedure_draft_protocol.py.
+    procedure_secret_skip: bool = False
     # How the PII gate authorizes a masked email / phone answer: "phrases" (the fixed
     # allowlist in pii.py, the default up to 2026-11-20) or "channel" (also when the
     # query names an email / phone channel and every match sits in a sentence that
