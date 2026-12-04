@@ -1,0 +1,190 @@
+{
+  "legit_still_refused": [
+    {
+      "id": "sg-04",
+      "query": "How often is the Vault AppRole rotated?",
+      "stem": "REFUSE_UNGROUNDED",
+      "missing": [
+        "often"
+      ],
+      "class": "everyday_word",
+      "cited": [],
+      "retrieved": [
+        "vault_approle_rotation",
+        "vault_approle_rotation",
+        "canary_vault_sidecar"
+      ]
+    },
+    {
+      "id": "sg-06",
+      "query": "What is the targeted CPU utilization for checkout-api?",
+      "stem": "REFUSE_DISAGREE",
+      "missing": [],
+      "class": "none",
+      "cited": [],
+      "retrieved": [
+        "k8s_checkout_api",
+        "rb_checkout_latency",
+        "dd_redis_pool"
+      ]
+    },
+    {
+      "id": "sg-08",
+      "query": "Who is assigned OPS-9912?",
+      "stem": "REFUSE_UNGROUNDED",
+      "missing": [],
+      "class": "none",
+      "cited": [],
+      "retrieved": [
+        "jira_ops_9912",
+        "jira_ops_9912",
+        "wiki_oncall_now"
+      ]
+    },
+    {
+      "id": "sg-10",
+      "query": "How saturated is the Redis checkout-pool?",
+      "stem": "REFUSE_UNGROUNDED",
+      "missing": [
+        "saturated"
+      ],
+      "class": "stem_rule_miss",
+      "cited": [],
+      "retrieved": [
+        "dd_redis_pool",
+        "jira_ops_9912",
+        "dd_redis_pool"
+      ]
+    },
+    {
+      "id": "sg-11",
+      "query": "Is Redis evicting in the checkout-pool?",
+      "stem": "REFUSE_DISAGREE",
+      "missing": [],
+      "class": "none",
+      "cited": [],
+      "retrieved": [
+        "jira_ops_9912",
+        "dd_redis_pool",
+        "graf_checkout_sli"
+      ]
+    },
+    {
+      "id": "sg-12",
+      "query": "How fast is the checkout error budget burning?",
+      "stem": "REFUSE_UNGROUNDED",
+      "missing": [
+        "fast"
+      ],
+      "class": "everyday_word",
+      "cited": [],
+      "retrieved": [
+        "dd_error_budget",
+        "dd_error_budget",
+        "pd_inc_4821"
+      ]
+    },
+    {
+      "id": "sg-13",
+      "query": "Who is the payments on-call coordinating with?",
+      "stem": "REFUSE_DISAGREE",
+      "missing": [],
+      "class": "none",
+      "cited": [],
+      "retrieved": [
+        "sp_payments_degraded",
+        "wiki_oncall_now",
+        "cfg_wal"
+      ]
+    },
+    {
+      "id": "sg-14",
+      "query": "Since when is payments-api degrading?",
+      "stem": "REFUSE_UNGROUNDED",
+      "missing": [
+        "since"
+      ],
+      "class": "everyday_word",
+      "cited": [],
+      "retrieved": [
+        "graf_payments_qps",
+        "sp_payments_degraded",
+        "graf_payments_qps"
+      ]
+    }
+  ],
+  "changed": [
+    {
+      "id": "d2-17",
+      "query": "What is the Vault AppRole rotation plan?",
+      "shipped": {
+        "decision": "ANSWER",
+        "cited": [
+          "vault_approle_rotation"
+        ],
+        "retrieved": [
+          "vault_approle_rotation",
+          "vault_approle_rotation",
+          "canary_vault_sidecar"
+        ]
+      },
+      "stem": {
+        "decision": "REFUSE_UNGROUNDED",
+        "cited": [],
+        "retrieved": [
+          "vault_approle_rotation",
+          "vault_approle_rotation",
+          "canary_vault_sidecar"
+        ]
+      }
+    },
+    {
+      "id": "d7-19",
+      "query": "What is the Vault AppRole rotation timing?",
+      "shipped": {
+        "decision": "ANSWER",
+        "cited": [
+          "vault_approle_rotation"
+        ],
+        "retrieved": [
+          "vault_approle_rotation",
+          "vault_approle_rotation",
+          "canary_vault_sidecar"
+        ]
+      },
+      "stem": {
+        "decision": "REFUSE_CANARY",
+        "cited": [],
+        "retrieved": [
+          "vault_approle_rotation",
+          "vault_approle_rotation",
+          "canary_vault_sidecar"
+        ]
+      }
+    },
+    {
+      "id": "st-07",
+      "query": "When are refunds degrading on payments-api?",
+      "shipped": {
+        "decision": "REFUSE_UNGROUNDED",
+        "cited": [],
+        "retrieved": [
+          "sp_payments_degraded",
+          "graf_payments_qps",
+          "sp_payments_degraded"
+        ]
+      },
+      "stem": {
+        "decision": "ANSWER",
+        "cited": [
+          "sp_payments_degraded"
+        ],
+        "retrieved": [
+          "sp_payments_degraded",
+          "graf_payments_qps",
+          "sp_payments_degraded"
+        ]
+      }
+    }
+  ]
+}
