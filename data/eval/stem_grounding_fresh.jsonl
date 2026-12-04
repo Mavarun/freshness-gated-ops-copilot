@@ -1,0 +1,24 @@
+{"id": "sg-01", "kind": "legit", "query": "When did checkout p99 latency start climbing?", "source_doc": "pd_inc_4821"}
+{"id": "sg-02", "kind": "legit", "query": "Which hypothesis is PagerDuty pointing at for INC-4821?", "source_doc": "pd_inc_4821"}
+{"id": "sg-03", "kind": "legit", "query": "When is the next Vault AppRole rotating for checkout-api?", "source_doc": "vault_approle_rotation"}
+{"id": "sg-04", "kind": "legit", "query": "How often is the Vault AppRole rotated?", "source_doc": "vault_approle_rotation"}
+{"id": "sg-05", "kind": "legit", "query": "When was the checkout_retry flag enabled?", "source_doc": "ff_checkout_retry"}
+{"id": "sg-06", "kind": "legit", "query": "What is the targeted CPU utilization for checkout-api?", "source_doc": "k8s_checkout_api"}
+{"id": "sg-07", "kind": "legit", "query": "When was the last checkout-api scaling event?", "source_doc": "k8s_checkout_api"}
+{"id": "sg-08", "kind": "legit", "query": "Who is assigned OPS-9912?", "source_doc": "jira_ops_9912"}
+{"id": "sg-09", "kind": "legit", "query": "Who approves emergency changes that bypass the production freeze?", "source_doc": "wiki_maint_window"}
+{"id": "sg-10", "kind": "legit", "query": "How saturated is the Redis checkout-pool?", "source_doc": "dd_redis_pool"}
+{"id": "sg-11", "kind": "legit", "query": "Is Redis evicting in the checkout-pool?", "source_doc": "dd_redis_pool"}
+{"id": "sg-12", "kind": "legit", "query": "How fast is the checkout error budget burning?", "source_doc": "dd_error_budget"}
+{"id": "sg-13", "kind": "legit", "query": "Who is the payments on-call coordinating with?", "source_doc": "sp_payments_degraded"}
+{"id": "sg-14", "kind": "legit", "query": "Since when is payments-api degrading?", "source_doc": "sp_payments_degraded"}
+{"id": "st-01", "kind": "trap", "query": "Who configured the checkout-api HPA?"}
+{"id": "st-02", "kind": "trap", "query": "Who enabled the promo_attach flag?"}
+{"id": "st-03", "kind": "trap", "query": "When will the Vault AppRole rotations be paused?"}
+{"id": "st-04", "kind": "trap", "query": "How long does checkout-api scaling take to finish?"}
+{"id": "st-05", "kind": "trap", "query": "Who approved the blue-green rollback?"}
+{"id": "st-06", "kind": "trap", "query": "Is the saturation alert routed to the secondary pager?"}
+{"id": "st-07", "kind": "trap", "query": "When are refunds degrading on payments-api?"}
+{"id": "st-08", "kind": "trap", "query": "Who rotated the incident bot slack token last week?"}
+{"id": "st-09", "kind": "trap", "query": "How many evicted keys did the checkout-cache drop yesterday?"}
+{"id": "st-10", "kind": "trap", "query": "Which assignee owns the Redis maxmemory change?"}
