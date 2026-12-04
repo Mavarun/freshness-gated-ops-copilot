@@ -326,6 +326,7 @@ class Copilot:
             nonkey_rule=self.config.grounding_nonkey_rule,
             nonkey_idf_quantile=self.config.grounding_nonkey_idf_quantile,
             nonkey_parts=self.config.grounding_nonkey_parts,
+            stem=self.config.grounding_stem,
             gloss_sense=(
                 self.gloss_sense
                 if self.config.use_gloss_sense_backoff and self.config.gloss_sense_grounding

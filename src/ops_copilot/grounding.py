@@ -121,6 +121,7 @@ from ops_copilot.text import (
     is_identifier,
     match_tokens,
     normalize_text,
+    stem_forms,
 )
 from ops_copilot.types import Chunk, GroundingResult
 from ops_copilot.tag_synonyms import TagSynonymBackoff
@@ -293,6 +294,7 @@ class Grounder:
         nonkey_rule: str = "off",
         nonkey_idf_quantile: float = 0.5,
         nonkey_parts: str = "off",
+        stem: bool = False,
     ) -> None:
         tokenized = [content_tokens(text) for text in corpus_texts]
         self.idf = idf_map(tokenized)
@@ -303,6 +305,9 @@ class Grounder:
         if nonkey_parts not in NONKEY_PARTS:
             raise ValueError(f"nonkey_parts must be one of {NONKEY_PARTS}, got {nonkey_parts!r}")
         self.nonkey_parts = nonkey_parts
+        # Stem-aware support (Dec 4, off; stem_grounding_protocol.py): every term and every
+        # evidence form also carries its light stem, so "rotated" is supported by "Rotate".
+        self.stem = bool(stem)
         self.nonkey_min_idf = _quantile(sorted(self.idf.values()), float(nonkey_idf_quantile))
         self.n_docs = max(len(tokenized), 1)
         self.oov_idf = math.log(self.n_docs + 1.0) + 1.0
@@ -371,6 +376,13 @@ class Grounder:
         return frozenset(alts)
 
     def _term(self, tok: str) -> QueryTerm | None:
+        """Classify one content token; with ``stem`` on, its alternatives also carry their stems."""
+        term = self._term_plain(tok)
+        if term is None or not self.stem or term.kind == "identifier":
+            return term
+        return QueryTerm(term.token, term.kind, term.weight, term.alts | frozenset(stem_forms(term.alts)))
+
+    def _term_plain(self, tok: str) -> QueryTerm | None:
         """Classify one content token; ``None`` means non-salient (typo'd filler)."""
         if is_identifier(tok):
             return QueryTerm(tok, "identifier", self._weight(tok), self._alts(tok))
@@ -471,6 +483,8 @@ class Grounder:
         forms = match_tokens(content_tokens(evidence))
         if self.synonyms:
             forms |= {v for tok in list(forms) for v in hyphen_variants(tok)}
+        if self.stem:
+            forms |= stem_forms(list(forms))
         return forms
 
     def terms(self, query: str) -> list[QueryTerm]:
