@@ -356,6 +356,9 @@ class CopilotConfig:
     # Stem-aware key-term support (off): query terms and evidence forms also carry a light
     # suffix-stripped stem (text.light_stem), so "rotated" / "rotation" meet "Rotate".
     # Protocol: stem_grounding_protocol.py (pre-registered 2026-12-04, before this knob).
+    # Ships False (2026-12-04): all three checks failed - G1 2 of 751 regression rows break
+    # (d2-17, d7-19), G2 3 of 68 must-refuse rows answered (st-07 new; st-01 / st-02 already
+    # answered by the shipped arm), G3 2 of 10 refused fresh legit rows gained (needed 5).
     grounding_stem: bool = False
     # Canary / PII scan on ungrounded refusals (off). Grounding refuses before the
     # canary and PII gates see a draft, so since the Nov 17 non-key ship a page with a
