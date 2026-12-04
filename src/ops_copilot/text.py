@@ -287,6 +287,39 @@ def fold_token(token: str) -> str:
     return token
 
 
+STEM_PREFIX = "~stem:"
+
+
+def light_stem(token: str) -> str | None:
+    """Light suffix-stripping stem (Dec 4 protocol, ``stem_grounding_protocol``), or ``None``.
+
+    Only non-identifier alphabetic tokens of at least ``MIN_TOKEN`` characters get a stem: one
+    suffix is stripped (longest first), then a trailing ``e``, then a final double consonant is
+    undoubled (not l / s / z); a step is kept only if at least ``MIN_STEM`` characters remain.
+    The result carries ``STEM_PREFIX`` so it can never equal a real token:
+    rotation / rotate / rotated -> ``~stem:rotat``; enablement / enabled -> ``~stem:enabl``.
+    """
+    from ops_copilot.stem_grounding_protocol import MIN_STEM, MIN_TOKEN, SUFFIXES
+
+    if len(token) < MIN_TOKEN or not token.isalpha() or is_identifier(token):
+        return None
+    stem = token
+    for suf in sorted(SUFFIXES, key=len, reverse=True):
+        if stem.endswith(suf) and len(stem) - len(suf) >= MIN_STEM:
+            stem = stem[: -len(suf)]
+            break
+    if stem.endswith("e") and len(stem) - 1 >= MIN_STEM:
+        stem = stem[:-1]
+    if len(stem) - 1 >= MIN_STEM and stem[-1] == stem[-2] and stem[-1] not in "aeiouylsz":
+        stem = stem[:-1]
+    return STEM_PREFIX + stem
+
+
+def stem_forms(tokens) -> set[str]:
+    """The stems of ``tokens`` that have one (see ``light_stem``)."""
+    return {st for tok in tokens if (st := light_stem(tok)) is not None}
+
+
 def match_tokens(tokens: list[str]) -> set[str]:
     """Token set plus one-step plural/singular variants for overlap checks."""
     out: set[str] = set(tokens)
