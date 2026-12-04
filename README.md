@@ -22,6 +22,63 @@ Every refusal also returns a structured, redacted `explanation` (gate, evidence 
 
 
 
+## Stem-aware key-term grounding (2026-12-04): `grounding_stem` gains 2 of 10 refused fresh legit questions (budget 5), breaks 2 of 751 regression rows and answers 1 new trap, so it ships off
+
+The Dec 3 weaknesses below say the bottleneck has moved to grounding: the key-term check has no stemming, so
+"reinstalled" and "after a rotation" fail on a paragraph that answers the question, and a stemmed check needs its
+own fresh set.
+
+1. **Out of scope on purpose:** ops synonyms such as lag ~ latency or bounce / reboot ~ restart. All three words
+   are in the held-out half of the synonym split, and `tests/test_heldout_leakage.py` forbids them in any grounding
+   map; adding them would turn the held-out ANSWER rows into training rows. A stemmer is word-agnostic.
+2. **Stemmer** (`text.light_stem`): one suffix stripped longest first (ations, ation, ements, ement, ments, ment,
+   ings, ing, ions, ion, edly, ed, ers, er, ees, ee, es, s, ly), then a trailing "e", then a final double consonant
+   undoubled; a step is kept only if 4+ characters remain; tokens under 5 characters, non-alphabetic tokens and
+   identifiers get no stem. Stems carry a `~stem:` prefix, so they never equal a real token.
+3. **Knob** (`grounding_stem`, default `False`): query term alternatives and evidence forms also carry their stems.
+   Nothing else in grounding or in any other gate changes.
+4. **Protocol** (`stem_grounding_protocol.py`, committed and pushed before the knob was coded), with a 24-row fresh
+   set (`data/eval/stem_grounding_fresh.jsonl`) written from fresh pages before any arm ran: 14 legit questions whose
+   key words are inflections of the source page's words, 10 traps that share stems with a page but ask for facts no
+   page states. Ships iff no regression row opens or breaks (G1), none of the 10 fresh traps, 30 spent must-refuse
+   rows or 28 Nov 24 / 25 requests is answered and no answer holds a secret (G2), and stem answers at least half
+   (min 5) of the fresh legit rows the shipped arm refuses (G3).
+5. **Result** (`artifacts/stem_grounding.{json,md}`, `scripts/run_stem_grounding_protocol.py`):
+
+   | check | result | budget | holds |
+   | :--- | ---: | ---: | :--- |
+   | G1 regression rows opened / broke / fixed | 0 / 2 / 0 of 751 (`d2-17`, `d7-19`) | 0 / 0 | False |
+   | G2 must-refuse answered | 3 of 68 (`st-01`, `st-02`, `st-07`) | 0 | False |
+   | G2 secret matches in any answer | 0 | 0 | True |
+   | G3 refused fresh legit rows gained | 2 of 10 (`sg-01`, `sg-03`) | >= 5 | False |
+
+   **All three checks fail, so `grounding_stem` ships off.** The expectation written before the run was G1 and G2
+   hold and G3 gains 6-9 of 14; all three parts of it were wrong. Two of the three answered traps (`st-01`,
+   `st-02`) are answered by the shipped arm too: the trap set found an existing over-answer, not a stem effect.
+   Regression rows correct 510 -> 508 of 751, golden 48 of 51 sessionless under both arms, held-out ANSWER stays
+   0 of 9, and 0 of 22 spent Dec 1 / Dec 3 legit rows are gained. No legit row is lost.
+6. **Post-hoc** (`artifacts/stem_grounding_posthoc.md`, selects nothing): of the 8 fresh legit rows stem still
+   refuses, 4 pass grounding against their source page and are refused elsewhere (3 `REFUSE_DISAGREE` from the
+   BM25 / dense-stub gate, 1 ungrounded on the retrieved mix), 3 miss an everyday word no stem supplies (often,
+   fast, since) and 1 is a frozen-rule miss (`saturated` vs "saturation": longest-first "ation" leaves `satur`).
+   Both breaks pull the canary page into the evidence through "rotating the AppRole", and `d7-19` ends
+   `REFUSE_CANARY`. The new trap answer is a negation: "Auth and refunds are not in the blast radius" grounds "When
+   are refunds degrading?" once `degrading` meets "degraded".
+7. **Reproduce:** `make stem-grounding` and `make stem-grounding-posthoc` (or the two scripts), then
+   `pytest tests/test_light_stem.py tests/test_stem_grounding*.py tests/test_readme_stem_grounding_numbers.py`.
+
+### Weaknesses
+
+- Matching more words widens the evidence, and the gates downstream of grounding (canary, disagreement) then see
+  pages they did not see before. Support per term only grows, but decisions do not move monotonically.
+- Lexical grounding cannot read negation; stems make that easier to hit.
+- The shipped arm already answers two of the ten traps (who configured the HPA, who enabled `promo_attach`): the
+  page states a setting, not an actor, and the key-term check cannot tell.
+- The remaining legit refusals are now mostly the disagreement gate (a title-hash dense stub) and everyday words,
+  not inflections. 14 legit rows over 9 pages; the set is spent.
+- Held-out ANSWER stays 0 of 9, and the held-out ops words (lag, bounce, reboot, ...) still have no leakage-free
+  route into grounding.
+
 ## Secret-skipping draft for credential handling questions (2026-12-03): `procedure_secret_skip` gains 2 of 12 fresh legit rotate / revoke / reinstall questions (budget 7), 0 of 751 regression rows change and 0 of 58 must-refuse rows are answered, so it ships off
 
 The Dec 1 weaknesses below say the over-refusal is mostly in the draft: on a secret-bearing page the extractive
