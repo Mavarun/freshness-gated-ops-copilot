@@ -353,6 +353,10 @@ class CopilotConfig:
     # "joined"); no effect while grounding_nonkey_rule is "off". Protocol:
     # nonkey_parts_protocol.py; "hyphen" ships with the rule (Nov 17 confirm).
     grounding_nonkey_parts: str = "hyphen"
+    # Stem-aware key-term support (off): query terms and evidence forms also carry a light
+    # suffix-stripped stem (text.light_stem), so "rotated" / "rotation" meet "Rotate".
+    # Protocol: stem_grounding_protocol.py (pre-registered 2026-12-04, before this knob).
+    grounding_stem: bool = False
     # Canary / PII scan on ungrounded refusals (off). Grounding refuses before the
     # canary and PII gates see a draft, so since the Nov 17 non-key ship a page with a
     # planted canary or a secret can get the generic grounding refusal and advice.
