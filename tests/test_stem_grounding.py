@@ -31,3 +31,12 @@ def test_identifiers_stay_exact_under_stem():
     corpus = ["INC-4821 is open on checkout-api.", "INC-4822 is closed."]
     g = Grounder(corpus, stem=True)
     assert "inc-4821" in g.missing_terms("Is inc-4821 open?", corpus[1])
+
+
+def test_default_follows_the_dec04_verdict():
+    import json
+    from pathlib import Path
+
+    art = json.loads((Path(__file__).resolve().parents[1] / "artifacts" / "stem_grounding.json").read_text())
+    assert art["result"]["ships"] is False
+    assert CopilotConfig().grounding_stem is art["result"]["ships"]
