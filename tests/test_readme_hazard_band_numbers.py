@@ -16,8 +16,8 @@ def _section() -> str:
 
 def test_newest_first():
     heads = [h for h in (ROOT / "README.md").read_text(encoding="utf-8").splitlines() if h.startswith("## ")]
-    assert heads[5].startswith(HEAD) and heads[6].startswith("## Hazard scan floor and duplicate-question")
-    assert f"misfires {A['misfires']['all']} → {A['misfires']['floor']} on a 24-row fresh set" in heads[5]
+    assert heads[6].startswith(HEAD) and heads[7].startswith("## Hazard scan floor and duplicate-question")
+    assert f"misfires {A['misfires']['all']} → {A['misfires']['floor']} on a 24-row fresh set" in heads[6]
 
 
 def test_table_and_claims():
