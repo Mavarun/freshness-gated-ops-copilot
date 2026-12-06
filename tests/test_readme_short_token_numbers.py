@@ -44,3 +44,11 @@ def test_posthoc_numbers():
     assert f"so {POST['miss_reasons']['short_base62']['runs_below_floor']} of 300 have" in s
     assert (f"{POST['train_rate']:.3f} on the {POST['n_train_tokens']:,}-token train split and "
             f"{POST['test_rate']:.3f} on the {POST['n_test_tokens']}-token test split") in s
+
+
+def test_pipeline_numbers():
+    p = json.loads((ROOT / "artifacts" / "short_token_pipeline.json").read_text())
+    s = " ".join(_section().split())
+    assert f"fields on {p['fields_leak_shipped']} of {p['rows']} rows, and in the explanation on {p['explanation_leak_shipped']}" in s
+    assert f"field leaks fall to {p['fields_leak_short']} of {p['rows']}" in s
+    assert f"(it detects {p['detected']} of {p['rows']})" in s

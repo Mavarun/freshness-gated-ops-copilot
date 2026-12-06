@@ -1,0 +1,7 @@
+{
+  "rows": 45,
+  "detected": 25,
+  "fields_leak_shipped": 36,
+  "fields_leak_short": 16,
+  "explanation_leak_shipped": 27
+}

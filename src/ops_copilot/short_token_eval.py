@@ -107,3 +107,44 @@ def run(raw_dir: Path) -> dict[str, Any]:
     rec, repo, out, over = recall(), repo_text(), outside(raw_dir), over_redaction()
     return {"recall": rec, "repo_text": repo, "outside": out, "over_redaction": over,
             "result": decide(rec, repo, out, over)}
+
+
+# ---------------------------------------------------------------------------
+# Pipeline-level reading (reported, no call; written after the S1-S4 run). The detector-level run
+# above scores tokens; this one asks the copilot the section-6 explanation-eval templates with a
+# short secret pasted in and checks what reaches the trace. Fresh seed, 3 secrets per gated family.
+
+PIPELINE_SEED = 6061
+PIPELINE_PER_FAMILY = 3
+
+
+def _flat(o: Any) -> str:
+    if isinstance(o, str):
+        return o
+    if isinstance(o, dict):
+        return "\n".join(_flat(v) for v in o.values())
+    if isinstance(o, (list, tuple)):
+        return "\n".join(_flat(v) for v in o)
+    return ""
+
+
+def pipeline_probe() -> dict[str, Any]:
+    from ops_copilot.explain_eval import RANDOM_TOKEN_TEMPLATES
+    from ops_copilot.explain_redact import BOUNDARY_FIELDS, SHORT_PATTERNS, redact_boundary
+    from ops_copilot.pipeline import Copilot
+
+    bot = Copilot()
+    secrets = P.short_secrets(P.SHORT_FAMILIES, PIPELINE_PER_FAMILY, PIPELINE_SEED)
+    out = {"rows": 0, "detected": 0, "fields_leak_shipped": 0, "fields_leak_short": 0, "explanation_leak_shipped": 0}
+    for _, s in secrets:
+        hit = SHORT_RANDOM_TOKEN.is_random(s)
+        for tpl in RANDOM_TOKEN_TEMPLATES:
+            res = bot.ask(tpl.format(s=s))
+            shipped = res.boundary_dict()
+            short, _ = redact_boundary(res.as_dict(), query=res.query, patterns=SHORT_PATTERNS)
+            out["rows"] += 1
+            out["detected"] += hit
+            out["fields_leak_shipped"] += s in _flat({k: shipped.get(k) for k in BOUNDARY_FIELDS}).lower()
+            out["fields_leak_short"] += s in _flat({k: short.get(k) for k in BOUNDARY_FIELDS}).lower()
+            out["explanation_leak_shipped"] += s in _flat(shipped.get("explanation")).lower()
+    return out
