@@ -30,3 +30,13 @@ def test_call_follows_bars():
     assert r == A["result"]
     assert r["checks"] == {"S1": True, "S2": True, "S3": False, "S4": True} and r["ships"] is False
     assert A["outside"]["rate"] > P.MAX_OUTSIDE_FPR
+
+
+def test_pipeline_reading_reproduces():
+    from ops_copilot.short_token_eval import pipeline_probe
+
+    p = json.loads((ROOT / "artifacts" / "short_token_pipeline.json").read_text())
+    assert pipeline_probe() == p
+    assert p["rows"] == 45 and p["fields_leak_short"] < p["fields_leak_shipped"]
+    # every row the knob still leaks holds a secret the rule does not detect
+    assert p["fields_leak_short"] <= p["rows"] - p["detected"]

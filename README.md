@@ -58,6 +58,11 @@ the token in the trace.
    (`secp384r1`, `secp521r1`, `sles11sp4`), 2 durations and 1 hex fragment. The rule's rate is 0.045 on the
    1,012-token train split and 0.111 on the 117-token test split. No cell of a 4 x 4 grid of run floors and
    thresholds reaches recall >= 0.60 with a test rate <= 0.05.
+   Pipeline-level reading (`scripts/run_short_token_pipeline.py`, `artifacts/short_token_pipeline.json`, no call):
+   pasting fresh short secrets (seed 6061, 3 per family) into the five explanation-eval templates, the shipped
+   redaction leaves the secret in the trace's query / reason / write fields on 36 of 45 rows, and in the
+   explanation on 27. With the rule on, field leaks fall to 16 of 45; every one of those holds a secret the rule
+   does not detect (it detects 25 of 45).
 7. **Reproduce:** `make short-token short-token-posthoc RAW=/path/to/se_qa_raw` (S3 and the post-hoc need the
    pinned raw Stack Exchange pages), then `pytest tests/test_short_token*.py tests/test_short_random_token.py
    tests/test_readme_short_token_numbers.py`. S1, S2 and S4 re-run offline in CI.
@@ -76,6 +81,8 @@ the token in the trace.
   release tags and example hashes share the shape. The next step needs context, not a sharper score: a
   paste cue ("use", "my code is", a lone token at the end of a sentence), with its own fresh set.
 - Short tokens with symbols, and mixed-case tokens (queries are lower-cased first), are out of scope for the rule.
+- End to end, a pasted short secret reaches the trace on most probe rows today (fields 36 of 45, explanation 27 of
+  45). The pipeline reading re-redacts only the boundary fields with the rule; the explanation pass was not re-run.
 - Held-out ANSWER stays 0 of 9. Unknown ops words (lag, bounce, inbox, mailbox, telephone) and everyday
   paraphrases are untouched, and there is still no leak-free route into grounding for the held-out ops words.
 
