@@ -1,0 +1,131 @@
+{
+  "recall": {
+    "families": {
+      "short_lower_alnum": {
+        "n": 300,
+        "caught": 216,
+        "gated": true,
+        "missed_examples": [
+          "lkekgsj7",
+          "qlst157mcu",
+          "66krofo5",
+          "833460zq",
+          "8yrqgbcwonq"
+        ]
+      },
+      "short_hex": {
+        "n": 300,
+        "caught": 240,
+        "gated": true,
+        "missed_examples": [
+          "6556286dda",
+          "14196ea9286",
+          "250c71293",
+          "45a93176",
+          "962aab733"
+        ]
+      },
+      "short_base62": {
+        "n": 300,
+        "caught": 128,
+        "gated": true,
+        "missed_examples": [
+          "pv8burkip",
+          "fus8txuje",
+          "rodnu58hrev",
+          "axqbbejhy5x",
+          "ifuhhkl89w"
+        ]
+      },
+      "short_symbols": {
+        "n": 300,
+        "caught": 33,
+        "gated": false,
+        "missed_examples": [
+          "^pu%4a~#p",
+          "aheih+nay3",
+          "nvoem3axl",
+          "r3jbo=xi$",
+          "okilrb0jrmr"
+        ]
+      }
+    },
+    "pooled": 0.6489
+  },
+  "repo_text": {
+    "ops documents": {
+      "n_tokens_8_11": 255,
+      "n_shape": 0,
+      "flagged": []
+    },
+    "golden questions": {
+      "n_tokens_8_11": 57,
+      "n_shape": 0,
+      "flagged": []
+    },
+    "perturbed questions": {
+      "n_tokens_8_11": 255,
+      "n_shape": 0,
+      "flagged": []
+    },
+    "write-intent eval": {
+      "n_tokens_8_11": 22,
+      "n_shape": 0,
+      "flagged": []
+    },
+    "phrasal write eval": {
+      "n_tokens_8_11": 18,
+      "n_shape": 0,
+      "flagged": []
+    },
+    "fresh synonym set": {
+      "n_tokens_8_11": 37,
+      "n_shape": 0,
+      "flagged": []
+    }
+  },
+  "outside": {
+    "n_tokens": 117,
+    "n_flagged": 13,
+    "rate": 0.1111,
+    "flagged_distinct": [
+      "0b2qjxg7",
+      "0h09min0s",
+      "0h10min10s",
+      "18atcskd2w",
+      "1b2qjxd7",
+      "4b2qjxd7",
+      "d5d05cdb",
+      "secp384r1",
+      "secp521r1",
+      "sles11sp4"
+    ]
+  },
+  "over_redaction": {
+    "golden": {
+      "n": 51,
+      "changed": []
+    },
+    "perturbed": {
+      "n": 203,
+      "changed": []
+    },
+    "write-intent": {
+      "n": 48,
+      "changed": []
+    },
+    "phrasal write": {
+      "n": 39,
+      "changed": []
+    }
+  },
+  "result": {
+    "checks": {
+      "S1": true,
+      "S2": true,
+      "S3": false,
+      "S4": true
+    },
+    "ships": false
+  }
+}
