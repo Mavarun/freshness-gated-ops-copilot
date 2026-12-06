@@ -44,7 +44,7 @@ from typing import Any
 
 from ops_copilot.pii import EMAIL_RE, PHONE_RE
 from ops_copilot.passphrase import CUED_PASSPHRASE
-from ops_copilot.secret_entropy import RANDOM_TOKEN
+from ops_copilot.secret_entropy import RANDOM_TOKEN, SHORT_RANDOM_TOKEN
 from ops_copilot.text import STOPWORDS, tokenize
 
 CANARY_ANY_CASE_RE = re.compile(r"(?i)\bcnry-[a-z0-9]{6,}\b")
@@ -163,6 +163,13 @@ SENSITIVE_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("random_token", RANDOM_TOKEN),
 )
 
+# 8-11 character random tokens (``short_token_protocol``, 2026-12-06). Off until its protocol
+# runs; ``SHORT_PATTERNS`` is the pattern list with the detector on, used by the protocol run.
+RANDOM_TOKEN_SHORT = False
+SHORT_PATTERNS = SENSITIVE_PATTERNS + (("random_token_short", SHORT_RANDOM_TOKEN),)
+if RANDOM_TOKEN_SHORT:  # pragma: no cover - flipped only by a passing protocol run
+    SENSITIVE_PATTERNS = SHORT_PATTERNS
+
 # Earlier pattern sets, kept for the before / after measurements in
 # explain_eval: PR #15 had neither the disclosed-in-words pattern nor the
 # random-token detector; PR #16 had no random-token detector.
@@ -192,7 +199,7 @@ def find_sensitive(text: str, *, patterns=SENSITIVE_PATTERNS) -> list[tuple[str,
             # The random-token detector is a backstop: a span a shape pattern
             # already reported (a canary token, an AWS key id) is one secret,
             # not two.
-            if kind in ("random_token", "passphrase") and any(a < y and x < b for x, y in spans):
+            if kind in ("random_token", "random_token_short", "passphrase") and any(a < y and x < b for x, y in spans):
                 continue
             spans.append((a, b))
             out.append((kind, m.group(0)))

@@ -476,3 +476,39 @@ def calibrate_threshold(
         "n_positives": len(pos),
         "grid": rows,
     }
+
+
+# ---------------------------------------------------------------------------
+# short (8-11 character) random tokens: frozen rule of short_token_protocol (2026-12-06)
+
+
+class ShortRandomTokenDetector(RandomTokenDetector):
+    """Regex-like detector for 8-11 character letter+digit tokens with many runs and a high score.
+
+    The rule is frozen in ``short_token_protocol``: shape (``[a-z0-9]{8,11}`` with a letter and a
+    digit), no ``0x`` literal or resolution, at least ``MIN_RUNS`` letter / digit runs and at least
+    ``SHORT_THRESHOLD`` bits per character under the same character model. 12+ character tokens are
+    left to ``RandomTokenDetector``.
+    """
+
+    pattern = "<short random-token detector (8-11 chars)>"
+
+    def __init__(self, threshold: float | None = None, min_runs: int | None = None,
+                 model: CharTrigramModel | None = None):
+        from ops_copilot import short_token_protocol as P
+
+        super().__init__(P.SHORT_THRESHOLD if threshold is None else threshold, model)
+        self.min_runs = P.MIN_RUNS if min_runs is None else int(min_runs)
+
+    def is_random(self, token: str) -> bool:
+        from ops_copilot import short_token_protocol as P
+
+        t = token.lower()
+        if not P.SHAPE_RE.match(t) or P.EXCLUDE_RE.match(t):
+            return False
+        if P.letter_digit_runs(t) < self.min_runs:
+            return False
+        return self.model.bits_per_char(t) >= self.threshold
+
+
+SHORT_RANDOM_TOKEN = ShortRandomTokenDetector()
