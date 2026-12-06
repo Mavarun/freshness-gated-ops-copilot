@@ -163,8 +163,11 @@ SENSITIVE_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("random_token", RANDOM_TOKEN),
 )
 
-# 8-11 character random tokens (``short_token_protocol``, 2026-12-06). Off until its protocol
-# runs; ``SHORT_PATTERNS`` is the pattern list with the detector on, used by the protocol run.
+# 8-11 character random tokens (``short_token_protocol``, 2026-12-06). ``SHORT_PATTERNS`` is the
+# pattern list with the detector on, used by the protocol run.
+# Ships False (2026-12-06): S3 failed - 13 of 117 Stack Exchange test-split letter+digit 8-11
+# character tokens flagged (0.111, budget 0.05); S1 held (pooled recall 0.649 >= 0.60), S2 held
+# vacuously (repo text has no such token), S4 held (0 of 341 queries change).
 RANDOM_TOKEN_SHORT = False
 SHORT_PATTERNS = SENSITIVE_PATTERNS + (("random_token_short", SHORT_RANDOM_TOKEN),)
 if RANDOM_TOKEN_SHORT:  # pragma: no cover - flipped only by a passing protocol run

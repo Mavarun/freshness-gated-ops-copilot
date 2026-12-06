@@ -36,3 +36,12 @@ def test_no_double_count_with_long_detector():
     # 12+ characters stay with the shipped detector; the short one never sees them.
     tok = "q7xf2lpz9mkw3t"
     assert RANDOM_TOKEN.is_random(tok) and not SHORT_RANDOM_TOKEN.is_random(tok)
+
+
+def test_default_tied_to_committed_verdict():
+    import json
+    from pathlib import Path
+
+    a = json.loads((Path(__file__).resolve().parents[1] / "artifacts" / "short_token.json").read_text())
+    assert R.RANDOM_TOKEN_SHORT is a["result"]["ships"] is False
+    assert R.SENSITIVE_PATTERNS == R.SHORT_PATTERNS[:-1]
