@@ -1,0 +1,158 @@
+{
+  "miss_reasons": {
+    "short_lower_alnum": {
+      "runs_below_floor": 83,
+      "score_below_floor": 0,
+      "excluded_shape": 1,
+      "caught": 216
+    },
+    "short_hex": {
+      "runs_below_floor": 60,
+      "score_below_floor": 0,
+      "excluded_shape": 0,
+      "caught": 240
+    },
+    "short_base62": {
+      "runs_below_floor": 172,
+      "score_below_floor": 0,
+      "excluded_shape": 0,
+      "caught": 128
+    }
+  },
+  "flag_classes": {
+    "duration": 2,
+    "other (random-looking)": 6,
+    "hex-only (hash / id fragment)": 1,
+    "named standard / OS release": 4
+  },
+  "flag_class_of": {
+    "0b2qjxg7": "other (random-looking)",
+    "0h09min0s": "duration",
+    "0h10min10s": "duration",
+    "18atcskd2w": "other (random-looking)",
+    "1b2qjxd7": "other (random-looking)",
+    "4b2qjxd7": "other (random-looking)",
+    "d5d05cdb": "hex-only (hash / id fragment)",
+    "secp384r1": "named standard / OS release",
+    "secp521r1": "named standard / OS release",
+    "sles11sp4": "named standard / OS release"
+  },
+  "n_train_tokens": 1012,
+  "train_rate": 0.0455,
+  "n_test_tokens": 117,
+  "test_rate": 0.1111,
+  "grid": [
+    {
+      "min_runs": 3,
+      "threshold": 4.5,
+      "recall": 0.9367,
+      "train_rate": 0.2994,
+      "test_rate": 0.359
+    },
+    {
+      "min_runs": 3,
+      "threshold": 5.0,
+      "recall": 0.9344,
+      "train_rate": 0.1403,
+      "test_rate": 0.2051
+    },
+    {
+      "min_runs": 3,
+      "threshold": 5.5,
+      "recall": 0.92,
+      "train_rate": 0.0899,
+      "test_rate": 0.1538
+    },
+    {
+      "min_runs": 3,
+      "threshold": 6.0,
+      "recall": 0.7956,
+      "train_rate": 0.0395,
+      "test_rate": 0.0769
+    },
+    {
+      "min_runs": 4,
+      "threshold": 4.5,
+      "recall": 0.6489,
+      "train_rate": 0.0484,
+      "test_rate": 0.1197
+    },
+    {
+      "min_runs": 4,
+      "threshold": 5.0,
+      "recall": 0.6489,
+      "train_rate": 0.0455,
+      "test_rate": 0.1111
+    },
+    {
+      "min_runs": 4,
+      "threshold": 5.5,
+      "recall": 0.6444,
+      "train_rate": 0.0366,
+      "test_rate": 0.1111
+    },
+    {
+      "min_runs": 4,
+      "threshold": 6.0,
+      "recall": 0.58,
+      "train_rate": 0.0198,
+      "test_rate": 0.0684
+    },
+    {
+      "min_runs": 5,
+      "threshold": 4.5,
+      "recall": 0.4889,
+      "train_rate": 0.0257,
+      "test_rate": 0.0598
+    },
+    {
+      "min_runs": 5,
+      "threshold": 5.0,
+      "recall": 0.4889,
+      "train_rate": 0.0237,
+      "test_rate": 0.0598
+    },
+    {
+      "min_runs": 5,
+      "threshold": 5.5,
+      "recall": 0.4844,
+      "train_rate": 0.0198,
+      "test_rate": 0.0598
+    },
+    {
+      "min_runs": 5,
+      "threshold": 6.0,
+      "recall": 0.4444,
+      "train_rate": 0.0158,
+      "test_rate": 0.0513
+    },
+    {
+      "min_runs": 6,
+      "threshold": 4.5,
+      "recall": 0.2467,
+      "train_rate": 0.0089,
+      "test_rate": 0.0171
+    },
+    {
+      "min_runs": 6,
+      "threshold": 5.0,
+      "recall": 0.2467,
+      "train_rate": 0.0089,
+      "test_rate": 0.0171
+    },
+    {
+      "min_runs": 6,
+      "threshold": 5.5,
+      "recall": 0.2467,
+      "train_rate": 0.0089,
+      "test_rate": 0.0171
+    },
+    {
+      "min_runs": 6,
+      "threshold": 6.0,
+      "recall": 0.2311,
+      "train_rate": 0.0079,
+      "test_rate": 0.0085
+    }
+  ]
+}
