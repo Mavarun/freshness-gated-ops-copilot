@@ -22,6 +22,63 @@ Every refusal also returns a structured, redacted `explanation` (gate, evidence 
 
 
 
+## Short format-free secrets (2026-12-06): an 8-11 character rule catches 0.649 of fresh short secrets but flags 13 of 117 outside short tokens (budget 5%), so `RANDOM_TOKEN_SHORT` ships off
+
+The weaknesses below say secrets with no recognizable format are still untouched. For pasted tokens the gap is
+length: `secret_entropy.RANDOM_TOKEN` only looks at 12+ characters, so `can you check why q7xf2lpz9 fails` keeps
+the token in the trace.
+
+1. **Leak-free on purpose.** This is redaction only: no synonym map, no held-out word (lag, bounce, reboot stay
+   out), and redaction never changes a decision.
+2. **Rule** (`short_token_protocol.py`, committed and pushed before the detector was coded): 8-11 characters,
+   only letters and digits with at least one of each, not a `0x` literal or a resolution, at least 4 letter /
+   digit runs, and at least 5.0 bits per character under the existing character model. It was shaped on the
+   Stack Exchange *train* split only. There the character model alone flags 38% of short tokens (hardware model
+   numbers such as `rtl8723be`, KB ids, resolutions), and the run count cuts that to 4.5%.
+3. **Knob:** `explain_redact.RANDOM_TOKEN_SHORT` (default `False`). `SHORT_PATTERNS` is the shipped list plus
+   `SHORT_RANDOM_TOKEN`.
+4. **Bars:** ships iff S1 pooled recall >= 0.60 on fresh synthetic short secrets (seed 6060, 300 per family),
+   S2 0 flags on repo text, S3 at most 5% of letter+digit 8-11 character tokens in Stack Exchange *test*-split
+   text flagged, and S4 0 golden / perturbed / write queries redacted differently.
+5. **Result** (`artifacts/short_token.{json,md}`):
+
+   | check | result | bar | holds |
+   | :--- | ---: | ---: | :--- |
+   | S1 pooled recall (lower_alnum 216, hex 240, base62 128 of 300 each) | 0.649 | >= 0.60 | True |
+   | S2 repo-text flags | 0 (of 0 letter+digit short tokens) | 0 | True |
+   | S3 outside short tokens flagged | 13 of 117 (0.111) | <= 0.05 | False |
+   | S4 queries redacted differently | 0 of 341 | 0 | True |
+
+   **S3 fails, so `RANDOM_TOKEN_SHORT` ships off.** The expectation written before the run was that S1 and S3
+   pass narrowly and the knob ships on. S1 held; S3 was wrong by more than 2x. The report-only symbol family is
+   caught 33 of 300 times, because the rule only accepts letters and digits.
+6. **Post-hoc** (`artifacts/short_token_posthoc.{json,md}`, selects nothing): every missed fresh secret is
+   dropped by the run floor and none by the score. Lower-cased base62 rarely holds digits, so 172 of 300 have
+   fewer than 4 runs. The 13 outside flags are 6 random-looking example ids, 4 named standards or OS releases
+   (`secp384r1`, `secp521r1`, `sles11sp4`), 2 durations and 1 hex fragment. The rule's rate is 0.045 on the
+   1,012-token train split and 0.111 on the 117-token test split. No cell of a 4 x 4 grid of run floors and
+   thresholds reaches recall >= 0.60 with a test rate <= 0.05.
+7. **Reproduce:** `make short-token short-token-posthoc RAW=/path/to/se_qa_raw` (S3 and the post-hoc need the
+   pinned raw Stack Exchange pages), then `pytest tests/test_short_token*.py tests/test_short_random_token.py
+   tests/test_readme_short_token_numbers.py`. S1, S2 and S4 re-run offline in CI.
+
+### Assumptions and limits
+
+- The positives are synthetic, uniformly random strings. Real short secrets (generated passwords, invite codes)
+  may have more structure, and they may be caught less often.
+- The test split is small (117 tokens), so the 0.111 rate has a wide interval. It is still more than twice the
+  budget, and the train rate (0.045) was already close to it.
+- S2 is vacuous: the repo text has no letter+digit 8-11 character token at all, so it cannot show a false positive.
+
+### Weaknesses
+
+- Without context, short secrets cannot be told apart from short real identifiers. Model numbers, curve names,
+  release tags and example hashes share the shape. The next step needs context, not a sharper score: a
+  paste cue ("use", "my code is", a lone token at the end of a sentence), with its own fresh set.
+- Short tokens with symbols, and mixed-case tokens (queries are lower-cased first), are out of scope for the rule.
+- Held-out ANSWER stays 0 of 9. Unknown ops words (lag, bounce, inbox, mailbox, telephone) and everyday
+  paraphrases are untouched, and there is still no leak-free route into grounding for the held-out ops words.
+
 ## Stem-aware key-term grounding (2026-12-04): `grounding_stem` gains 2 of 10 refused fresh legit questions (budget 5), breaks 2 of 751 regression rows and answers 1 new trap, so it ships off
 
 The Dec 3 weaknesses below say the bottleneck has moved to grounding: the key-term check has no stemming, so
