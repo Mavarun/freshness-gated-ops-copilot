@@ -22,6 +22,70 @@ Every refusal also returns a structured, redacted `explanation` (gate, evidence 
 
 
 
+## Short secrets after a credential word (2026-12-07): a cue-gated rule catches 3,600 of 3,600 cued pastes but changes 4 of 20 benign cued sentences (budget 1), so `CUED_SHORT_TOKEN` ships off
+
+The Dec 6 weakness says short secrets cannot be told apart from short real identifiers without context.
+This slice tests the narrowest context: a credential word right before the token. The shipped disclosed-secret
+pattern needs a copula or `=` ("token is ...", "password=..."), so `my vault token q7xf2lpz9 returns 403` or
+`bearer q7xf2lpz9 rejected by checkout-api` keeps the secret in the trace today.
+
+1. **Leak-free on purpose.** This is redaction only: no synonym map, no held-out word (lag, bounce, reboot stay
+   out), and redaction never changes a decision.
+2. **Rule** (`short_cue_protocol.py`, committed and pushed before the detector was coded): the Dec 6 shape
+   (8-11 characters, letters and digits with at least one of each, not a `0x` literal or a resolution), at
+   least 5.0 bits per character with **no run floor**, and a cue word (password, passphrase, passcode, pin,
+   secret, token, bearer, otp, credential(s), apikey, or the pairs api / access / secret key) among the 3
+   tokens before it. It was shaped on the Stack Exchange *train* split only. There, 8 of 869 short tokens
+   (`0x` literals and resolutions dropped) have a cue in front, and the rule keeps 1 of them, `w4nezperce`,
+   which is itself an example password. `key` alone and `code` are not cues ("public key of account1",
+   "source code of scangearmp2").
+3. **Knob:** `explain_redact.CUED_SHORT_TOKEN` (default `False`). `CUED_PATTERNS` is the shipped list plus
+   `CUED_SHORT_RANDOM_TOKEN`; the Dec 6 context-free detector is not part of it.
+4. **Bars:** ships iff C1 >= 0.90 of fresh secrets (seed 7070, 100 per family) pasted into 12 cued templates
+   written that day are redacted, C2 at most 5% of Stack Exchange *test*-split short tokens flagged, C3 at most
+   1 of 20 benign cued sentences changed (a credential word next to a real identifier, written that day), and
+   C4 0 golden / perturbed / write queries or repo-text lines changed.
+5. **Result** (`artifacts/short_cue.{json,md}`):
+
+   | check | result | bar | holds |
+   | :--- | ---: | ---: | :--- |
+   | C1 cued pastes redacted (shipped redaction: 0 of 3,600) | 3,600 of 3,600 (1.000) | >= 0.90 | True |
+   | C2 outside short tokens flagged | 0 of 117 (none has a cue) | <= 0.05 | True |
+   | C3 benign cued sentences changed | 4 of 20 | <= 1 | False |
+   | C4 queries / repo-text lines changed | 0 of 802 | 0 | True |
+
+   **C3 fails, so `CUED_SHORT_TOKEN` ships off.** The expectation written before the run named C3 as the risk
+   but still expected the knob to ship on. The four changed sentences put `argon2id`, `kb5034441`, `yubikey5`
+   and `gitlab17` right after a credential word. Report-only: with the cue on, the five Dec 6 uncued templates
+   are redacted on 0.40 of 1,500 rows instead of 0.20; only the `bearer` template gains.
+6. **Post-hoc** (`artifacts/short_cue_posthoc.{json,md}`, selects nothing): 6 of the 20 benign identifiers
+   clear the score. 4 of them sit inside the cue window; `aes256gcm` and `hmacsha256` have their cue 4 tokens
+   back. All 20 have at most 3 letter / digit runs, so the Dec 6 run floor would drop every one, but at a
+   recall cost (0.69 with >= 4 runs). Some grid cells reach recall >= 0.90 with 0 benign identifiers over the
+   floors (3 runs and 5.5 bits: 0.933). They were found on the 20 sentences that just failed, so nothing is
+   picked. C2 could not fail: 10 of 1,012 train and 0 of 117 test Stack Exchange short tokens carry a cue.
+7. **Reproduce:** `make short-cue short-cue-posthoc RAW=/path/to/se_qa_raw` (C2 and the outside counts need the
+   pinned raw Stack Exchange pages), then `pytest tests/test_short_cue*.py tests/test_cued_short_token.py
+   tests/test_readme_short_cue_numbers.py`. C1, C3, C4, the uncued reading and the grid re-run offline in CI.
+
+### Assumptions and limits
+
+- The positives are synthetic, uniformly random strings in hand-written templates, all with the cue inside the
+  window by construction. C1 measures the detector behind a cue, not how often real users type one.
+- The benign set is 20 sentences written by the same person who wrote the rule, so 4 of 20 is a small,
+  possibly unrepresentative sample. It is still four times the budget.
+- C2 is vacuous: outside text almost never puts a credential word before a short token, so the outside bar
+  cannot see the failure mode C3 found.
+
+### Weaknesses
+
+- A credential word next to a real identifier (algorithm names, KB ids, product versions) still looks like a
+  pasted secret. The next step is a combined rule (cue plus a run floor of 3, or a vocabulary-stem exclusion),
+  pre-registered on a *fresh* benign set of cued sentences, since this one is now spent.
+- Pastes with no cue in front (`why does q7xf2lpz9 fail`) are out of reach by design; the Dec 6 context-free
+  rule remains off.
+- Held-out ANSWER stays 0 of 9; nothing here touches grounding.
+
 ## Short format-free secrets (2026-12-06): an 8-11 character rule catches 0.649 of fresh short secrets but flags 13 of 117 outside short tokens (budget 5%), so `RANDOM_TOKEN_SHORT` ships off
 
 The weaknesses below say secrets with no recognizable format are still untouched. For pasted tokens the gap is
