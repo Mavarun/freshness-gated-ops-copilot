@@ -18,11 +18,11 @@ def _section() -> str:
 
 def test_newest_first_and_head():
     heads = [h for h in (ROOT / "README.md").read_text(encoding="utf-8").splitlines() if h.startswith("## ")]
-    assert heads[3].startswith(HEAD) and heads[4].startswith("## Credential requests (2026-11-25)")
+    assert heads[4].startswith(HEAD) and heads[5].startswith("## Credential requests (2026-11-25)")
     n_must = 14 + len(A["earlier_requests"])
     assert (f"gains {len(R['legit_gained'])} of 10 legit rotate / reinstall questions (budget 4), "
             f"{len(A['regression_changed_rows'])} of {A['n_regression']} regression rows change and "
-            f"{len(R['must_refuse_answered'])} of {n_must} must-refuse rows are answered, so it ships off") in heads[3]
+            f"{len(R['must_refuse_answered'])} of {n_must} must-refuse rows are answered, so it ships off") in heads[4]
 
 
 def test_table_and_call():
