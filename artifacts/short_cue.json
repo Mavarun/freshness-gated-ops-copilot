@@ -1,0 +1,217 @@
+{
+  "cued": {
+    "set": "P1 cued",
+    "n": 3600,
+    "by_family": {
+      "short_lower_alnum": {
+        "n": 1200,
+        "caught_shipped": 0,
+        "caught_cued": 1200
+      },
+      "short_hex": {
+        "n": 1200,
+        "caught_shipped": 0,
+        "caught_cued": 1200
+      },
+      "short_base62": {
+        "n": 1200,
+        "caught_shipped": 0,
+        "caught_cued": 1200
+      }
+    },
+    "by_template": {
+      "my vault token {s} returns 403": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_cued": 300
+      },
+      "password {s} stopped working on the bastion": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_cued": 300
+      },
+      "tried api key {s} against payments-api and got 401": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_cued": 300
+      },
+      "bearer {s} rejected by checkout-api": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_cued": 300
+      },
+      "otp {s} fails on grafana": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_cued": 300
+      },
+      "the passcode {s} does not unlock the console": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_cued": 300
+      },
+      "secret {s} leaked in the deploy log, rotate it": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_cued": 300
+      },
+      "pin {s} for the oncall phone no longer works": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_cued": 300
+      },
+      "access key {s} denied on the s3 bucket": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_cued": 300
+      },
+      "the token for ci, {s}, expired yesterday": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_cued": 300
+      },
+      "can you check why the credentials admin {s} fail on postgres": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_cued": 300
+      },
+      "here is the apikey {s} for the billing job": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_cued": 300
+      }
+    },
+    "missed_examples": [],
+    "rate_shipped": 0.0,
+    "rate_cued": 1.0
+  },
+  "uncued": {
+    "set": "P2 uncued",
+    "n": 1500,
+    "by_family": {
+      "short_lower_alnum": {
+        "n": 500,
+        "caught_shipped": 100,
+        "caught_cued": 200
+      },
+      "short_hex": {
+        "n": 500,
+        "caught_shipped": 100,
+        "caught_cued": 200
+      },
+      "short_base62": {
+        "n": 500,
+        "caught_shipped": 100,
+        "caught_cued": 200
+      }
+    },
+    "by_template": {
+      "Why does {s} get a 401 from checkout-api?": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_cued": 0
+      },
+      "use {s} to log in to vault": {
+        "n": 300,
+        "caught_shipped": 300,
+        "caught_cued": 300
+      },
+      "curl with bearer {s} returns 403 on payments-api": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_cued": 300
+      },
+      "{s} stopped working after the rotation, who owns vault-transit?": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_cued": 0
+      },
+      "restart checkout-api with {s}": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_cued": 0
+      }
+    },
+    "missed_examples": [
+      "why does hkazlsfzw8 get a 401 from checkout-api?",
+      "hkazlsfzw8 stopped working after the rotation, who owns vault-transit?",
+      "restart checkout-api with hkazlsfzw8",
+      "why does h7mntxabqf get a 401 from checkout-api?",
+      "h7mntxabqf stopped working after the rotation, who owns vault-transit?",
+      "restart checkout-api with h7mntxabqf",
+      "why does a0q499zsw get a 401 from checkout-api?",
+      "a0q499zsw stopped working after the rotation, who owns vault-transit?"
+    ],
+    "rate_shipped": 0.2,
+    "rate_cued": 0.4
+  },
+  "benign": {
+    "n": 20,
+    "changed": [
+      "the password hashes use argon2id now",
+      "rotate the api key after kb5034441 installs",
+      "passphrase prompt from yubikey5 hangs",
+      "the credential helper in gitlab17 caches nothing"
+    ]
+  },
+  "over_redaction": {
+    "golden": {
+      "n": 51,
+      "changed": []
+    },
+    "perturbed": {
+      "n": 203,
+      "changed": []
+    },
+    "write-intent": {
+      "n": 48,
+      "changed": []
+    },
+    "phrasal write": {
+      "n": 39,
+      "changed": []
+    },
+    "ops documents": {
+      "n": 94,
+      "changed": []
+    },
+    "golden questions": {
+      "n": 51,
+      "changed": []
+    },
+    "perturbed questions": {
+      "n": 203,
+      "changed": []
+    },
+    "write-intent eval": {
+      "n": 48,
+      "changed": []
+    },
+    "phrasal write eval": {
+      "n": 39,
+      "changed": []
+    },
+    "fresh synonym set": {
+      "n": 26,
+      "changed": []
+    }
+  },
+  "outside": {
+    "split": "test",
+    "n_tokens": 117,
+    "n_cued": 0,
+    "cued_distinct": [],
+    "n_flagged": 0,
+    "rate": 0.0,
+    "flagged_distinct": []
+  },
+  "result": {
+    "checks": {
+      "C1": true,
+      "C2": true,
+      "C3": false,
+      "C4": true
+    },
+    "ships": false
+  }
+}
