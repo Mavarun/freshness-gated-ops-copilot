@@ -512,3 +512,53 @@ class ShortRandomTokenDetector(RandomTokenDetector):
 
 
 SHORT_RANDOM_TOKEN = ShortRandomTokenDetector()
+
+
+# ---------------------------------------------------------------------------
+# short tokens behind a credential word: frozen rule of short_cue_protocol (2026-12-07)
+
+
+class CuedShortTokenDetector(RandomTokenDetector):
+    """Regex-like detector for an 8-11 character letter+digit token right after a credential word.
+
+    Frozen in ``short_cue_protocol``: Dec 6 shape and exclusions, at least ``CUE_THRESHOLD`` bits per
+    character (no run floor), and a ``CUE_WORDS`` word (or ``CUE_BIGRAMS`` pair) among the
+    ``CUE_WINDOW`` tokens before it. ``is_random`` judges the token alone (shape and score); the cue
+    is checked in ``finditer``, which sees the text.
+    """
+
+    pattern = "<cued short-token detector (8-11 chars after a credential word)>"
+
+    def __init__(self, threshold: float | None = None, window: int | None = None,
+                 model: CharTrigramModel | None = None):
+        from ops_copilot import short_cue_protocol as C
+
+        super().__init__(C.CUE_THRESHOLD if threshold is None else threshold, model)
+        self.window = C.CUE_WINDOW if window is None else int(window)
+
+    def is_random(self, token: str) -> bool:
+        from ops_copilot import short_token_protocol as P
+
+        t = token.lower()
+        if not P.SHAPE_RE.match(t) or P.EXCLUDE_RE.match(t):
+            return False
+        return self.model.bits_per_char(t) >= self.threshold
+
+    def cued(self, before: Sequence[str]) -> bool:
+        """True when the preceding tokens (stripped, lower-cased, nearest last) hold a cue."""
+        from ops_copilot import short_cue_protocol as C
+
+        w = list(before)[-self.window:] if self.window > 0 else []
+        return bool(C.CUE_WORDS & set(w)) or any(p in C.CUE_BIGRAMS for p in zip(w, w[1:]))
+
+    def finditer(self, text: str) -> Iterator[_Match]:
+        words: list[str] = []
+        for m in _RUN_RE.finditer(text or ""):
+            a, b = _strip_span(text, m.start(), m.end())
+            tok = text[a:b]
+            if b > a and self.is_random(tok) and self.cued(words):
+                yield _Match(text, (a, b))
+            words.append(tok.lower())
+
+
+CUED_SHORT_RANDOM_TOKEN = CuedShortTokenDetector()
