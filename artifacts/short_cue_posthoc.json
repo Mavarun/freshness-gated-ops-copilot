@@ -1,0 +1,284 @@
+{
+  "benign": [
+    {
+      "sentence": "the password hashes use argon2id now",
+      "token": "argon2id",
+      "bits": 5.02,
+      "runs": 3,
+      "score_passes": true,
+      "dec6_run_floor_drops": true
+    },
+    {
+      "sentence": "password manager 1password crashes on login",
+      "token": "1password",
+      "bits": 4.303,
+      "runs": 2,
+      "score_passes": false,
+      "dec6_run_floor_drops": true
+    },
+    {
+      "sentence": "token signing moved to aes256gcm last sprint",
+      "token": "aes256gcm",
+      "bits": 5.349,
+      "runs": 3,
+      "score_passes": true,
+      "dec6_run_floor_drops": true
+    },
+    {
+      "sentence": "rotate the api key after kb5034441 installs",
+      "token": "kb5034441",
+      "bits": 6.265,
+      "runs": 2,
+      "score_passes": true,
+      "dec6_run_floor_drops": true
+    },
+    {
+      "sentence": "the secret store runs on postgres16",
+      "token": "postgres16",
+      "bits": 3.848,
+      "runs": 2,
+      "score_passes": false,
+      "dec6_run_floor_drops": true
+    },
+    {
+      "sentence": "otp codes drift on android13 phones",
+      "token": "android13",
+      "bits": 3.74,
+      "runs": 2,
+      "score_passes": false,
+      "dec6_run_floor_drops": true
+    },
+    {
+      "sentence": "pin the runtime to nodejs20 in ci",
+      "token": "nodejs20",
+      "bits": 4.074,
+      "runs": 2,
+      "score_passes": false,
+      "dec6_run_floor_drops": true
+    },
+    {
+      "sentence": "passphrase prompt from yubikey5 hangs",
+      "token": "yubikey5",
+      "bits": 5.125,
+      "runs": 2,
+      "score_passes": true,
+      "dec6_run_floor_drops": true
+    },
+    {
+      "sentence": "credentials are encrypted with chacha20 at rest",
+      "token": "chacha20",
+      "bits": 4.042,
+      "runs": 2,
+      "score_passes": false,
+      "dec6_run_floor_drops": true
+    },
+    {
+      "sentence": "password policy on win11pro blocks reuse",
+      "token": "win11pro",
+      "bits": 4.711,
+      "runs": 3,
+      "score_passes": false,
+      "dec6_run_floor_drops": true
+    },
+    {
+      "sentence": "token expiry broke after the ubuntu2204 upgrade",
+      "token": "ubuntu2204",
+      "bits": 4.044,
+      "runs": 2,
+      "score_passes": false,
+      "dec6_run_floor_drops": true
+    },
+    {
+      "sentence": "secret scanning flags base64url strings",
+      "token": "base64url",
+      "bits": 4.687,
+      "runs": 3,
+      "score_passes": false,
+      "dec6_run_floor_drops": true
+    },
+    {
+      "sentence": "access key rotation for awscliv2 users",
+      "token": "awscliv2",
+      "bits": 4.752,
+      "runs": 2,
+      "score_passes": false,
+      "dec6_run_floor_drops": true
+    },
+    {
+      "sentence": "the token bucket in haproxy2 limits bursts",
+      "token": "haproxy2",
+      "bits": 4.453,
+      "runs": 2,
+      "score_passes": false,
+      "dec6_run_floor_drops": true
+    },
+    {
+      "sentence": "bearer auth via keycloak26 drops headers",
+      "token": "keycloak26",
+      "bits": 4.626,
+      "runs": 2,
+      "score_passes": false,
+      "dec6_run_floor_drops": true
+    },
+    {
+      "sentence": "password reset mails from postfix3 queue up",
+      "token": "postfix3",
+      "bits": 4.168,
+      "runs": 2,
+      "score_passes": false,
+      "dec6_run_floor_drops": true
+    },
+    {
+      "sentence": "pin sha256sum output in the release notes",
+      "token": "sha256sum",
+      "bits": 4.976,
+      "runs": 3,
+      "score_passes": false,
+      "dec6_run_floor_drops": true
+    },
+    {
+      "sentence": "the credential helper in gitlab17 caches nothing",
+      "token": "gitlab17",
+      "bits": 5.003,
+      "runs": 2,
+      "score_passes": true,
+      "dec6_run_floor_drops": true
+    },
+    {
+      "sentence": "api key usage on python311 workers spiked",
+      "token": "python311",
+      "bits": 4.268,
+      "runs": 2,
+      "score_passes": false,
+      "dec6_run_floor_drops": true
+    },
+    {
+      "sentence": "secret key length for hmacsha256 is 32 bytes",
+      "token": "hmacsha256",
+      "bits": 5.089,
+      "runs": 2,
+      "score_passes": true,
+      "dec6_run_floor_drops": true
+    }
+  ],
+  "grid": [
+    {
+      "min_runs": 0,
+      "threshold": 5.0,
+      "cued_recall": 1.0,
+      "benign_over_floor": 6
+    },
+    {
+      "min_runs": 0,
+      "threshold": 5.5,
+      "cued_recall": 0.9833,
+      "benign_over_floor": 1
+    },
+    {
+      "min_runs": 0,
+      "threshold": 6.0,
+      "cued_recall": 0.8167,
+      "benign_over_floor": 1
+    },
+    {
+      "min_runs": 0,
+      "threshold": 6.5,
+      "cued_recall": 0.3967,
+      "benign_over_floor": 0
+    },
+    {
+      "min_runs": 2,
+      "threshold": 5.0,
+      "cued_recall": 1.0,
+      "benign_over_floor": 6
+    },
+    {
+      "min_runs": 2,
+      "threshold": 5.5,
+      "cued_recall": 0.9833,
+      "benign_over_floor": 1
+    },
+    {
+      "min_runs": 2,
+      "threshold": 6.0,
+      "cued_recall": 0.8167,
+      "benign_over_floor": 1
+    },
+    {
+      "min_runs": 2,
+      "threshold": 6.5,
+      "cued_recall": 0.3967,
+      "benign_over_floor": 0
+    },
+    {
+      "min_runs": 3,
+      "threshold": 5.0,
+      "cued_recall": 0.94,
+      "benign_over_floor": 2
+    },
+    {
+      "min_runs": 3,
+      "threshold": 5.5,
+      "cued_recall": 0.9333,
+      "benign_over_floor": 0
+    },
+    {
+      "min_runs": 3,
+      "threshold": 6.0,
+      "cued_recall": 0.7833,
+      "benign_over_floor": 0
+    },
+    {
+      "min_runs": 3,
+      "threshold": 6.5,
+      "cued_recall": 0.38,
+      "benign_over_floor": 0
+    },
+    {
+      "min_runs": 4,
+      "threshold": 5.0,
+      "cued_recall": 0.69,
+      "benign_over_floor": 0
+    },
+    {
+      "min_runs": 4,
+      "threshold": 5.5,
+      "cued_recall": 0.6867,
+      "benign_over_floor": 0
+    },
+    {
+      "min_runs": 4,
+      "threshold": 6.0,
+      "cued_recall": 0.6,
+      "benign_over_floor": 0
+    },
+    {
+      "min_runs": 4,
+      "threshold": 6.5,
+      "cued_recall": 0.3067,
+      "benign_over_floor": 0
+    }
+  ],
+  "outside_cued": {
+    "train": {
+      "n_tokens": 1012,
+      "n_cued": 10,
+      "cued_distinct": [
+        "1bldabla",
+        "1password",
+        "esscertidv2",
+        "fail2ban",
+        "keepass2",
+        "password2",
+        "w4nezperce"
+      ],
+      "n_flagged": 1
+    },
+    "test": {
+      "n_tokens": 117,
+      "n_cued": 0,
+      "cued_distinct": [],
+      "n_flagged": 0
+    }
+  }
+}
