@@ -49,3 +49,13 @@ def test_no_double_count_with_disclosed_secret():
     # "token is X" is already the disclosed-secret pattern; the cued backstop does not add a second span
     got = R.find_sensitive("the token is q7xf2lpz9", patterns=R.CUED_PATTERNS)
     assert [k for k, _ in got] == ["disclosed_secret"]
+
+
+def test_default_tied_to_committed_verdict():
+    import json
+    from pathlib import Path
+
+    a = json.loads((Path(__file__).resolve().parents[1] / "artifacts" / "short_cue.json").read_text())
+    assert R.CUED_SHORT_TOKEN is a["result"]["ships"] is False
+    assert R.SENSITIVE_PATTERNS == R.CUED_PATTERNS[:-1]
+    assert all(k != "random_token_short_cued" for k, _ in R.SENSITIVE_PATTERNS)

@@ -175,6 +175,9 @@ if RANDOM_TOKEN_SHORT:  # pragma: no cover - flipped only by a passing protocol 
 
 # 8-11 character random tokens right after a credential word (``short_cue_protocol``, 2026-12-07).
 # ``CUED_PATTERNS`` is the pattern list with the cued detector on; the context-free one above stays out.
+# Ships False (2026-12-07): C3 failed - 4 of 20 benign cued sentences changed (argon2id, kb5034441,
+# yubikey5, gitlab17 after a credential word; budget 1). C1 held (3,600 of 3,600 cued pastes caught),
+# C2 held vacuously (0 of 117 Stack Exchange test-split short tokens has a cue), C4 held (0 of 802).
 CUED_SHORT_TOKEN = False
 CUED_PATTERNS = SENSITIVE_PATTERNS + (("random_token_short_cued", CUED_SHORT_RANDOM_TOKEN),)
 if CUED_SHORT_TOKEN:  # pragma: no cover - flipped only by a passing protocol run
