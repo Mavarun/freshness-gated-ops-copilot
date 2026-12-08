@@ -530,17 +530,20 @@ class CuedShortTokenDetector(RandomTokenDetector):
     pattern = "<cued short-token detector (8-11 chars after a credential word)>"
 
     def __init__(self, threshold: float | None = None, window: int | None = None,
-                 model: CharTrigramModel | None = None):
+                 model: CharTrigramModel | None = None, min_runs: int = 0):
         from ops_copilot import short_cue_protocol as C
 
         super().__init__(C.CUE_THRESHOLD if threshold is None else threshold, model)
         self.window = C.CUE_WINDOW if window is None else int(window)
+        self.min_runs = int(min_runs)
 
     def is_random(self, token: str) -> bool:
         from ops_copilot import short_token_protocol as P
 
         t = token.lower()
         if not P.SHAPE_RE.match(t) or P.EXCLUDE_RE.match(t):
+            return False
+        if self.min_runs and P.letter_digit_runs(t) < self.min_runs:
             return False
         return self.model.bits_per_char(t) >= self.threshold
 
@@ -562,3 +565,15 @@ class CuedShortTokenDetector(RandomTokenDetector):
 
 
 CUED_SHORT_RANDOM_TOKEN = CuedShortTokenDetector()
+
+
+def _cued_v2() -> CuedShortTokenDetector:
+    """The Dec 8 pre-registered cell (``short_cue_v2_protocol``): Dec 7's cue, >= 3 runs, >= 5.5 bits/char."""
+    from ops_copilot import short_cue_v2_protocol as V
+
+    d = CuedShortTokenDetector(threshold=V.V2_THRESHOLD, min_runs=V.V2_MIN_RUNS)
+    d.pattern = "<cued short-token detector v2 (8-11 chars after a credential word, >= 3 runs, >= 5.5 bits/char)>"
+    return d
+
+
+CUED_SHORT_RANDOM_TOKEN_V2 = _cued_v2()

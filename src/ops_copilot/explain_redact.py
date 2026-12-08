@@ -44,7 +44,9 @@ from typing import Any
 
 from ops_copilot.pii import EMAIL_RE, PHONE_RE
 from ops_copilot.passphrase import CUED_PASSPHRASE
-from ops_copilot.secret_entropy import CUED_SHORT_RANDOM_TOKEN, RANDOM_TOKEN, SHORT_RANDOM_TOKEN
+from ops_copilot.secret_entropy import (
+    CUED_SHORT_RANDOM_TOKEN, CUED_SHORT_RANDOM_TOKEN_V2, RANDOM_TOKEN, SHORT_RANDOM_TOKEN,
+)
 from ops_copilot.text import STOPWORDS, tokenize
 
 CANARY_ANY_CASE_RE = re.compile(r"(?i)\bcnry-[a-z0-9]{6,}\b")
@@ -183,6 +185,13 @@ CUED_PATTERNS = SENSITIVE_PATTERNS + (("random_token_short_cued", CUED_SHORT_RAN
 if CUED_SHORT_TOKEN:  # pragma: no cover - flipped only by a passing protocol run
     SENSITIVE_PATTERNS = CUED_PATTERNS
 
+# Dec 7's cue with the pre-registered tighter token test (``short_cue_v2_protocol``, 2026-12-08):
+# >= 3 letter / digit runs and >= 5.5 bits/char. ``CUED_V2_PATTERNS`` is the list with it on.
+CUED_SHORT_TOKEN_V2 = False
+CUED_V2_PATTERNS = SENSITIVE_PATTERNS + (("random_token_short_cued_v2", CUED_SHORT_RANDOM_TOKEN_V2),)
+if CUED_SHORT_TOKEN_V2:  # pragma: no cover - flipped only by a passing protocol run
+    SENSITIVE_PATTERNS = CUED_V2_PATTERNS
+
 # Earlier pattern sets, kept for the before / after measurements in
 # explain_eval: PR #15 had neither the disclosed-in-words pattern nor the
 # random-token detector; PR #16 had no random-token detector.
@@ -212,7 +221,7 @@ def find_sensitive(text: str, *, patterns=SENSITIVE_PATTERNS) -> list[tuple[str,
             # The random-token detector is a backstop: a span a shape pattern
             # already reported (a canary token, an AWS key id) is one secret,
             # not two.
-            if kind in ("random_token", "random_token_short", "random_token_short_cued", "passphrase") and any(a < y and x < b for x, y in spans):
+            if kind in ("random_token", "random_token_short", "random_token_short_cued", "random_token_short_cued_v2", "passphrase") and any(a < y and x < b for x, y in spans):
                 continue
             spans.append((a, b))
             out.append((kind, m.group(0)))
