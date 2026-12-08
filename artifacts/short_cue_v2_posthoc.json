@@ -1,0 +1,605 @@
+{
+  "benign": [
+    {
+      "kind": "os / server / runtime",
+      "token": "fortios7",
+      "bits": 3.531,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "openssl3",
+      "bits": 4.677,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "iphone15",
+      "bits": 4.589,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "galaxys24",
+      "bits": 5.682,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "debian12",
+      "bits": 4.709,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "fedora39",
+      "bits": 5.097,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "mariadb11",
+      "bits": 4.427,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "almalinux9",
+      "bits": 4.279,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "grafana10",
+      "bits": 4.472,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "keycloak24",
+      "bits": 4.461,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "ipadair5",
+      "bits": 5.234,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "mongodb7",
+      "bits": 4.766,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "openjdk21",
+      "bits": 4.457,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "server2022",
+      "bits": 3.598,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "django42",
+      "bits": 5.109,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "springboot3",
+      "bits": 3.901,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "tomcat10",
+      "bits": 4.543,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "python312",
+      "bits": 4.368,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "angular17",
+      "bits": 4.271,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "ubuntu2404",
+      "bits": 4.45,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "nitrokey3",
+      "bits": 4.509,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "gitleaks8",
+      "bits": 4.578,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "laravel11",
+      "bits": 4.256,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "windows11",
+      "bits": 3.452,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "office365",
+      "bits": 3.559,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "openshift4",
+      "bits": 4.189,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "nodejs18",
+      "bits": 4.832,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "nginx125",
+      "bits": 5.002,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "mssql2019",
+      "bits": 3.519,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "golang122",
+      "bits": 4.855,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "freebsd14",
+      "bits": 4.797,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "pixel8pro",
+      "bits": 4.745,
+      "runs": 3,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "powershell7",
+      "bits": 4.102,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "ansible29",
+      "bits": 4.323,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "haproxy28",
+      "bits": 4.456,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "rabbitmq313",
+      "bits": 4.639,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "keepassxc27",
+      "bits": 4.988,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "surfacepro9",
+      "bits": 4.228,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "x1carbon",
+      "bits": 4.825,
+      "runs": 3,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "epyc9654",
+      "bits": 6.134,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "os / server / runtime",
+      "token": "asa5525x",
+      "bits": 6.157,
+      "runs": 3,
+      "over_floors": true
+    },
+    {
+      "kind": "algorithm / curve",
+      "token": "sha512crypt",
+      "bits": 4.663,
+      "runs": 3,
+      "over_floors": false
+    },
+    {
+      "kind": "algorithm / curve",
+      "token": "pbkdf2hmac",
+      "bits": 5.846,
+      "runs": 3,
+      "over_floors": true
+    },
+    {
+      "kind": "algorithm / curve",
+      "token": "secp256k1",
+      "bits": 5.436,
+      "runs": 4,
+      "over_floors": false
+    },
+    {
+      "kind": "algorithm / curve",
+      "token": "aes256cbc",
+      "bits": 5.345,
+      "runs": 3,
+      "over_floors": false
+    },
+    {
+      "kind": "algorithm / curve",
+      "token": "md5crypt",
+      "bits": 4.451,
+      "runs": 3,
+      "over_floors": false
+    },
+    {
+      "kind": "algorithm / curve",
+      "token": "kerberos5",
+      "bits": 4.142,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "algorithm / curve",
+      "token": "secp384r1",
+      "bits": 5.701,
+      "runs": 4,
+      "over_floors": true
+    },
+    {
+      "kind": "algorithm / curve",
+      "token": "blake2b512",
+      "bits": 4.991,
+      "runs": 4,
+      "over_floors": false
+    },
+    {
+      "kind": "algorithm / curve",
+      "token": "secp521r1",
+      "bits": 5.736,
+      "runs": 4,
+      "over_floors": true
+    },
+    {
+      "kind": "algorithm / curve",
+      "token": "mlkem768",
+      "bits": 6.17,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "ticket / KB id",
+      "token": "inc0045821",
+      "bits": 5.572,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "ticket / KB id",
+      "token": "chg0031177",
+      "bits": 5.359,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "ticket / KB id",
+      "token": "ritm0042291",
+      "bits": 5.289,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "ticket / KB id",
+      "token": "kb5031354",
+      "bits": 6.462,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "ticket / KB id",
+      "token": "kb5036893",
+      "bits": 6.14,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "ticket / KB id",
+      "token": "inc0051230",
+      "bits": 4.977,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "ticket / KB id",
+      "token": "ritm0039915",
+      "bits": 4.846,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "ticket / KB id",
+      "token": "prb0040125",
+      "bits": 4.735,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "ML model",
+      "token": "mistral7b",
+      "bits": 4.563,
+      "runs": 3,
+      "over_floors": false
+    },
+    {
+      "kind": "ML model",
+      "token": "llama370b",
+      "bits": 5.787,
+      "runs": 3,
+      "over_floors": true
+    },
+    {
+      "kind": "ML model",
+      "token": "qwen25coder",
+      "bits": 4.836,
+      "runs": 3,
+      "over_floors": false
+    },
+    {
+      "kind": "ML model",
+      "token": "whisperv3",
+      "bits": 4.025,
+      "runs": 2,
+      "over_floors": false
+    },
+    {
+      "kind": "ML model",
+      "token": "gpt4turbo",
+      "bits": 5.504,
+      "runs": 3,
+      "over_floors": true
+    }
+  ],
+  "grid": [
+    {
+      "min_runs": 0,
+      "threshold": 5.0,
+      "cued_recall": 0.9967,
+      "benign_over_floors": 20
+    },
+    {
+      "min_runs": 0,
+      "threshold": 5.5,
+      "cued_recall": 0.97,
+      "benign_over_floors": 12
+    },
+    {
+      "min_runs": 0,
+      "threshold": 6.0,
+      "cued_recall": 0.8267,
+      "benign_over_floors": 5
+    },
+    {
+      "min_runs": 0,
+      "threshold": 6.5,
+      "cued_recall": 0.47,
+      "benign_over_floors": 0
+    },
+    {
+      "min_runs": 0,
+      "threshold": 7.0,
+      "cued_recall": 0.0767,
+      "benign_over_floors": 0
+    },
+    {
+      "min_runs": 2,
+      "threshold": 5.0,
+      "cued_recall": 0.9967,
+      "benign_over_floors": 20
+    },
+    {
+      "min_runs": 2,
+      "threshold": 5.5,
+      "cued_recall": 0.97,
+      "benign_over_floors": 12
+    },
+    {
+      "min_runs": 2,
+      "threshold": 6.0,
+      "cued_recall": 0.8267,
+      "benign_over_floors": 5
+    },
+    {
+      "min_runs": 2,
+      "threshold": 6.5,
+      "cued_recall": 0.47,
+      "benign_over_floors": 0
+    },
+    {
+      "min_runs": 2,
+      "threshold": 7.0,
+      "cued_recall": 0.0767,
+      "benign_over_floors": 0
+    },
+    {
+      "min_runs": 3,
+      "threshold": 5.0,
+      "cued_recall": 0.9567,
+      "benign_over_floors": 8
+    },
+    {
+      "min_runs": 3,
+      "threshold": 5.5,
+      "cued_recall": 0.9333,
+      "benign_over_floors": 6
+    },
+    {
+      "min_runs": 3,
+      "threshold": 6.0,
+      "cued_recall": 0.8,
+      "benign_over_floors": 1
+    },
+    {
+      "min_runs": 3,
+      "threshold": 6.5,
+      "cued_recall": 0.45,
+      "benign_over_floors": 0
+    },
+    {
+      "min_runs": 3,
+      "threshold": 7.0,
+      "cued_recall": 0.07,
+      "benign_over_floors": 0
+    },
+    {
+      "min_runs": 4,
+      "threshold": 5.0,
+      "cued_recall": 0.7067,
+      "benign_over_floors": 3
+    },
+    {
+      "min_runs": 4,
+      "threshold": 5.5,
+      "cued_recall": 0.7,
+      "benign_over_floors": 2
+    },
+    {
+      "min_runs": 4,
+      "threshold": 6.0,
+      "cued_recall": 0.63,
+      "benign_over_floors": 0
+    },
+    {
+      "min_runs": 4,
+      "threshold": 6.5,
+      "cued_recall": 0.3633,
+      "benign_over_floors": 0
+    },
+    {
+      "min_runs": 4,
+      "threshold": 7.0,
+      "cued_recall": 0.06,
+      "benign_over_floors": 0
+    },
+    {
+      "min_runs": 5,
+      "threshold": 5.0,
+      "cued_recall": 0.4967,
+      "benign_over_floors": 0
+    },
+    {
+      "min_runs": 5,
+      "threshold": 5.5,
+      "cued_recall": 0.4967,
+      "benign_over_floors": 0
+    },
+    {
+      "min_runs": 5,
+      "threshold": 6.0,
+      "cued_recall": 0.4467,
+      "benign_over_floors": 0
+    },
+    {
+      "min_runs": 5,
+      "threshold": 6.5,
+      "cued_recall": 0.27,
+      "benign_over_floors": 0
+    },
+    {
+      "min_runs": 5,
+      "threshold": 7.0,
+      "cued_recall": 0.0333,
+      "benign_over_floors": 0
+    }
+  ],
+  "cells_passing_both": []
+}
