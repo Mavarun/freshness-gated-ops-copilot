@@ -22,6 +22,62 @@ Every refusal also returns a structured, redacted `explanation` (gate, evidence 
 
 
 
+## Pre-registered tighter cue rule on a fresh set (2026-12-08): catches 6,720 of 7,200 cued pastes but changes 6 of 64 fresh benign cued sentences (budget 3), so `CUED_SHORT_TOKEN_V2` ships off
+
+Dec 7's post-hoc grid found one cell that looked clean: the credential-word cue plus at least 3 letter / digit
+runs and at least 5.5 bits per character (cued recall 0.933, 0 of 20 benign identifiers over the floors). That
+cell was found on the 20 sentences that had just failed, so this slice froze it unchanged and tested it once on
+sets written that day.
+
+1. **Leak-free on purpose.** Redaction only: no synonym map, no held-out word (lag, bounce, reboot stay out), and
+   redaction never changes a decision. Cue words, cue pairs and the 3-token window are Dec 7's.
+2. **Protocol first** (`short_cue_v2_protocol.py`, committed before the setting was coded or any new set was
+   scored). Fresh positives: seed 8080 secrets (100 per family) in Dec 7's 12 templates plus 12 new ones (7,200
+   rows). Fresh negatives: 64 benign cued sentences with real OS / server / runtime names, algorithms and curves,
+   ticket and KB ids, and ML model names of 8-11 characters, each with a credential word among the 3 tokens before
+   it and none of Dec 7's 20 identifiers. Report only: 8 cued short commit hashes, and Dec 7's spent 20 sentences.
+3. **Knob:** `explain_redact.CUED_SHORT_TOKEN_V2` (default `False`). `CUED_V2_PATTERNS` is the shipped list plus
+   `CUED_SHORT_RANDOM_TOKEN_V2` (`CuedShortTokenDetector(threshold=5.5, min_runs=3)`); Dec 7's knob stays off.
+4. **Result** (`artifacts/short_cue_v2.{json,md}`):
+
+   | check | result | bar | holds |
+   | :--- | ---: | ---: | :--- |
+   | V1 cued pastes redacted (shipped redaction: 0 of 7,200) | 6,720 of 7,200 (0.9333) | >= 0.90 | True |
+   | V2 outside short tokens flagged | 0 of 117 (none has a cue) | <= 0.05 | True |
+   | V3 fresh benign cued sentences changed | 6 of 64 | <= 3 | False |
+   | V4 queries / repo-text lines changed | 0 of 802 | 0 | True |
+
+   **V3 fails, so `CUED_SHORT_TOKEN_V2` ships off.** The expectation written before the run guessed 1-3 of 64
+   and ships on. The six changed sentences hold `asa5525x`, `pbkdf2hmac`, `secp384r1`, `secp521r1`, `llama370b`
+   and `gpt4turbo`. The run floor did its job on ticket and KB ids (`kb5031354` scores 6.46 bits but has 2 runs).
+   Report only: all 8 of 8 cued commit hashes are redacted, Dec 7's spent 20 sentences change 0 (as they must,
+   since the cell was chosen on them), and uncued pastes are redacted on 0.39 of 1,500 rows instead of 0.20.
+5. **Post-hoc** (`artifacts/short_cue_v2_posthoc.{json,md}`, selects nothing; the 64 sentences are now spent):
+   no cell of a 5 x 5 grid (run floor 0-5, threshold 5.0-7.0) reaches recall >= 0.90 with at most 3 of 64
+   benign identifiers over the floors. Recall 0.970 comes with 12 benign (no floor, 5.5 bits); 1 benign comes
+   with recall 0.800 (3 runs, 6.0 bits). A sharper character score cannot fix the cued rule.
+6. **Reproduce:** `make short-cue-v2 short-cue-v2-posthoc RAW=/path/to/se_qa_raw` (V2 needs the pinned raw Stack
+   Exchange pages), then `pytest tests/test_short_cue_v2*.py tests/test_cued_short_token_v2.py
+   tests/test_readme_short_cue_v2_numbers.py`. V1, V3, V4, the report-only sets and the grid re-run offline in CI.
+
+### Assumptions and limits
+
+- Positives are synthetic, uniformly random strings in hand-written templates with the cue inside the window by
+  construction, so V1 measures the detector behind a cue, not how often users type one.
+- The 64 benign sentences were written by the same person who wrote the rule, before any was scored. That makes
+  them independent of the rule's choice, not a sample of real traffic; 6 of 64 is still twice the budget.
+- V2 is vacuous again: 0 of 117 outside short tokens has a cue in front.
+
+### Weaknesses
+
+- Names built from a known stem plus digits (`secp384r1`, `llama370b`, `gpt4turbo`) look random to a character
+  model trained on English and ops words. The next signal has to know names (a stem / product vocabulary), and
+  it needs another fresh benign set, since this one is spent.
+- A short commit hash after a credential word is random by construction; no score separates it from a secret
+  (8 of 8 redacted). Redacting it is a mild over-redaction, never a decision change.
+- Uncued pastes stay out of reach by design; held-out ANSWER stays 0 of 9.
+
+
 ## Short secrets after a credential word (2026-12-07): a cue-gated rule catches 3,600 of 3,600 cued pastes but changes 4 of 20 benign cued sentences (budget 1), so `CUED_SHORT_TOKEN` ships off
 
 The Dec 6 weakness says short secrets cannot be told apart from short real identifiers without context.

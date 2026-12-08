@@ -23,11 +23,11 @@ def _ids(xs):
 
 def test_newest_first_and_head():
     heads = [h for h in (ROOT / "README.md").read_text(encoding="utf-8").splitlines() if h.startswith("## ")]
-    assert heads[2].startswith(HEAD) and heads[1].startswith("## Short format-free secrets (2026-12-06)")
-    assert heads[3].startswith("## Secret-skipping draft for credential handling questions (2026-12-03)")
+    assert heads[3].startswith(HEAD) and heads[2].startswith("## Short format-free secrets (2026-12-06)")
+    assert heads[4].startswith("## Secret-skipping draft for credential handling questions (2026-12-03)")
     assert (f"gains {len(R['legit_gained'])} of {len(R['legit_refused_shipped'])} refused fresh legit questions "
             f"(budget {R['gain_needed']}), breaks {len(R['regression_broke'])} of {A['n_regression']} regression rows "
-            f"and answers 1 new trap, so it ships off") in heads[2]
+            f"and answers 1 new trap, so it ships off") in heads[3]
 
 
 def test_table_and_call():
