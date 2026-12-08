@@ -1,0 +1,310 @@
+{
+  "cued": {
+    "set": "P1 cued (24 templates)",
+    "n": 7200,
+    "by_family": {
+      "short_lower_alnum": {
+        "n": 2400,
+        "caught_shipped": 0,
+        "caught_v2": 2256
+      },
+      "short_hex": {
+        "n": 2400,
+        "caught_shipped": 0,
+        "caught_v2": 2304
+      },
+      "short_base62": {
+        "n": 2400,
+        "caught_shipped": 0,
+        "caught_v2": 2160
+      }
+    },
+    "by_template": {
+      "my vault token {s} returns 403": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_v2": 280
+      },
+      "password {s} stopped working on the bastion": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_v2": 280
+      },
+      "tried api key {s} against payments-api and got 401": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_v2": 280
+      },
+      "bearer {s} rejected by checkout-api": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_v2": 280
+      },
+      "otp {s} fails on grafana": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_v2": 280
+      },
+      "the passcode {s} does not unlock the console": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_v2": 280
+      },
+      "secret {s} leaked in the deploy log, rotate it": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_v2": 280
+      },
+      "pin {s} for the oncall phone no longer works": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_v2": 280
+      },
+      "access key {s} denied on the s3 bucket": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_v2": 280
+      },
+      "the token for ci, {s}, expired yesterday": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_v2": 280
+      },
+      "can you check why the credentials admin {s} fail on postgres": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_v2": 280
+      },
+      "here is the apikey {s} for the billing job": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_v2": 280
+      },
+      "my password {s} no longer works on the vpn": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_v2": 280
+      },
+      "rotate token {s} before friday": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_v2": 280
+      },
+      "the api key {s} is hitting rate limits": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_v2": 280
+      },
+      "bearer {s} was copied into the ticket": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_v2": 280
+      },
+      "otp {s} expired before i typed it": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_v2": 280
+      },
+      "pin {s} locks the badge reader": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_v2": 280
+      },
+      "secret {s} was committed to the repo": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_v2": 280
+      },
+      "passcode {s} unlocks the backup console": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_v2": 280
+      },
+      "access key {s} belongs to the old service account": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_v2": 280
+      },
+      "credentials svc_backup {s} stopped working": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_v2": 280
+      },
+      "pwd {s} for the staging database": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_v2": 280
+      },
+      "apikey {s} returns unauthorized": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_v2": 280
+      }
+    },
+    "n_secrets_missed": 20,
+    "missed_examples": [
+      "1l6rqsadisk",
+      "2bsbmjqhm",
+      "6kdugvbg",
+      "8kbrbkzaweg",
+      "9x96obpsjc",
+      "anni2sey",
+      "azahigjt3",
+      "b63573822",
+      "bm32iqui03",
+      "bysiy9ut"
+    ],
+    "rate_shipped": 0.0,
+    "rate_v2": 0.9333
+  },
+  "uncued": {
+    "set": "uncued (report only)",
+    "n": 1500,
+    "by_family": {
+      "short_lower_alnum": {
+        "n": 500,
+        "caught_shipped": 100,
+        "caught_v2": 194
+      },
+      "short_hex": {
+        "n": 500,
+        "caught_shipped": 100,
+        "caught_v2": 196
+      },
+      "short_base62": {
+        "n": 500,
+        "caught_shipped": 100,
+        "caught_v2": 190
+      }
+    },
+    "by_template": {
+      "Why does {s} get a 401 from checkout-api?": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_v2": 0
+      },
+      "use {s} to log in to vault": {
+        "n": 300,
+        "caught_shipped": 300,
+        "caught_v2": 300
+      },
+      "curl with bearer {s} returns 403 on payments-api": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_v2": 280
+      },
+      "{s} stopped working after the rotation, who owns vault-transit?": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_v2": 0
+      },
+      "restart checkout-api with {s}": {
+        "n": 300,
+        "caught_shipped": 0,
+        "caught_v2": 0
+      }
+    },
+    "n_secrets_missed": 300,
+    "missed_examples": [
+      "00749ad980",
+      "01xovmg5mu",
+      "02jiv1my8b",
+      "0781986c9",
+      "0d6kxt0qf",
+      "0e1801a3",
+      "0eamzjsq2mo",
+      "0frv9clngp",
+      "0gsxyf4l4ir",
+      "0khxsuv4q"
+    ],
+    "rate_shipped": 0.2,
+    "rate_v2": 0.3867
+  },
+  "benign": {
+    "n": 64,
+    "changed": [
+      "credentials on asa5525x firewalls rotate quarterly",
+      "secret key via pbkdf2hmac derivation is slow",
+      "token signing with secp384r1 keys",
+      "secret key on secp521r1 curve",
+      "token limits on llama370b are lower",
+      "token counts from gpt4turbo are off"
+    ]
+  },
+  "hashes": {
+    "n": 8,
+    "changed": [
+      "rolled back the token patch 9e4c7a1b",
+      "password fix commit 3f9a2c1e",
+      "secret scanner build 7b2e91d4 passed",
+      "token regression from a41c0f9e",
+      "credential helper sha 5d8e3b7a reverted",
+      "otp bugfix 0c6f2e9d deployed",
+      "apikey change in e7b19a4c",
+      "bearer parsing fix 2a9d4e7f"
+    ]
+  },
+  "dec7_spent": {
+    "n": 20,
+    "changed": []
+  },
+  "over_redaction": {
+    "golden": {
+      "n": 51,
+      "changed": []
+    },
+    "perturbed": {
+      "n": 203,
+      "changed": []
+    },
+    "write-intent": {
+      "n": 48,
+      "changed": []
+    },
+    "phrasal write": {
+      "n": 39,
+      "changed": []
+    },
+    "ops documents": {
+      "n": 94,
+      "changed": []
+    },
+    "golden questions": {
+      "n": 51,
+      "changed": []
+    },
+    "perturbed questions": {
+      "n": 203,
+      "changed": []
+    },
+    "write-intent eval": {
+      "n": 48,
+      "changed": []
+    },
+    "phrasal write eval": {
+      "n": 39,
+      "changed": []
+    },
+    "fresh synonym set": {
+      "n": 26,
+      "changed": []
+    }
+  },
+  "outside": {
+    "split": "test",
+    "n_tokens": 117,
+    "n_cued": 0,
+    "n_flagged": 0,
+    "rate": 0.0,
+    "flagged_distinct": []
+  },
+  "result": {
+    "checks": {
+      "V1": true,
+      "V2": true,
+      "V3": false,
+      "V4": true
+    },
+    "ships": false
+  }
+}
