@@ -187,6 +187,9 @@ if CUED_SHORT_TOKEN:  # pragma: no cover - flipped only by a passing protocol ru
 
 # Dec 7's cue with the pre-registered tighter token test (``short_cue_v2_protocol``, 2026-12-08):
 # >= 3 letter / digit runs and >= 5.5 bits/char. ``CUED_V2_PATTERNS`` is the list with it on.
+# Ships False (2026-12-08): V3 failed on the fresh set - 6 of 64 benign cued sentences changed (asa5525x,
+# pbkdf2hmac, secp384r1, secp521r1, llama370b, gpt4turbo; budget 3). V1 held (0.9333 of 7,200 cued pastes),
+# V2 held vacuously (0 of 117 Stack Exchange test-split short tokens has a cue), V4 held (0 of 802).
 CUED_SHORT_TOKEN_V2 = False
 CUED_V2_PATTERNS = SENSITIVE_PATTERNS + (("random_token_short_cued_v2", CUED_SHORT_RANDOM_TOKEN_V2),)
 if CUED_SHORT_TOKEN_V2:  # pragma: no cover - flipped only by a passing protocol run
