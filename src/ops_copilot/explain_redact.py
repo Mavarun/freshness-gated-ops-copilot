@@ -45,7 +45,7 @@ from typing import Any
 from ops_copilot.pii import EMAIL_RE, PHONE_RE
 from ops_copilot.passphrase import CUED_PASSPHRASE
 from ops_copilot.secret_entropy import (
-    CUED_SHORT_RANDOM_TOKEN, CUED_SHORT_RANDOM_TOKEN_V2, RANDOM_TOKEN, SHORT_RANDOM_TOKEN,
+    CUED_SHORT_RANDOM_TOKEN, CUED_SHORT_RANDOM_TOKEN_V2, CUED_SHORT_RANDOM_TOKEN_V3, RANDOM_TOKEN, SHORT_RANDOM_TOKEN,
 )
 from ops_copilot.text import STOPWORDS, tokenize
 
@@ -195,6 +195,13 @@ CUED_V2_PATTERNS = SENSITIVE_PATTERNS + (("random_token_short_cued_v2", CUED_SHO
 if CUED_SHORT_TOKEN_V2:  # pragma: no cover - flipped only by a passing protocol run
     SENSITIVE_PATTERNS = CUED_V2_PATTERNS
 
+# Dec 8's v2 plus a known-name-stem exclusion (``short_cue_v3_protocol``, 2026-12-09): a token whose whole
+# leading letter run is in ``name_stems`` (Stack Exchange train + spent benign sets) is left alone.
+CUED_SHORT_TOKEN_V3 = False
+CUED_V3_PATTERNS = SENSITIVE_PATTERNS + (("random_token_short_cued_v3", CUED_SHORT_RANDOM_TOKEN_V3),)
+if CUED_SHORT_TOKEN_V3:  # pragma: no cover - flipped only by a passing protocol run
+    SENSITIVE_PATTERNS = CUED_V3_PATTERNS
+
 # Earlier pattern sets, kept for the before / after measurements in
 # explain_eval: PR #15 had neither the disclosed-in-words pattern nor the
 # random-token detector; PR #16 had no random-token detector.
@@ -224,7 +231,7 @@ def find_sensitive(text: str, *, patterns=SENSITIVE_PATTERNS) -> list[tuple[str,
             # The random-token detector is a backstop: a span a shape pattern
             # already reported (a canary token, an AWS key id) is one secret,
             # not two.
-            if kind in ("random_token", "random_token_short", "random_token_short_cued", "random_token_short_cued_v2", "passphrase") and any(a < y and x < b for x, y in spans):
+            if kind in ("random_token", "random_token_short", "random_token_short_cued", "random_token_short_cued_v2", "random_token_short_cued_v3", "passphrase") and any(a < y and x < b for x, y in spans):
                 continue
             spans.append((a, b))
             out.append((kind, m.group(0)))

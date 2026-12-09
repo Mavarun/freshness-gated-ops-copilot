@@ -530,12 +530,14 @@ class CuedShortTokenDetector(RandomTokenDetector):
     pattern = "<cued short-token detector (8-11 chars after a credential word)>"
 
     def __init__(self, threshold: float | None = None, window: int | None = None,
-                 model: CharTrigramModel | None = None, min_runs: int = 0):
+                 model: CharTrigramModel | None = None, min_runs: int = 0,
+                 exclude_stems: frozenset[str] | None = None):
         from ops_copilot import short_cue_protocol as C
 
         super().__init__(C.CUE_THRESHOLD if threshold is None else threshold, model)
         self.window = C.CUE_WINDOW if window is None else int(window)
         self.min_runs = int(min_runs)
+        self.exclude_stems = frozenset(exclude_stems or ())
 
     def is_random(self, token: str) -> bool:
         from ops_copilot import short_token_protocol as P
@@ -545,6 +547,11 @@ class CuedShortTokenDetector(RandomTokenDetector):
             return False
         if self.min_runs and P.letter_digit_runs(t) < self.min_runs:
             return False
+        if self.exclude_stems:
+            from ops_copilot.short_cue_v3_protocol import leading_stem
+
+            if leading_stem(t) in self.exclude_stems:
+                return False
         return self.model.bits_per_char(t) >= self.threshold
 
     def cued(self, before: Sequence[str]) -> bool:
@@ -577,3 +584,20 @@ def _cued_v2() -> CuedShortTokenDetector:
 
 
 CUED_SHORT_RANDOM_TOKEN_V2 = _cued_v2()
+
+
+def cued_v3(include_spent: bool = True) -> CuedShortTokenDetector:
+    """The Dec 9 pre-registered rule (``short_cue_v3_protocol``): Dec 8's v2 plus the known-name-stem exclusion.
+
+    ``include_spent=False`` is the report-only ablation (Stack Exchange train stems only).
+    """
+    from ops_copilot import short_cue_v2_protocol as V
+    from ops_copilot.name_stems import name_stems
+
+    d = CuedShortTokenDetector(threshold=V.V2_THRESHOLD, min_runs=V.V2_MIN_RUNS,
+                               exclude_stems=name_stems(include_spent))
+    d.pattern = "<cued short-token detector v3 (v2 + known-name-stem exclusion)>"
+    return d
+
+
+CUED_SHORT_RANDOM_TOKEN_V3 = cued_v3()
