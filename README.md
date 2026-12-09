@@ -22,6 +22,72 @@ Every refusal also returns a structured, redacted `explanation` (gate, evidence 
 
 
 
+## Known-name stems on top of the cued rule (2026-12-09): catches 6,576 of 7,200 cued pastes but changes 10 of 64 fresh benign cued sentences (budget 3), so `CUED_SHORT_TOKEN_V3` ships off
+
+Dec 8's six benign flags (`asa5525x`, `pbkdf2hmac`, `secp384r1`, `secp521r1`, `llama370b`, `gpt4turbo`) all start
+with a name stem, and Dec 8's grid showed that no sharper character score fixes the cued rule. This slice adds one
+signal that knows names, a vocabulary of leading letter runs, and tests it once on sets written today.
+
+1. **Leak-free on purpose.** Redaction only: no synonym map, no held-out word (lag, bounce, reboot stay out), and
+   redaction never changes a decision. Cue, window, run floor (3) and threshold (5.5 bits/char) are Dec 8's.
+2. **Protocol first** (`short_cue_v3_protocol.py`, committed before the vocabulary was built or any new set was
+   scored). Rule: a token whose whole leading letter run (>= 3 letters; `secp384r1` -> `secp`) is in the vocabulary
+   is never redacted by this detector. Vocabulary recipe, frozen: leading runs of Dec 6-shape tokens in the Stack
+   Exchange *train* split plus the spent Dec 7 / Dec 8 benign identifiers, no hand edits. Fresh positives: seed
+   9090 secrets in the 24 cued templates (7,200 rows). Fresh negatives: 64 benign cued sentences (36 OS / runtime /
+   server / app names, 10 network / hardware models, 8 algorithms / curves, 5 ticket / KB ids, 5 ML models), none
+   reused from Dec 7 or Dec 8.
+3. **Vocabulary** (`artifacts/name_stems.json`, `make name-stems`): 312 stems, 259 from 869 train tokens and 67
+   from the spent sets.
+4. **Knob:** `explain_redact.CUED_SHORT_TOKEN_V3` (default `False`). `CUED_V3_PATTERNS` is the shipped list plus
+   `CUED_SHORT_RANDOM_TOKEN_V3` (`cued_v3()`: v2 plus `exclude_stems`).
+5. **Result** (`artifacts/short_cue_v3.{json,md}`):
+
+   | check | result | bar | holds |
+   | :--- | ---: | ---: | :--- |
+   | S1 cued pastes redacted (shipped redaction: 0 of 7,200) | 6,576 of 7,200 (0.9133) | >= 0.90 | True |
+   | S2 outside short tokens flagged | 0 of 117 (none has a cue) | <= 0.05 | True |
+   | S3 fresh benign cued sentences changed | 10 of 64 (v2: 14) | <= 3 | False |
+   | S4 queries / repo-text lines changed | 0 of 802 | 0 | True |
+
+   **S3 fails, so `CUED_SHORT_TOKEN_V3` ships off.** The guess written before the run was 3-6 of 64 and off; the
+   fresh set was harder than that: v2 alone changes 14 of 64 here (6 of 64 on Dec 8). The stems remove 4 of the 14
+   (`aes128gcm`, `pbkdf2sha1`, `qwen2vl7b`, `llama318b`) and cost no recall (v2 on the same seed also 0.9133).
+   The 10 left: `suse15sp5`, `ios17beta3`, `isr4331k9`, `idrac9fw`, `aruba6300m`, `rtx3090ti`, `a100sxm4`,
+   `xeon8380h`, `ed25519sk`, `gemma29b`. Report only: the Stack-Exchange-train-only vocabulary removes 0 of v2's
+   14; 8 of 8 cued commit hashes are still redacted; the spent Dec 7 / Dec 8 sets change 0 (they are in the
+   vocabulary, so this is not evidence).
+6. **Post-hoc** (`artifacts/short_cue_v3_posthoc.{json,md}`, selects nothing; the 64 sentences are now spent): the
+   vocabulary knows 22 of 64 fresh stems; network / hardware part numbers are the worst kind (6 of 10 flagged, 1 of
+   10 stems known); 2 flags have no stem of >= 3 letters at all (`a100sxm4`, `ed25519sk`). Good-Turing missing mass
+   of the train stems is 0.207 (148 singleton stems / 715 stemmed tokens): about one name in five has a stem never
+   seen, so a vocabulary of this recipe cannot get near a 3-in-64 budget.
+7. **Reproduce:** `make name-stems short-cue-v3 short-cue-v3-posthoc RAW=/path/to/se_qa_raw` (the vocabulary and
+   S2 need the pinned raw Stack Exchange pages), then `pytest tests/test_name_stems.py tests/test_short_cue_v3*.py
+   tests/test_cued_short_token_v3.py tests/test_readme_short_cue_v3_numbers.py`. S1, S3, S4, the report-only sets
+   and the post-hoc re-run offline in CI from the committed vocabulary.
+
+### Assumptions and limits
+
+- Positives are synthetic, uniformly random strings in hand-written templates with the cue in the window by
+  construction; S1 measures the detector behind a cue, not how often users type one.
+- The 64 benign sentences were written by the author of the rule before any was scored, so they are independent of
+  the rule's choice but not a sample of real traffic. Soft leak, disclosed in the protocol: the author had seen the
+  80 most frequent train stems before writing them. It did not help the rule (train stems remove 0 flags).
+- S2 is vacuous again: 0 of 117 outside short tokens has a cue in front.
+
+### Weaknesses
+
+- Product names with a version or part number after a credential word stay the open problem: 14 of 64 fresh ones
+  look random to the character model, and a stem list learnt from 869 outside tokens covers too few families
+  (missing mass 0.207). A cued short-secret rule should stay off until a signal generalises across *unseen* name
+  families (for example a version-shape test: a known-word or letter stem, then a short digit run, then an optional
+  short suffix), tested on another fresh set.
+- A short commit hash after a credential word is random by construction (8 of 8 redacted); mild over-redaction,
+  never a decision change.
+- Uncued pastes stay out of reach by design; held-out ANSWER stays 0 of 9.
+
+
 ## Pre-registered tighter cue rule on a fresh set (2026-12-08): catches 6,720 of 7,200 cued pastes but changes 6 of 64 fresh benign cued sentences (budget 3), so `CUED_SHORT_TOKEN_V2` ships off
 
 Dec 7's post-hoc grid found one cell that looked clean: the credential-word cue plus at least 3 letter / digit
@@ -72,7 +138,8 @@ sets written that day.
 
 - Names built from a known stem plus digits (`secp384r1`, `llama370b`, `gpt4turbo`) look random to a character
   model trained on English and ops words. The next signal has to know names (a stem / product vocabulary), and
-  it needs another fresh benign set, since this one is spent.
+  it needs another fresh benign set, since this one is spent. Tried on Dec 9 (section above): a stem vocabulary
+  removes 4 of 14 flags on a fresh set and still ships off.
 - A short commit hash after a credential word is random by construction; no score separates it from a secret
   (8 of 8 redacted). Redacting it is a mild over-redaction, never a decision change.
 - Uncued pastes stay out of reach by design; held-out ANSWER stays 0 of 9.
