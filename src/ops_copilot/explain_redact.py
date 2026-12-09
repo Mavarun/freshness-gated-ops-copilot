@@ -197,6 +197,10 @@ if CUED_SHORT_TOKEN_V2:  # pragma: no cover - flipped only by a passing protocol
 
 # Dec 8's v2 plus a known-name-stem exclusion (``short_cue_v3_protocol``, 2026-12-09): a token whose whole
 # leading letter run is in ``name_stems`` (Stack Exchange train + spent benign sets) is left alone.
+# Ships False (2026-12-09): S3 failed on the fresh set - 10 of 64 benign cued sentences changed (budget 3;
+# v2 changes 14 of the same 64): suse15sp5, ios17beta3, isr4331k9, idrac9fw, aruba6300m, rtx3090ti,
+# a100sxm4, xeon8380h, ed25519sk, gemma29b. S1 held (0.9133 of 7,200), S2 held vacuously (0 of 117 has a
+# cue), S4 held (0 of 802). Stack Exchange train stems alone remove 0 of v2's 14.
 CUED_SHORT_TOKEN_V3 = False
 CUED_V3_PATTERNS = SENSITIVE_PATTERNS + (("random_token_short_cued_v3", CUED_SHORT_RANDOM_TOKEN_V3),)
 if CUED_SHORT_TOKEN_V3:  # pragma: no cover - flipped only by a passing protocol run
