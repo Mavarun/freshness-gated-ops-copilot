@@ -1,0 +1,559 @@
+{
+  "rows": [
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "debian11",
+      "stem": "debian",
+      "stem_source": "train+spent",
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "centos79",
+      "stem": "centos",
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "rockylinux9",
+      "stem": "rockylinux",
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "windows10",
+      "stem": "windows",
+      "stem_source": "train+spent",
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "ubuntu2004",
+      "stem": "ubuntu",
+      "stem_source": "train+spent",
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "alpine319",
+      "stem": "alpine",
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "suse15sp5",
+      "stem": "suse",
+      "stem_source": null,
+      "v2_flag": true,
+      "v3_flag": true
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "python310",
+      "stem": "python",
+      "stem_source": "train+spent",
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "nodejs22",
+      "stem": "nodejs",
+      "stem_source": "spent",
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "openjdk17",
+      "stem": "openjdk",
+      "stem_source": "train+spent",
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "dotnet8sdk",
+      "stem": "dotnet",
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "php83fpm",
+      "stem": "php",
+      "stem_source": "train",
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "golang121",
+      "stem": "golang",
+      "stem_source": "spent",
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "postgres15",
+      "stem": "postgres",
+      "stem_source": "spent",
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "mysql8036",
+      "stem": "mysql",
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "redis724",
+      "stem": "redis",
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "kafka370",
+      "stem": "kafka",
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "elastic8",
+      "stem": "elastic",
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "nginx124",
+      "stem": "nginx",
+      "stem_source": "spent",
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "apache24",
+      "stem": "apache",
+      "stem_source": "train",
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "terraform15",
+      "stem": "terraform",
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "vault115",
+      "stem": "vault",
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "kubectl129",
+      "stem": "kubectl",
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "docker25",
+      "stem": "docker",
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "podman48",
+      "stem": "podman",
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "consul117",
+      "stem": "consul",
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "gitea121",
+      "stem": "gitea",
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "pycharm2024",
+      "stem": "pycharm",
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "outlook2021",
+      "stem": "outlook",
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "chrome120",
+      "stem": "chrome",
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "firefox121",
+      "stem": "firefox",
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "android14",
+      "stem": "android",
+      "stem_source": "spent",
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "ios17beta3",
+      "stem": "ios",
+      "stem_source": null,
+      "v2_flag": true,
+      "v3_flag": true
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "galaxya54",
+      "stem": "galaxya",
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "ipados17",
+      "stem": "ipados",
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "jenkins2",
+      "stem": "jenkins",
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "network / hardware",
+      "token": "cisco2960x",
+      "stem": "cisco",
+      "stem_source": "train",
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "network / hardware",
+      "token": "isr4331k9",
+      "stem": "isr",
+      "stem_source": null,
+      "v2_flag": true,
+      "v3_flag": true
+    },
+    {
+      "kind": "network / hardware",
+      "token": "ptx10008",
+      "stem": "ptx",
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "network / hardware",
+      "token": "dl380g10",
+      "stem": null,
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "network / hardware",
+      "token": "idrac9fw",
+      "stem": "idrac",
+      "stem_source": null,
+      "v2_flag": true,
+      "v3_flag": true
+    },
+    {
+      "kind": "network / hardware",
+      "token": "aruba6300m",
+      "stem": "aruba",
+      "stem_source": null,
+      "v2_flag": true,
+      "v3_flag": true
+    },
+    {
+      "kind": "network / hardware",
+      "token": "unifiu6lr",
+      "stem": "unifiu",
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "network / hardware",
+      "token": "rtx3090ti",
+      "stem": "rtx",
+      "stem_source": null,
+      "v2_flag": true,
+      "v3_flag": true
+    },
+    {
+      "kind": "network / hardware",
+      "token": "a100sxm4",
+      "stem": null,
+      "stem_source": null,
+      "v2_flag": true,
+      "v3_flag": true
+    },
+    {
+      "kind": "network / hardware",
+      "token": "xeon8380h",
+      "stem": "xeon",
+      "stem_source": null,
+      "v2_flag": true,
+      "v3_flag": true
+    },
+    {
+      "kind": "algorithm / curve / hash",
+      "token": "ed25519sk",
+      "stem": null,
+      "stem_source": null,
+      "v2_flag": true,
+      "v3_flag": true
+    },
+    {
+      "kind": "algorithm / curve / hash",
+      "token": "aes128gcm",
+      "stem": "aes",
+      "stem_source": "spent",
+      "v2_flag": true,
+      "v3_flag": false
+    },
+    {
+      "kind": "algorithm / curve / hash",
+      "token": "hmacsha512",
+      "stem": "hmacsha",
+      "stem_source": "spent",
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "algorithm / curve / hash",
+      "token": "prime256v1",
+      "stem": "prime",
+      "stem_source": "train",
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "algorithm / curve / hash",
+      "token": "bcrypt2b",
+      "stem": "bcrypt",
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "algorithm / curve / hash",
+      "token": "sha256crypt",
+      "stem": "sha",
+      "stem_source": "train+spent",
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "algorithm / curve / hash",
+      "token": "kyber1024",
+      "stem": "kyber",
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "algorithm / curve / hash",
+      "token": "pbkdf2sha1",
+      "stem": "pbkdf",
+      "stem_source": "spent",
+      "v2_flag": true,
+      "v3_flag": false
+    },
+    {
+      "kind": "ticket / KB id",
+      "token": "inc0067733",
+      "stem": "inc",
+      "stem_source": "spent",
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "ticket / KB id",
+      "token": "req0012874",
+      "stem": "req",
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "ticket / KB id",
+      "token": "kb5040442",
+      "stem": null,
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "ticket / KB id",
+      "token": "chg0045512",
+      "stem": "chg",
+      "stem_source": "spent",
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "ticket / KB id",
+      "token": "sec12093",
+      "stem": "sec",
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "ML model",
+      "token": "mixtral8x7b",
+      "stem": "mixtral",
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "ML model",
+      "token": "phi3mini",
+      "stem": "phi",
+      "stem_source": null,
+      "v2_flag": false,
+      "v3_flag": false
+    },
+    {
+      "kind": "ML model",
+      "token": "qwen2vl7b",
+      "stem": "qwen",
+      "stem_source": "spent",
+      "v2_flag": true,
+      "v3_flag": false
+    },
+    {
+      "kind": "ML model",
+      "token": "llama318b",
+      "stem": "llama",
+      "stem_source": "spent",
+      "v2_flag": true,
+      "v3_flag": false
+    },
+    {
+      "kind": "ML model",
+      "token": "gemma29b",
+      "stem": "gemma",
+      "stem_source": null,
+      "v2_flag": true,
+      "v3_flag": true
+    }
+  ],
+  "by_kind": {
+    "os / runtime / server / app / device": {
+      "n": 36,
+      "stem_known": 12,
+      "v2_flags": 2,
+      "v3_flags": 2
+    },
+    "network / hardware": {
+      "n": 10,
+      "stem_known": 1,
+      "v2_flags": 6,
+      "v3_flags": 6
+    },
+    "algorithm / curve / hash": {
+      "n": 8,
+      "stem_known": 5,
+      "v2_flags": 3,
+      "v3_flags": 1
+    },
+    "ticket / KB id": {
+      "n": 5,
+      "stem_known": 2,
+      "v2_flags": 0,
+      "v3_flags": 0
+    },
+    "ML model": {
+      "n": 5,
+      "stem_known": 2,
+      "v2_flags": 3,
+      "v3_flags": 1
+    }
+  },
+  "stem_known": 22,
+  "v2_flags_stem_known": 4,
+  "v2_flags_no_stem": [
+    "a100sxm4",
+    "ed25519sk"
+  ],
+  "good_turing": {
+    "stemmed_train_tokens": 715,
+    "singleton_stems": 148,
+    "missing_mass": 0.207
+  }
+}
