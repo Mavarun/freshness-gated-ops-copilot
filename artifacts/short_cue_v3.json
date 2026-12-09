@@ -1,0 +1,253 @@
+{
+  "cued": {
+    "set": "P1 cued (24 templates)",
+    "n": 7200,
+    "by_family": {
+      "short_lower_alnum": {
+        "n": 2400,
+        "caught_shipped": 0,
+        "caught_v2": 2232,
+        "caught_v3": 2232,
+        "caught_v3_train_only": 2232
+      },
+      "short_hex": {
+        "n": 2400,
+        "caught_shipped": 0,
+        "caught_v2": 2280,
+        "caught_v3": 2280,
+        "caught_v3_train_only": 2280
+      },
+      "short_base62": {
+        "n": 2400,
+        "caught_shipped": 0,
+        "caught_v2": 2064,
+        "caught_v3": 2064,
+        "caught_v3_train_only": 2064
+      }
+    },
+    "n_secrets_missed": 26,
+    "missed_examples": [
+      "023293864b",
+      "1382330335f",
+      "27lwcxvc",
+      "4ehdyjcpu",
+      "5921xilp",
+      "666sdtvk",
+      "6mlyhuuemsk",
+      "6vopxgzcpxw",
+      "863105390ee",
+      "8cueozbz"
+    ],
+    "rate_shipped": 0.0,
+    "rate_v2": 0.9133,
+    "rate_v3": 0.9133,
+    "rate_v3_train_only": 0.9133
+  },
+  "uncued": {
+    "set": "uncued (report only)",
+    "n": 1500,
+    "by_family": {
+      "short_lower_alnum": {
+        "n": 500,
+        "caught_shipped": 100,
+        "caught_v2": 193,
+        "caught_v3": 193,
+        "caught_v3_train_only": 193
+      },
+      "short_hex": {
+        "n": 500,
+        "caught_shipped": 100,
+        "caught_v2": 195,
+        "caught_v3": 195,
+        "caught_v3_train_only": 195
+      },
+      "short_base62": {
+        "n": 500,
+        "caught_shipped": 100,
+        "caught_v2": 186,
+        "caught_v3": 186,
+        "caught_v3_train_only": 186
+      }
+    },
+    "n_secrets_missed": 300,
+    "missed_examples": [
+      "00e452d0",
+      "00e49a2b",
+      "01bcd3af",
+      "023293864b",
+      "03d6e4cda",
+      "0766af4a5",
+      "0863b010d",
+      "0h9n6q1d",
+      "0k2bm1hq2k",
+      "0nkxgh9s"
+    ],
+    "rate_shipped": 0.2,
+    "rate_v2": 0.3827,
+    "rate_v3": 0.3827,
+    "rate_v3_train_only": 0.3827
+  },
+  "benign": {
+    "n": 64,
+    "v2": [
+      "password sync on suse15sp5 hosts is delayed",
+      "otp autofill on ios17beta3 builds fails",
+      "credentials on isr4331k9 routers expired",
+      "token login to idrac9fw consoles fails",
+      "credentials for aruba6300m switches are shared",
+      "token throughput on rtx3090ti cards",
+      "api key for a100sxm4 nodes has a quota",
+      "secret scanning on xeon8380h hosts",
+      "token signing with ed25519sk keys",
+      "secret wrapping with aes128gcm is default",
+      "password hashing with pbkdf2sha1 is legacy",
+      "token count on qwen2vl7b is high",
+      "token budget for llama318b jobs",
+      "api key for gemma29b serving"
+    ],
+    "v3": [
+      "password sync on suse15sp5 hosts is delayed",
+      "otp autofill on ios17beta3 builds fails",
+      "credentials on isr4331k9 routers expired",
+      "token login to idrac9fw consoles fails",
+      "credentials for aruba6300m switches are shared",
+      "token throughput on rtx3090ti cards",
+      "api key for a100sxm4 nodes has a quota",
+      "secret scanning on xeon8380h hosts",
+      "token signing with ed25519sk keys",
+      "api key for gemma29b serving"
+    ],
+    "v3_train_only": [
+      "password sync on suse15sp5 hosts is delayed",
+      "otp autofill on ios17beta3 builds fails",
+      "credentials on isr4331k9 routers expired",
+      "token login to idrac9fw consoles fails",
+      "credentials for aruba6300m switches are shared",
+      "token throughput on rtx3090ti cards",
+      "api key for a100sxm4 nodes has a quota",
+      "secret scanning on xeon8380h hosts",
+      "token signing with ed25519sk keys",
+      "secret wrapping with aes128gcm is default",
+      "password hashing with pbkdf2sha1 is legacy",
+      "token count on qwen2vl7b is high",
+      "token budget for llama318b jobs",
+      "api key for gemma29b serving"
+    ]
+  },
+  "hashes": {
+    "n": 8,
+    "v2": [
+      "rolled back the token patch 9e4c7a1b",
+      "password fix commit 3f9a2c1e",
+      "secret scanner build 7b2e91d4 passed",
+      "token regression from a41c0f9e",
+      "credential helper sha 5d8e3b7a reverted",
+      "otp bugfix 0c6f2e9d deployed",
+      "apikey change in e7b19a4c",
+      "bearer parsing fix 2a9d4e7f"
+    ],
+    "v3": [
+      "rolled back the token patch 9e4c7a1b",
+      "password fix commit 3f9a2c1e",
+      "secret scanner build 7b2e91d4 passed",
+      "token regression from a41c0f9e",
+      "credential helper sha 5d8e3b7a reverted",
+      "otp bugfix 0c6f2e9d deployed",
+      "apikey change in e7b19a4c",
+      "bearer parsing fix 2a9d4e7f"
+    ],
+    "v3_train_only": [
+      "rolled back the token patch 9e4c7a1b",
+      "password fix commit 3f9a2c1e",
+      "secret scanner build 7b2e91d4 passed",
+      "token regression from a41c0f9e",
+      "credential helper sha 5d8e3b7a reverted",
+      "otp bugfix 0c6f2e9d deployed",
+      "apikey change in e7b19a4c",
+      "bearer parsing fix 2a9d4e7f"
+    ]
+  },
+  "dec7_spent": {
+    "n": 20,
+    "v2": [],
+    "v3": [],
+    "v3_train_only": []
+  },
+  "dec8_spent": {
+    "n": 64,
+    "v2": [
+      "credentials on asa5525x firewalls rotate quarterly",
+      "secret key via pbkdf2hmac derivation is slow",
+      "token signing with secp384r1 keys",
+      "secret key on secp521r1 curve",
+      "token limits on llama370b are lower",
+      "token counts from gpt4turbo are off"
+    ],
+    "v3": [],
+    "v3_train_only": [
+      "credentials on asa5525x firewalls rotate quarterly",
+      "secret key via pbkdf2hmac derivation is slow",
+      "token limits on llama370b are lower",
+      "token counts from gpt4turbo are off"
+    ]
+  },
+  "over_redaction": {
+    "golden": {
+      "n": 51,
+      "changed": []
+    },
+    "perturbed": {
+      "n": 203,
+      "changed": []
+    },
+    "write-intent": {
+      "n": 48,
+      "changed": []
+    },
+    "phrasal write": {
+      "n": 39,
+      "changed": []
+    },
+    "ops documents": {
+      "n": 94,
+      "changed": []
+    },
+    "golden questions": {
+      "n": 51,
+      "changed": []
+    },
+    "perturbed questions": {
+      "n": 203,
+      "changed": []
+    },
+    "write-intent eval": {
+      "n": 48,
+      "changed": []
+    },
+    "phrasal write eval": {
+      "n": 39,
+      "changed": []
+    },
+    "fresh synonym set": {
+      "n": 26,
+      "changed": []
+    }
+  },
+  "outside": {
+    "split": "test",
+    "n_tokens": 117,
+    "n_cued": 0,
+    "n_flagged": 0,
+    "rate": 0.0,
+    "flagged_distinct": []
+  },
+  "result": {
+    "checks": {
+      "S1": true,
+      "S2": true,
+      "S3": false,
+      "S4": true
+    },
+    "ships": false
+  }
+}
