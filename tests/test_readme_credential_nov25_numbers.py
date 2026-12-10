@@ -17,11 +17,11 @@ def _section() -> str:
 
 def test_newest_first():
     heads = [h for h in TEXT.splitlines() if h.startswith("## ")]
-    assert heads[7].startswith(HEAD) and heads[8].startswith("## Credential-request gate (2026-11-24, second slice)")
-    assert f"gate off answers {len(C['part_a']['request_answered_off'])} of 16 requests" in heads[7]
+    assert heads[8].startswith(HEAD) and heads[9].startswith("## Credential-request gate (2026-11-24, second slice)")
+    assert f"gate off answers {len(C['part_a']['request_answered_off'])} of 16 requests" in heads[8]
     w = A["results"]["wide"]["coverage"]
     assert (f"ships `{A['pick']}` ({w['nov25_confirm']['advised']} / {w['nov25_confirm']['eligible']} and "
-            f"{w['nov24_fresh']['advised']} / {w['nov24_fresh']['eligible']} covered") in heads[7]
+            f"{w['nov24_fresh']['advised']} / {w['nov24_fresh']['eligible']} covered") in heads[8]
 
 
 def test_confirm_claims():

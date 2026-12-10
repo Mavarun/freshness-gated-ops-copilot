@@ -17,12 +17,12 @@ def _section() -> str:
 
 def test_newest_first_and_head():
     heads = [h for h in TEXT.splitlines() if h.startswith("## ")]
-    assert heads[1].startswith(HEAD)
-    assert heads[2].startswith("## Short secrets after a credential word (2026-12-07)")
+    assert heads[2].startswith(HEAD)
+    assert heads[3].startswith("## Short secrets after a credential word (2026-12-07)")
     p1, b = A["cued"], A["benign"]
     caught = round(p1["rate_v2"] * p1["n"])
     assert (f"catches {caught:,} of {p1['n']:,} cued pastes but changes {len(b['changed'])} of {b['n']} fresh benign "
-            f"cued sentences (budget 3), so `CUED_SHORT_TOKEN_V2` ships off") in heads[1]
+            f"cued sentences (budget 3), so `CUED_SHORT_TOKEN_V2` ships off") in heads[2]
 
 
 def test_table():

@@ -22,6 +22,75 @@ Every refusal also returns a structured, redacted `explanation` (gate, evidence 
 
 
 
+## Version-shape test on the cued rule (2026-12-10): catches 19,584 of 21,600 cued pastes but changes 16 of 64 fresh benign cued sentences (budget 3), so `CUED_SHORT_TOKEN_V4` ships off
+
+Dec 9's weakness: product names with a version or part number after a credential word look random to the
+character model, and a stem *list* cannot reach unseen families (missing mass 0.207). It proposed a *shape*
+instead: a word-like stem, a short digit run, an optional short suffix. This slice picks that shape on spent
+data only and tests it once on sets written today.
+
+1. **Leak-free on purpose.** Redaction only: no synonym map, no held-out word (lag, bounce, reboot stay out), and
+   redaction never changes a decision. Cue, window, run floor (3) and threshold (5.5 bits/char) are Dec 8's.
+2. **Design on spent data** (`short_cue_v4_design.py`, `artifacts/short_cue_v4_design.{json,md}`): the 148 spent
+   Dec 7-9 benign identifiers (20 flagged by v2) and design seed 424242 (3,000 secrets, v2 recall 0.9103). A
+   288-cell grid (stem length, suffix length, trailing digits, stem score) with a selection rule fixed in the
+   docstring (most spent flags removed with design recall >= 0.905) picks: stem >= 2 letters, 1-5 digits, a 1-2
+   letter suffix, at most 1 trailing digit, stem < 4.5 bits/char. It removes 10 of the 20 spent flags for 13
+   design positives (recall 0.9060). The shape alone, with no stem score, costs too much recall (best 0.8407).
+3. **Protocol first** (`short_cue_v4_protocol.py`, committed and pushed before the detector was coded or any new
+   set was scored): the cell above, frozen; fresh seed 10101 with 300 secrets per family in the 24 cued templates
+   (21,600 rows; raised from 100 because the design margin over 0.90 was about 0.006 against a 0.017 standard
+   error at 300 secrets); 64 new benign cued sentences (same mix of kinds as Dec 8 / Dec 9), none of the 148 spent
+   identifiers. Soft leak, disclosed: the author knew the shape when writing them.
+4. **Knob:** `explain_redact.CUED_SHORT_TOKEN_V4` (default `False`). `CUED_V4_PATTERNS` is the shipped list plus
+   `CUED_SHORT_RANDOM_TOKEN_V4` (`cued_v4()`: v2 plus `exclude_shape` / `stem_max_bits`; no vocabulary).
+5. **Result** (`artifacts/short_cue_v4.{json,md}`):
+
+   | check | result | bar | holds |
+   | :--- | ---: | ---: | :--- |
+   | S1 cued pastes redacted (shipped redaction: 0 of 21,600) | 19,584 of 21,600 (0.9067) | >= 0.90 | True |
+   | S2 outside short tokens flagged | 0 of 117 (none has a cue) | <= 0.05 | True |
+   | S3 fresh benign cued sentences changed | 16 of 64 (v2: 16, Dec 9's v3: 12) | <= 3 | False |
+   | S4 queries / repo-text lines changed | 0 of 802 | 0 | True |
+
+   **S3 fails, so `CUED_SHORT_TOKEN_V4` ships off.** The guess written before the run was 3-6 of 64 and off; it
+   did worse: the shape removes **none** of v2's 16 fresh flags (it cost 0.0022 of recall for nothing). Report
+   only: v4 plus Dec 9's stems also changes 12 (the stems do all the work); 8 of 8 cued commit hashes are still
+   redacted; the spent Dec 7 / 8 / 9 sets change 0 / 2 / 8 (the cell was chosen on them, so this is not evidence).
+6. **Post-hoc** (`artifacts/short_cue_v4_posthoc.{json,md}`, selects nothing; the 64 sentences are now spent):
+   of the 16 fresh flags, 6 have a suffix of 3+ letters (`ruby33dev`, `jira9lts`, `blake3xof`, `rsa4096pss`,
+   `aes256siv`, `phi35moe`), 4 a 1-letter stem (`c9300l48`, `n9k93180yc`, `x25519kem`, `p384sha384`), 4 a stem the
+   character model scores at 4.5+ bits (`ucsc220m6`, `epyc9654p`, `ryzen7950x`, `qfx5120x`) and 2 two trailing
+   digits (`rke2v128`, `dl360g11`). Re-reading all 288 design cells on the fresh sets, **0 pass both S1 and S3**:
+   the best cell with recall >= 0.90 still leaves 11 of 16, and leaving 3 costs recall 0.7844. So the failure is
+   the signal, not the pick: real version names are as varied in shape as random 8-11 character strings are.
+7. **Reproduce:** `make short-cue-v4-design short-cue-v4 short-cue-v4-posthoc RAW=/path/to/se_qa_raw` (S2 needs
+   the pinned raw Stack Exchange pages), then `pytest tests/test_short_cue_v4*.py tests/test_cued_short_token_v4.py
+   tests/test_readme_short_cue_v4_numbers.py`. The design reading, S1, S3, S4, the report-only sets and the
+   post-hoc re-run offline in CI.
+
+### Assumptions and limits
+
+- Positives are synthetic, uniformly random strings in hand-written templates with the cue in the window by
+  construction; S1 measures the detector behind a cue, not how often users type one.
+- The 64 benign sentences were written by the rule's author before any was scored; they are not a sample of real
+  traffic, and the author knew the shape (it did not help: 0 removed).
+- The design cell was picked on 20 spent flags, a small set; the post-hoc grid shows no cell of the same family
+  would have passed on the fresh data either.
+- S2 is vacuous again: 0 of 117 outside short tokens has a cue in front.
+
+### Weaknesses
+
+- A cued short-secret rule built from token shape or character statistics has now failed four fresh sets in a row
+  (Dec 7-10): version names (`rsa4096pss`, `c9300l48`, `epyc9654p`) overlap random 8-11 character strings in every
+  feature tried (score, runs, stems, shape). The next honest step is context, not the token: e.g. a product noun
+  after the token (`switches`, `nodes`, `keys`) or a preposition before it (`on`, `for`, `with`), pre-registered on
+  another fresh set. Until then the knobs stay off.
+- A short commit hash after a credential word is random by construction (8 of 8 redacted); mild over-redaction,
+  never a decision change.
+- Uncued pastes stay out of reach by design; held-out ANSWER stays 0 of 9.
+
+
 ## Known-name stems on top of the cued rule (2026-12-09): catches 6,576 of 7,200 cued pastes but changes 10 of 64 fresh benign cued sentences (budget 3), so `CUED_SHORT_TOKEN_V3` ships off
 
 Dec 8's six benign flags (`asa5525x`, `pbkdf2hmac`, `secp384r1`, `secp521r1`, `llama370b`, `gpt4turbo`) all start
@@ -82,7 +151,8 @@ signal that knows names, a vocabulary of leading letter runs, and tests it once 
   look random to the character model, and a stem list learnt from 869 outside tokens covers too few families
   (missing mass 0.207). A cued short-secret rule should stay off until a signal generalises across *unseen* name
   families (for example a version-shape test: a known-word or letter stem, then a short digit run, then an optional
-  short suffix), tested on another fresh set.
+  short suffix), tested on another fresh set. Tried on Dec 10 (section above): the shape removes 0 of 16 flags on
+  a fresh set and ships off.
 - A short commit hash after a credential word is random by construction (8 of 8 redacted); mild over-redaction,
   never a decision change.
 - Uncued pastes stay out of reach by design; held-out ANSWER stays 0 of 9.
