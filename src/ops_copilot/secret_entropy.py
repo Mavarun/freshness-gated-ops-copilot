@@ -531,13 +531,16 @@ class CuedShortTokenDetector(RandomTokenDetector):
 
     def __init__(self, threshold: float | None = None, window: int | None = None,
                  model: CharTrigramModel | None = None, min_runs: int = 0,
-                 exclude_stems: frozenset[str] | None = None):
+                 exclude_stems: frozenset[str] | None = None, exclude_shape=None,
+                 stem_max_bits: float | None = None):
         from ops_copilot import short_cue_protocol as C
 
         super().__init__(C.CUE_THRESHOLD if threshold is None else threshold, model)
         self.window = C.CUE_WINDOW if window is None else int(window)
         self.min_runs = int(min_runs)
         self.exclude_stems = frozenset(exclude_stems or ())
+        self.exclude_shape = exclude_shape
+        self.stem_max_bits = stem_max_bits
 
     def is_random(self, token: str) -> bool:
         from ops_copilot import short_token_protocol as P
@@ -552,7 +555,20 @@ class CuedShortTokenDetector(RandomTokenDetector):
 
             if leading_stem(t) in self.exclude_stems:
                 return False
+        if self.exclude_shape is not None and self.version_shaped(t):
+            return False
         return self.model.bits_per_char(t) >= self.threshold
+
+    def version_shaped(self, token: str) -> bool:
+        """True when ``token`` matches ``exclude_shape`` and its stem (group 1) reads like a word.
+
+        The stem must score below ``stem_max_bits`` bits per character under the detector's own
+        character model; with no bound, the shape alone decides.
+        """
+        m = self.exclude_shape.match(token.lower()) if self.exclude_shape is not None else None
+        if not m:
+            return False
+        return self.stem_max_bits is None or self.model.bits_per_char(m.group(1)) < self.stem_max_bits
 
     def cued(self, before: Sequence[str]) -> bool:
         """True when the preceding tokens (stripped, lower-cased, nearest last) hold a cue."""
@@ -601,3 +617,25 @@ def cued_v3(include_spent: bool = True) -> CuedShortTokenDetector:
 
 
 CUED_SHORT_RANDOM_TOKEN_V3 = cued_v3()
+
+
+def cued_v4(with_stems: bool = False) -> CuedShortTokenDetector:
+    """The Dec 10 pre-registered rule (``short_cue_v4_protocol``): Dec 8's v2 plus the version-shape exclusion.
+
+    No vocabulary. ``with_stems=True`` is the report-only union with Dec 9's name-stem exclusion.
+    """
+    from ops_copilot import short_cue_v2_protocol as V2
+    from ops_copilot import short_cue_v4_protocol as V
+
+    stems = None
+    if with_stems:
+        from ops_copilot.name_stems import name_stems
+
+        stems = name_stems()
+    d = CuedShortTokenDetector(threshold=V2.V2_THRESHOLD, min_runs=V2.V2_MIN_RUNS, exclude_stems=stems,
+                               exclude_shape=V.VERSION_SHAPE, stem_max_bits=V.STEM_MAX_BITS)
+    d.pattern = "<cued short-token detector v4 (v2 + version-shape exclusion)>"
+    return d
+
+
+CUED_SHORT_RANDOM_TOKEN_V4 = cued_v4()

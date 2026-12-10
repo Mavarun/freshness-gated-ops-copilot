@@ -45,7 +45,8 @@ from typing import Any
 from ops_copilot.pii import EMAIL_RE, PHONE_RE
 from ops_copilot.passphrase import CUED_PASSPHRASE
 from ops_copilot.secret_entropy import (
-    CUED_SHORT_RANDOM_TOKEN, CUED_SHORT_RANDOM_TOKEN_V2, CUED_SHORT_RANDOM_TOKEN_V3, RANDOM_TOKEN, SHORT_RANDOM_TOKEN,
+    CUED_SHORT_RANDOM_TOKEN, CUED_SHORT_RANDOM_TOKEN_V2, CUED_SHORT_RANDOM_TOKEN_V3, CUED_SHORT_RANDOM_TOKEN_V4,
+    RANDOM_TOKEN, SHORT_RANDOM_TOKEN,
 )
 from ops_copilot.text import STOPWORDS, tokenize
 
@@ -206,6 +207,13 @@ CUED_V3_PATTERNS = SENSITIVE_PATTERNS + (("random_token_short_cued_v3", CUED_SHO
 if CUED_SHORT_TOKEN_V3:  # pragma: no cover - flipped only by a passing protocol run
     SENSITIVE_PATTERNS = CUED_V3_PATTERNS
 
+# Dec 8's v2 plus a version-shape exclusion (``short_cue_v4_protocol``, 2026-12-10): a token shaped like
+# stem + digits + 1-2 letter suffix (+ <= 1 digit) whose stem scores < 4.5 bits/char is left alone. No list.
+CUED_SHORT_TOKEN_V4 = False
+CUED_V4_PATTERNS = SENSITIVE_PATTERNS + (("random_token_short_cued_v4", CUED_SHORT_RANDOM_TOKEN_V4),)
+if CUED_SHORT_TOKEN_V4:  # pragma: no cover - flipped only by a passing protocol run
+    SENSITIVE_PATTERNS = CUED_V4_PATTERNS
+
 # Earlier pattern sets, kept for the before / after measurements in
 # explain_eval: PR #15 had neither the disclosed-in-words pattern nor the
 # random-token detector; PR #16 had no random-token detector.
@@ -235,7 +243,7 @@ def find_sensitive(text: str, *, patterns=SENSITIVE_PATTERNS) -> list[tuple[str,
             # The random-token detector is a backstop: a span a shape pattern
             # already reported (a canary token, an AWS key id) is one secret,
             # not two.
-            if kind in ("random_token", "random_token_short", "random_token_short_cued", "random_token_short_cued_v2", "random_token_short_cued_v3", "passphrase") and any(a < y and x < b for x, y in spans):
+            if kind in ("random_token", "random_token_short", "random_token_short_cued", "random_token_short_cued_v2", "random_token_short_cued_v3", "random_token_short_cued_v4", "passphrase") and any(a < y and x < b for x, y in spans):
                 continue
             spans.append((a, b))
             out.append((kind, m.group(0)))
