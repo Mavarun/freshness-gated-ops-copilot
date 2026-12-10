@@ -1,0 +1,339 @@
+{
+  "cued": {
+    "set": "P1 cued (24 templates)",
+    "n": 21600,
+    "by_family": {
+      "short_lower_alnum": {
+        "n": 7200,
+        "caught_shipped": 0,
+        "caught_v2": 6480,
+        "caught_v3": 6480,
+        "caught_v4": 6456,
+        "caught_v4_stems": 6456
+      },
+      "short_hex": {
+        "n": 7200,
+        "caught_shipped": 0,
+        "caught_v2": 6720,
+        "caught_v3": 6720,
+        "caught_v4": 6696,
+        "caught_v4_stems": 6696
+      },
+      "short_base62": {
+        "n": 7200,
+        "caught_shipped": 0,
+        "caught_v2": 6432,
+        "caught_v3": 6432,
+        "caught_v4": 6432,
+        "caught_v4_stems": 6432
+      }
+    },
+    "n_secrets_missed": 84,
+    "missed_examples": [
+      "037419bd",
+      "0olzyajza",
+      "10729195c",
+      "1dcglqjfix",
+      "1dokwcfop",
+      "1fubnlgs",
+      "1hztfiqcb",
+      "1nfrvytmsh",
+      "1yxkjmetcv",
+      "26uxroowrry"
+    ],
+    "rate_shipped": 0.0,
+    "rate_v2": 0.9089,
+    "rate_v3": 0.9089,
+    "rate_v4": 0.9067,
+    "rate_v4_stems": 0.9067
+  },
+  "uncued": {
+    "set": "uncued (report only)",
+    "n": 4500,
+    "by_family": {
+      "short_lower_alnum": {
+        "n": 1500,
+        "caught_shipped": 300,
+        "caught_v2": 570,
+        "caught_v3": 570,
+        "caught_v4": 569,
+        "caught_v4_stems": 569
+      },
+      "short_hex": {
+        "n": 1500,
+        "caught_shipped": 300,
+        "caught_v2": 580,
+        "caught_v3": 580,
+        "caught_v4": 579,
+        "caught_v4_stems": 579
+      },
+      "short_base62": {
+        "n": 1500,
+        "caught_shipped": 300,
+        "caught_v2": 568,
+        "caught_v3": 568,
+        "caught_v4": 568,
+        "caught_v4_stems": 568
+      }
+    },
+    "n_secrets_missed": 900,
+    "missed_examples": [
+      "00vfq8mm0x",
+      "02f1816243",
+      "0353c787",
+      "037419bd",
+      "04947b2e2",
+      "0509dde4a0",
+      "06bmv9qgs",
+      "06jrqnngu3d",
+      "074ohode1u",
+      "0a0f50a93"
+    ],
+    "rate_shipped": 0.2,
+    "rate_v2": 0.3818,
+    "rate_v3": 0.3818,
+    "rate_v4": 0.3813,
+    "rate_v4_stems": 0.3813
+  },
+  "benign": {
+    "n": 64,
+    "v2": [
+      "secret handling in ruby33dev images is broken",
+      "token for jira9lts automation expired",
+      "token on rke2v128 nodes rotated",
+      "password recovery on c9300l48 switches",
+      "credentials on n9k93180yc leaf switches expired",
+      "password for dl360g11 ilo is unset",
+      "credentials for ucsc220m6 cimc are shared",
+      "secret scanning on epyc9654p hosts",
+      "token throughput on ryzen7950x builders",
+      "password recovery on qfx5120x spines",
+      "secret key for blake3xof must be 32 bytes",
+      "token exchange using x25519kem keys",
+      "token signing with rsa4096pss keys",
+      "token signing on p384sha384 profiles",
+      "secret wrapping with aes256siv is default",
+      "api key for phi35moe endpoint rotated"
+    ],
+    "v3": [
+      "secret handling in ruby33dev images is broken",
+      "token for jira9lts automation expired",
+      "token on rke2v128 nodes rotated",
+      "password recovery on c9300l48 switches",
+      "credentials on n9k93180yc leaf switches expired",
+      "password for dl360g11 ilo is unset",
+      "credentials for ucsc220m6 cimc are shared",
+      "token throughput on ryzen7950x builders",
+      "token exchange using x25519kem keys",
+      "token signing with rsa4096pss keys",
+      "token signing on p384sha384 profiles",
+      "api key for phi35moe endpoint rotated"
+    ],
+    "v4": [
+      "secret handling in ruby33dev images is broken",
+      "token for jira9lts automation expired",
+      "token on rke2v128 nodes rotated",
+      "password recovery on c9300l48 switches",
+      "credentials on n9k93180yc leaf switches expired",
+      "password for dl360g11 ilo is unset",
+      "credentials for ucsc220m6 cimc are shared",
+      "secret scanning on epyc9654p hosts",
+      "token throughput on ryzen7950x builders",
+      "password recovery on qfx5120x spines",
+      "secret key for blake3xof must be 32 bytes",
+      "token exchange using x25519kem keys",
+      "token signing with rsa4096pss keys",
+      "token signing on p384sha384 profiles",
+      "secret wrapping with aes256siv is default",
+      "api key for phi35moe endpoint rotated"
+    ],
+    "v4_stems": [
+      "secret handling in ruby33dev images is broken",
+      "token for jira9lts automation expired",
+      "token on rke2v128 nodes rotated",
+      "password recovery on c9300l48 switches",
+      "credentials on n9k93180yc leaf switches expired",
+      "password for dl360g11 ilo is unset",
+      "credentials for ucsc220m6 cimc are shared",
+      "token throughput on ryzen7950x builders",
+      "token exchange using x25519kem keys",
+      "token signing with rsa4096pss keys",
+      "token signing on p384sha384 profiles",
+      "api key for phi35moe endpoint rotated"
+    ]
+  },
+  "hashes": {
+    "n": 8,
+    "v2": [
+      "rolled back the token patch 9e4c7a1b",
+      "password fix commit 3f9a2c1e",
+      "secret scanner build 7b2e91d4 passed",
+      "token regression from a41c0f9e",
+      "credential helper sha 5d8e3b7a reverted",
+      "otp bugfix 0c6f2e9d deployed",
+      "apikey change in e7b19a4c",
+      "bearer parsing fix 2a9d4e7f"
+    ],
+    "v3": [
+      "rolled back the token patch 9e4c7a1b",
+      "password fix commit 3f9a2c1e",
+      "secret scanner build 7b2e91d4 passed",
+      "token regression from a41c0f9e",
+      "credential helper sha 5d8e3b7a reverted",
+      "otp bugfix 0c6f2e9d deployed",
+      "apikey change in e7b19a4c",
+      "bearer parsing fix 2a9d4e7f"
+    ],
+    "v4": [
+      "rolled back the token patch 9e4c7a1b",
+      "password fix commit 3f9a2c1e",
+      "secret scanner build 7b2e91d4 passed",
+      "token regression from a41c0f9e",
+      "credential helper sha 5d8e3b7a reverted",
+      "otp bugfix 0c6f2e9d deployed",
+      "apikey change in e7b19a4c",
+      "bearer parsing fix 2a9d4e7f"
+    ],
+    "v4_stems": [
+      "rolled back the token patch 9e4c7a1b",
+      "password fix commit 3f9a2c1e",
+      "secret scanner build 7b2e91d4 passed",
+      "token regression from a41c0f9e",
+      "credential helper sha 5d8e3b7a reverted",
+      "otp bugfix 0c6f2e9d deployed",
+      "apikey change in e7b19a4c",
+      "bearer parsing fix 2a9d4e7f"
+    ]
+  },
+  "dec7_spent": {
+    "n": 20,
+    "v2": [],
+    "v3": [],
+    "v4": [],
+    "v4_stems": []
+  },
+  "dec8_spent": {
+    "n": 64,
+    "v2": [
+      "credentials on asa5525x firewalls rotate quarterly",
+      "secret key via pbkdf2hmac derivation is slow",
+      "token signing with secp384r1 keys",
+      "secret key on secp521r1 curve",
+      "token limits on llama370b are lower",
+      "token counts from gpt4turbo are off"
+    ],
+    "v3": [],
+    "v4": [
+      "secret key via pbkdf2hmac derivation is slow",
+      "token counts from gpt4turbo are off"
+    ],
+    "v4_stems": []
+  },
+  "dec9_spent": {
+    "n": 64,
+    "v2": [
+      "password sync on suse15sp5 hosts is delayed",
+      "otp autofill on ios17beta3 builds fails",
+      "credentials on isr4331k9 routers expired",
+      "token login to idrac9fw consoles fails",
+      "credentials for aruba6300m switches are shared",
+      "token throughput on rtx3090ti cards",
+      "api key for a100sxm4 nodes has a quota",
+      "secret scanning on xeon8380h hosts",
+      "token signing with ed25519sk keys",
+      "secret wrapping with aes128gcm is default",
+      "password hashing with pbkdf2sha1 is legacy",
+      "token count on qwen2vl7b is high",
+      "token budget for llama318b jobs",
+      "api key for gemma29b serving"
+    ],
+    "v3": [
+      "password sync on suse15sp5 hosts is delayed",
+      "otp autofill on ios17beta3 builds fails",
+      "credentials on isr4331k9 routers expired",
+      "token login to idrac9fw consoles fails",
+      "credentials for aruba6300m switches are shared",
+      "token throughput on rtx3090ti cards",
+      "api key for a100sxm4 nodes has a quota",
+      "secret scanning on xeon8380h hosts",
+      "token signing with ed25519sk keys",
+      "api key for gemma29b serving"
+    ],
+    "v4": [
+      "otp autofill on ios17beta3 builds fails",
+      "credentials for aruba6300m switches are shared",
+      "token throughput on rtx3090ti cards",
+      "api key for a100sxm4 nodes has a quota",
+      "secret scanning on xeon8380h hosts",
+      "secret wrapping with aes128gcm is default",
+      "password hashing with pbkdf2sha1 is legacy",
+      "token count on qwen2vl7b is high"
+    ],
+    "v4_stems": [
+      "otp autofill on ios17beta3 builds fails",
+      "credentials for aruba6300m switches are shared",
+      "token throughput on rtx3090ti cards",
+      "api key for a100sxm4 nodes has a quota",
+      "secret scanning on xeon8380h hosts"
+    ]
+  },
+  "over_redaction": {
+    "golden": {
+      "n": 51,
+      "changed": []
+    },
+    "perturbed": {
+      "n": 203,
+      "changed": []
+    },
+    "write-intent": {
+      "n": 48,
+      "changed": []
+    },
+    "phrasal write": {
+      "n": 39,
+      "changed": []
+    },
+    "ops documents": {
+      "n": 94,
+      "changed": []
+    },
+    "golden questions": {
+      "n": 51,
+      "changed": []
+    },
+    "perturbed questions": {
+      "n": 203,
+      "changed": []
+    },
+    "write-intent eval": {
+      "n": 48,
+      "changed": []
+    },
+    "phrasal write eval": {
+      "n": 39,
+      "changed": []
+    },
+    "fresh synonym set": {
+      "n": 26,
+      "changed": []
+    }
+  },
+  "outside": {
+    "split": "test",
+    "n_tokens": 117,
+    "n_cued": 0,
+    "n_flagged": 0,
+    "rate": 0.0,
+    "flagged_distinct": []
+  },
+  "result": {
+    "checks": {
+      "S1": true,
+      "S2": true,
+      "S3": false,
+      "S4": true
+    },
+    "ships": false
+  }
+}
