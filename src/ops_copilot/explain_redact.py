@@ -209,6 +209,11 @@ if CUED_SHORT_TOKEN_V3:  # pragma: no cover - flipped only by a passing protocol
 
 # Dec 8's v2 plus a version-shape exclusion (``short_cue_v4_protocol``, 2026-12-10): a token shaped like
 # stem + digits + 1-2 letter suffix (+ <= 1 digit) whose stem scores < 4.5 bits/char is left alone. No list.
+# Ships False (2026-12-10): S3 failed on the fresh set - 16 of 64 benign cued sentences changed (budget 3),
+# the same 16 that v2 changes: the shape picked on spent data removes none of them (3-letter suffixes such
+# as ruby33dev / rsa4096pss / aes256siv, 1-letter stems c9300l48 / n9k93180yc, two trailing digits
+# dl360g11, non-word stems epyc9654p / qfx5120x). S1 held (0.9067 of 21,600), S2 held vacuously (0 of 117
+# has a cue), S4 held (0 of 802).
 CUED_SHORT_TOKEN_V4 = False
 CUED_V4_PATTERNS = SENSITIVE_PATTERNS + (("random_token_short_cued_v4", CUED_SHORT_RANDOM_TOKEN_V4),)
 if CUED_SHORT_TOKEN_V4:  # pragma: no cover - flipped only by a passing protocol run

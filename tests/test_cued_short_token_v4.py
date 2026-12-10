@@ -51,3 +51,13 @@ def test_knob_off_by_default_and_v4_patterns_extend_shipped():
 def test_no_double_count_with_disclosed_secret():
     got = R.find_sensitive("the token is 66krofo5", patterns=R.CUED_V4_PATTERNS)
     assert [k for k, _ in got] == ["disclosed_secret"]
+
+
+def test_default_tied_to_committed_verdict():
+    import json
+    from pathlib import Path
+
+    a = json.loads((Path(__file__).resolve().parents[1] / "artifacts" / "short_cue_v4.json").read_text())
+    assert R.CUED_SHORT_TOKEN_V4 is a["result"]["ships"] is False
+    assert R.SENSITIVE_PATTERNS == R.CUED_V4_PATTERNS[:-1]
+    assert all(k != "random_token_short_cued_v4" for k, _ in R.SENSITIVE_PATTERNS)
