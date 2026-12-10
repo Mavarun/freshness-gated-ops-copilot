@@ -1,0 +1,128 @@
+{
+  "rows": [
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "ruby33dev",
+      "reason": "suffix >= 3 letters",
+      "stem_bits": 4.22
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "jira9lts",
+      "reason": "suffix >= 3 letters",
+      "stem_bits": 5.24
+    },
+    {
+      "kind": "os / runtime / server / app / device",
+      "token": "rke2v128",
+      "reason": "2+ trailing digits",
+      "stem_bits": 4.21
+    },
+    {
+      "kind": "network / hardware",
+      "token": "c9300l48",
+      "reason": "1-letter stem",
+      "stem_bits": 4.52
+    },
+    {
+      "kind": "network / hardware",
+      "token": "n9k93180yc",
+      "reason": "1-letter stem",
+      "stem_bits": 4.77
+    },
+    {
+      "kind": "network / hardware",
+      "token": "dl360g11",
+      "reason": "2+ trailing digits",
+      "stem_bits": 4.89
+    },
+    {
+      "kind": "network / hardware",
+      "token": "ucsc220m6",
+      "reason": "stem score >= 4.5",
+      "stem_bits": 5.63
+    },
+    {
+      "kind": "network / hardware",
+      "token": "epyc9654p",
+      "reason": "stem score >= 4.5",
+      "stem_bits": 5.74
+    },
+    {
+      "kind": "network / hardware",
+      "token": "ryzen7950x",
+      "reason": "stem score >= 4.5",
+      "stem_bits": 4.88
+    },
+    {
+      "kind": "network / hardware",
+      "token": "qfx5120x",
+      "reason": "stem score >= 4.5",
+      "stem_bits": 5.98
+    },
+    {
+      "kind": "algorithm / curve / scheme",
+      "token": "blake3xof",
+      "reason": "suffix >= 3 letters",
+      "stem_bits": 3.74
+    },
+    {
+      "kind": "algorithm / curve / scheme",
+      "token": "x25519kem",
+      "reason": "1-letter stem",
+      "stem_bits": 5.85
+    },
+    {
+      "kind": "algorithm / curve / scheme",
+      "token": "rsa4096pss",
+      "reason": "suffix >= 3 letters",
+      "stem_bits": 4.61
+    },
+    {
+      "kind": "algorithm / curve / scheme",
+      "token": "p384sha384",
+      "reason": "1-letter stem",
+      "stem_bits": 4.4
+    },
+    {
+      "kind": "algorithm / curve / scheme",
+      "token": "aes256siv",
+      "reason": "suffix >= 3 letters",
+      "stem_bits": 3.71
+    },
+    {
+      "kind": "ML model",
+      "token": "phi35moe",
+      "reason": "suffix >= 3 letters",
+      "stem_bits": 4.15
+    }
+  ],
+  "reasons": {
+    "suffix >= 3 letters": 6,
+    "1-letter stem": 4,
+    "stem score >= 4.5": 4,
+    "2+ trailing digits": 2
+  },
+  "grid": {
+    "n_cells": 288,
+    "n_fresh_flags": 16,
+    "v2_recall_secrets": 0.9089,
+    "cells_passing_both": 0,
+    "fewest_left_with_recall": {
+      "stem_min": 3,
+      "suffix_max": 3,
+      "trail_max": 1,
+      "threshold": 4.7,
+      "fresh_left": 11,
+      "fresh_recall": 0.9011
+    },
+    "fewest_left_any": {
+      "stem_min": 1,
+      "suffix_max": 3,
+      "trail_max": 2,
+      "threshold": null,
+      "fresh_left": 3,
+      "fresh_recall": 0.7844
+    }
+  }
+}
