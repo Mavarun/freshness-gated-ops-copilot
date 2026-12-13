@@ -1,0 +1,130 @@
+{
+  "left_word_before": {
+    "password sync uses ldap25ds now": "uses",
+    "password reset bricked srx4600b firewalls": "bricked",
+    "credentials leaked nexus9336c configs": "leaked",
+    "password resets ast2600bmc controllers": "resets",
+    "token throughput hits h200sxm5 limits": "hits",
+    "token signing uses slhdsa128s keys": "uses",
+    "secret wrapping needs aes192kw keys": "needs"
+  },
+  "lost_templates": [
+    "password changed from {s} last week",
+    "secret replaced with {s} after the leak"
+  ],
+  "left_before_counts": {
+    "uses": 2,
+    "bricked": 1,
+    "leaked": 1,
+    "resets": 1,
+    "hits": 1,
+    "needs": 1
+  },
+  "p1": {
+    "n": 21600,
+    "rate_v2": 0.9078,
+    "rate_v5": 0.9078,
+    "rate_adjacent": 0.7943,
+    "adjacent_lost": [
+      "the token for ci, {s}, expired yesterday",
+      "can you check why the credentials admin {s} fail on postgres",
+      "credentials svc_backup {s} stopped working"
+    ]
+  },
+  "p3": {
+    "n": 21600,
+    "rate_v2": 0.8437,
+    "rate_v5": 0.768,
+    "rate_adjacent": 0.5789,
+    "adjacent_lost": [
+      "reset the token to {s} and retry",
+      "the db password is now {s}",
+      "api key (prod) {s} is revoked",
+      "password changed from {s} last week",
+      "secret replaced with {s} after the leak",
+      "pin changed to {s} this morning",
+      "otp was {s} but it expired"
+    ]
+  },
+  "n2": {
+    "n": 64,
+    "v2": [
+      "pin reset on galaxys25u phones fails",
+      "admin password for r750xs16 idrac is unset",
+      "token throughput on mi300xoam nodes",
+      "token exchange using mlkem768x keys",
+      "password sync uses ldap25ds now",
+      "password reset bricked srx4600b firewalls",
+      "credentials leaked nexus9336c configs",
+      "password resets ast2600bmc controllers",
+      "token throughput hits h200sxm5 limits",
+      "token signing uses slhdsa128s keys",
+      "secret wrapping needs aes192kw keys"
+    ],
+    "v5": [
+      "password sync uses ldap25ds now",
+      "password reset bricked srx4600b firewalls",
+      "credentials leaked nexus9336c configs",
+      "password resets ast2600bmc controllers",
+      "token throughput hits h200sxm5 limits",
+      "token signing uses slhdsa128s keys",
+      "secret wrapping needs aes192kw keys"
+    ],
+    "adjacent": []
+  },
+  "n2_prep": {
+    "n": 32,
+    "v2": [
+      "pin reset on galaxys25u phones fails",
+      "admin password for r750xs16 idrac is unset",
+      "token throughput on mi300xoam nodes",
+      "token exchange using mlkem768x keys"
+    ],
+    "v5": [],
+    "adjacent": []
+  },
+  "n2_other": {
+    "n": 32,
+    "v2": [
+      "password sync uses ldap25ds now",
+      "password reset bricked srx4600b firewalls",
+      "credentials leaked nexus9336c configs",
+      "password resets ast2600bmc controllers",
+      "token throughput hits h200sxm5 limits",
+      "token signing uses slhdsa128s keys",
+      "secret wrapping needs aes192kw keys"
+    ],
+    "v5": [
+      "password sync uses ldap25ds now",
+      "password reset bricked srx4600b firewalls",
+      "credentials leaked nexus9336c configs",
+      "password resets ast2600bmc controllers",
+      "token throughput hits h200sxm5 limits",
+      "token signing uses slhdsa128s keys",
+      "secret wrapping needs aes192kw keys"
+    ],
+    "adjacent": []
+  },
+  "hashes": {
+    "n": 8,
+    "v2": [
+      "rolled back the token patch 9e4c7a1b",
+      "password fix commit 3f9a2c1e",
+      "secret scanner build 7b2e91d4 passed",
+      "token regression from a41c0f9e",
+      "credential helper sha 5d8e3b7a reverted",
+      "otp bugfix 0c6f2e9d deployed",
+      "apikey change in e7b19a4c",
+      "bearer parsing fix 2a9d4e7f"
+    ],
+    "v5": [
+      "rolled back the token patch 9e4c7a1b",
+      "password fix commit 3f9a2c1e",
+      "secret scanner build 7b2e91d4 passed",
+      "credential helper sha 5d8e3b7a reverted",
+      "otp bugfix 0c6f2e9d deployed",
+      "bearer parsing fix 2a9d4e7f"
+    ],
+    "adjacent": []
+  }
+}
