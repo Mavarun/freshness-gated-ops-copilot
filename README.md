@@ -22,6 +22,79 @@ Every refusal also returns a structured, redacted `explanation` (gate, evidence 
 
 
 
+## Preposition context on the cued rule (2026-12-13): clears the preposition frame (4 -> 0 of 32 fresh benign sentences) but changes 7 of 64 overall (budget 3) and loses 0.0757 of fresh-paste recall (allowance 0.05), so `CUED_SHORT_TOKEN_V5` ships off
+
+Dec 10's weakness: four token features (score, runs, stems, shape) failed four fresh sets, so the next signal
+should be the words *around* the token. This slice picks a left-context rule on spent data only and tests it once
+on sets written today, with two changes to the protocol so the test is not decided by the author's habits.
+
+1. **Leak-free on purpose.** Redaction only: no synonym map, no held-out word (lag, bounce, reboot stay out), and
+   redaction never changes a decision. Cue, window, run floor (3) and threshold (5.5 bits/char) are Dec 8's.
+2. **Design on spent data** (`short_cue_v5_design.py`, `artifacts/short_cue_v5_design.{json,md}`): all 36 of v2's
+   flags on the 212 spent Dec 7-10 benign sentences sit right after a preposition, and no spent paste template has
+   one before the secret. `to` and `as` were kept out of every list a priori (`reset the password to {s}`). A 4-cell
+   grid (core / wide list x reach 1 / 2), selection rule fixed in the docstring, picks the core list (on, for, in,
+   with, from, via, using) at reach 1: 35 of 36 spent flags removed, 0 of 24 templates suppressed. Report only, on
+   real text: of 10 cued short tokens in the Stack Exchange train split, only 1 follows a preposition. The spent
+   sets were 93% this one frame (0.9292), so they over-represent exactly what the rule keys on.
+3. **Protocol first** (`short_cue_v5_protocol.py`, committed and pushed before the detector was coded or any new set
+   was scored): the cell above, frozen; fresh seed 13131, 300 secrets per family. Two additions: the 64 new benign
+   sentences carry a **frame quota** fixed before writing (32 after a preposition, 32 after a verb / noun / copula /
+   label, each half with the usual mix of kinds), and **24 fresh paste templates** measure the rule's cost on
+   secrets (S5), since the 24 spent templates have no preposition before the secret by construction. Soft leak,
+   disclosed: the author knew the rule when writing both.
+4. **Knob:** `explain_redact.CUED_SHORT_TOKEN_V5` (default `False`). `CUED_V5_PATTERNS` is the shipped list plus
+   `CUED_SHORT_RANDOM_TOKEN_V5` (`cued_v5()`: v2 plus `context_preps`; the token is judged exactly as v2 judges it).
+5. **Result** (`artifacts/short_cue_v5.{json,md}`):
+
+   | check | result | bar | holds |
+   | :--- | ---: | ---: | :--- |
+   | S1 cued pastes, spent templates (shipped redaction: 0 of 21,600) | 19,608 of 21,600 (0.9078) | >= 0.90 | True |
+   | S2 outside short tokens flagged | 0 of 117 (none has a cue) | <= 0.05 | True |
+   | S3 fresh benign cued sentences changed | 7 of 64 (v2: 11) | <= 3 | False |
+   | S4 queries / repo-text lines changed | 0 of 802 | 0 | True |
+   | S5 fresh paste templates, recall loss vs v2 | 0.8437 -> 0.7680 (loss 0.0757) | <= 0.05 | False |
+
+   **S3 and S5 fail, so `CUED_SHORT_TOKEN_V5` ships off.** The guess written before the run was S3 5-10 and S5 loss
+   0.06-0.08, ships off; both landed inside it. By frame: after a preposition, v2 changes 4 of 32 and v5 0; in the
+   other frames, 7 of 32 for both. The lost secrets come from `password changed from {s} last week` and `secret
+   replaced with {s} after the leak` (every secret in both). The two `to` templates keep theirs. Report only: 6 of
+   8 cued commit hashes are still redacted; the spent Dec 7-10 sets go 36 -> 1 (they chose the list, so this is
+   not evidence).
+6. **Post-hoc** (`artifacts/short_cue_v5_posthoc.{json,md}`, selects nothing; the sets are now spent): all 7 kept
+   flags sit right after a verb (`uses` x2, `bricked`, `leaked`, `resets`, `hits`, `needs`). The opposite reading,
+   a hit only when the cue word is right before the token, changes 0 of 64 benign sentences, but recall drops to
+   0.7943 on the spent templates and 0.5789 on the fresh ones (7 of 24 lost, e.g. `the db password is now {s}`).
+   Left context alone moves along one trade-off: fewer benign flags cost missed secrets on both sides.
+7. **Reproduce:** `make short-cue-v5-design short-cue-v5 short-cue-v5-posthoc RAW=/path/to/se_qa_raw` (the SE
+   readings need the pinned raw pages), then `pytest tests/test_short_cue_v5*.py tests/test_cued_short_token_v5.py
+   tests/test_readme_short_cue_v5_numbers.py`. The design reading, S1, S3, S4, S5, the report-only sets and the
+   post-hoc re-run offline in CI.
+
+### Assumptions and limits
+
+- Positives are synthetic, uniformly random strings in hand-written templates; the 24 fresh templates are one
+  author's guess at how people paste a secret, not a sample. S5's result depends on how many of them put a
+  preposition before the secret (2 of 24 in the list here).
+- The frame quota (32 / 32) is a choice, not a measured rate. Real text gave only 10 cued short tokens (1 after a
+  preposition), too few to set the quota from.
+- The word list was picked on 36 spent flags that were nearly all one frame; the grid could not tell the lists
+  apart (every cell removed 35).
+- S2 is vacuous again: 0 of 117 outside short tokens has a cue in front.
+
+### Weaknesses
+
+- Five fresh sets in a row have failed (Dec 7-10 on token features, Dec 13 on left context). Left context fails
+  in both directions: prepositions also introduce real secrets (`changed from {s}`), and verbs introduce names
+  (`uses ldap25ds`). The untested side is *right* context: the kept names are followed by a plural product noun
+  (`firewalls`, `controllers`, `keys`, `limits`), and the pastes by a time phrase, a verb or the end of the text.
+  The next protocol should test that on another fresh set, with the same frame quota and fresh templates. If it
+  fails too, the honest call is to stop this series and keep cued short secrets out of scope.
+- A short commit hash after a credential word is random by construction (6 of 8 still redacted); mild
+  over-redaction, never a decision change.
+- Uncued pastes stay out of reach by design; held-out ANSWER stays 0 of 9.
+
+
 ## Version-shape test on the cued rule (2026-12-10): catches 19,584 of 21,600 cued pastes but changes 16 of 64 fresh benign cued sentences (budget 3), so `CUED_SHORT_TOKEN_V4` ships off
 
 Dec 9's weakness: product names with a version or part number after a credential word look random to the
@@ -85,7 +158,7 @@ data only and tests it once on sets written today.
   (Dec 7-10): version names (`rsa4096pss`, `c9300l48`, `epyc9654p`) overlap random 8-11 character strings in every
   feature tried (score, runs, stems, shape). The next honest step is context, not the token: e.g. a product noun
   after the token (`switches`, `nodes`, `keys`) or a preposition before it (`on`, `for`, `with`), pre-registered on
-  another fresh set. Until then the knobs stay off.
+  another fresh set. Until then the knobs stay off. (Dec 13: the preposition side was tested and failed; see above.)
 - A short commit hash after a credential word is random by construction (8 of 8 redacted); mild over-redaction,
   never a decision change.
 - Uncued pastes stay out of reach by design; held-out ANSWER stays 0 of 9.
