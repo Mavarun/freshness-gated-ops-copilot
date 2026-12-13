@@ -532,7 +532,7 @@ class CuedShortTokenDetector(RandomTokenDetector):
     def __init__(self, threshold: float | None = None, window: int | None = None,
                  model: CharTrigramModel | None = None, min_runs: int = 0,
                  exclude_stems: frozenset[str] | None = None, exclude_shape=None,
-                 stem_max_bits: float | None = None):
+                 stem_max_bits: float | None = None, context_preps: frozenset[str] | None = None):
         from ops_copilot import short_cue_protocol as C
 
         super().__init__(C.CUE_THRESHOLD if threshold is None else threshold, model)
@@ -541,6 +541,7 @@ class CuedShortTokenDetector(RandomTokenDetector):
         self.exclude_stems = frozenset(exclude_stems or ())
         self.exclude_shape = exclude_shape
         self.stem_max_bits = stem_max_bits
+        self.context_preps = frozenset(context_preps or ())
 
     def is_random(self, token: str) -> bool:
         from ops_copilot import short_token_protocol as P
@@ -577,12 +578,16 @@ class CuedShortTokenDetector(RandomTokenDetector):
         w = list(before)[-self.window:] if self.window > 0 else []
         return bool(C.CUE_WORDS & set(w)) or any(p in C.CUE_BIGRAMS for p in zip(w, w[1:]))
 
+    def prep_object(self, before: Sequence[str]) -> bool:
+        """True when the word right before the token is in ``context_preps`` (the token reads as a name, not a paste)."""
+        return bool(self.context_preps) and bool(before) and before[-1] in self.context_preps
+
     def finditer(self, text: str) -> Iterator[_Match]:
         words: list[str] = []
         for m in _RUN_RE.finditer(text or ""):
             a, b = _strip_span(text, m.start(), m.end())
             tok = text[a:b]
-            if b > a and self.is_random(tok) and self.cued(words):
+            if b > a and self.is_random(tok) and self.cued(words) and not self.prep_object(words):
                 yield _Match(text, (a, b))
             words.append(tok.lower())
 
@@ -639,3 +644,19 @@ def cued_v4(with_stems: bool = False) -> CuedShortTokenDetector:
 
 
 CUED_SHORT_RANDOM_TOKEN_V4 = cued_v4()
+
+
+def cued_v5() -> CuedShortTokenDetector:
+    """The Dec 13 pre-registered rule (``short_cue_v5_protocol``): Dec 8's v2 plus the preposition-context exclusion.
+
+    The token itself is judged exactly as v2 judges it; only its left neighbour can veto a hit.
+    """
+    from ops_copilot import short_cue_v2_protocol as V2
+    from ops_copilot import short_cue_v5_protocol as V
+
+    d = CuedShortTokenDetector(threshold=V2.V2_THRESHOLD, min_runs=V2.V2_MIN_RUNS, context_preps=V.CONTEXT_PREPS)
+    d.pattern = "<cued short-token detector v5 (v2 + no hit right after on/for/in/with/from/via/using)>"
+    return d
+
+
+CUED_SHORT_RANDOM_TOKEN_V5 = cued_v5()
