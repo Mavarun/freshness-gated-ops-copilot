@@ -222,6 +222,11 @@ if CUED_SHORT_TOKEN_V4:  # pragma: no cover - flipped only by a passing protocol
 
 # Dec 8's v2 plus a context exclusion (``short_cue_v5_protocol``, 2026-12-13): no hit when the word right before
 # the token is on / for / in / with / from / via / using (the token reads as a name). No list, no token feature.
+# Ships False (2026-12-13): S3 failed - 7 of 64 fresh benign cued sentences changed (budget 3); the rule cleared
+# the preposition half (v2 4 -> 0 of 32) but none of the other half (7 -> 7 of 32, every one after a verb:
+# "password sync uses ldap25ds", "token throughput hits h200sxm5"). S5 failed too - recall on 24 fresh paste
+# templates fell 0.8437 -> 0.7680 (loss 0.0757 > 0.05) because "password changed from {s}" and "secret replaced
+# with {s}" lose every secret. S1 (0.9078 of 21,600), S2 (vacuously, 0 of 117 cued) and S4 (0 of 802) held.
 CUED_SHORT_TOKEN_V5 = False
 CUED_V5_PATTERNS = SENSITIVE_PATTERNS + (("random_token_short_cued_v5", CUED_SHORT_RANDOM_TOKEN_V5),)
 if CUED_SHORT_TOKEN_V5:  # pragma: no cover - flipped only by a passing protocol run
