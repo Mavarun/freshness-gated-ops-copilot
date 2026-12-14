@@ -532,7 +532,8 @@ class CuedShortTokenDetector(RandomTokenDetector):
     def __init__(self, threshold: float | None = None, window: int | None = None,
                  model: CharTrigramModel | None = None, min_runs: int = 0,
                  exclude_stems: frozenset[str] | None = None, exclude_shape=None,
-                 stem_max_bits: float | None = None, context_preps: frozenset[str] | None = None):
+                 stem_max_bits: float | None = None, context_preps: frozenset[str] | None = None,
+                 head_noun_veto: bool = False):
         from ops_copilot import short_cue_protocol as C
 
         super().__init__(C.CUE_THRESHOLD if threshold is None else threshold, model)
@@ -542,6 +543,7 @@ class CuedShortTokenDetector(RandomTokenDetector):
         self.exclude_shape = exclude_shape
         self.stem_max_bits = stem_max_bits
         self.context_preps = frozenset(context_preps or ())
+        self.head_noun_veto = bool(head_noun_veto)
 
     def is_random(self, token: str) -> bool:
         from ops_copilot import short_token_protocol as P
@@ -582,13 +584,24 @@ class CuedShortTokenDetector(RandomTokenDetector):
         """True when the word right before the token is in ``context_preps`` (the token reads as a name, not a paste)."""
         return bool(self.context_preps) and bool(before) and before[-1] in self.context_preps
 
+    def head_noun(self, after: Sequence[str]) -> bool:
+        """True when the token reads as a modifier of a plural head noun (Dec 14 right-context veto)."""
+        if not self.head_noun_veto:
+            return False
+        from ops_copilot import short_cue_v6_design as D
+        from ops_copilot import short_cue_v6_protocol as V
+
+        return D.head_noun_after(list(after[:2]), D.LISTS[V.ARG_LIST], V.MIN_PLURAL_LEN)
+
     def finditer(self, text: str) -> Iterator[_Match]:
+        spans = [_strip_span(text, m.start(), m.end()) for m in _RUN_RE.finditer(text or "")]
         words: list[str] = []
-        for m in _RUN_RE.finditer(text or ""):
-            a, b = _strip_span(text, m.start(), m.end())
+        for i, (a, b) in enumerate(spans):
             tok = text[a:b]
             if b > a and self.is_random(tok) and self.cued(words) and not self.prep_object(words):
-                yield _Match(text, (a, b))
+                if not (self.head_noun_veto
+                        and self.head_noun([text[x:y].lower() for x, y in spans[i + 1:i + 3] if y > x])):
+                    yield _Match(text, (a, b))
             words.append(tok.lower())
 
 
@@ -660,3 +673,19 @@ def cued_v5() -> CuedShortTokenDetector:
 
 
 CUED_SHORT_RANDOM_TOKEN_V5 = cued_v5()
+
+
+def cued_v6() -> CuedShortTokenDetector:
+    """The Dec 14 pre-registered rule (``short_cue_v6_protocol``): Dec 8's v2 plus the plural head noun veto.
+
+    The token itself is judged exactly as v2 judges it, and the left context is v2's; only the two words after the
+    token can veto a hit.
+    """
+    from ops_copilot import short_cue_v2_protocol as V2
+
+    d = CuedShortTokenDetector(threshold=V2.V2_THRESHOLD, min_runs=V2.V2_MIN_RUNS, head_noun_veto=True)
+    d.pattern = "<cued short-token detector v6 (v2 + no hit before a plural head noun)>"
+    return d
+
+
+CUED_SHORT_RANDOM_TOKEN_V6 = cued_v6()
