@@ -1,0 +1,122 @@
+{
+  "series": [
+    {
+      "date": "2026-12-07",
+      "rule": "cue word in the 3 tokens before, >= 5.5 bits/char",
+      "n": 20,
+      "changed": 4,
+      "budget": 1,
+      "fresh_template_loss": null,
+      "ships": false
+    },
+    {
+      "date": "2026-12-08",
+      "rule": "v1 + >= 3 letter/digit runs",
+      "n": 64,
+      "changed": 6,
+      "budget": 3,
+      "fresh_template_loss": null,
+      "ships": false
+    },
+    {
+      "date": "2026-12-09",
+      "rule": "v2 + known-name stems",
+      "n": 64,
+      "changed": 10,
+      "budget": 3,
+      "fresh_template_loss": null,
+      "ships": false
+    },
+    {
+      "date": "2026-12-10",
+      "rule": "v2 + version shape",
+      "n": 64,
+      "changed": 16,
+      "budget": 3,
+      "fresh_template_loss": null,
+      "ships": false
+    },
+    {
+      "date": "2026-12-13",
+      "rule": "v2 + no hit after a preposition (left context)",
+      "n": 64,
+      "changed": 7,
+      "budget": 3,
+      "fresh_template_loss": 0.0757,
+      "ships": false
+    },
+    {
+      "date": "2026-12-14",
+      "rule": "v2 + no hit before a plural head noun (right context)",
+      "n": 64,
+      "changed": 10,
+      "budget": 3,
+      "fresh_template_loss": 0.15,
+      "ships": false
+    }
+  ],
+  "both_contexts": {
+    "dec13": {
+      "benign_changed": {
+        "v2": 11,
+        "v5": 7,
+        "v6": 2,
+        "both": 1
+      },
+      "n_benign": 64,
+      "n_pastes": 2160,
+      "recall": {
+        "v2": 0.7972,
+        "v5": 0.7213,
+        "v6": 0.7972,
+        "both": 0.7213
+      }
+    },
+    "dec14": {
+      "benign_changed": {
+        "v2": 18,
+        "v5": 7,
+        "v6": 10,
+        "both": 7
+      },
+      "n_benign": 64,
+      "n_pastes": 2160,
+      "recall": {
+        "v2": 0.8731,
+        "v5": 0.8731,
+        "v6": 0.7213,
+        "both": 0.7213
+      }
+    }
+  },
+  "blind_spot": {
+    "n_sentences": 340,
+    "n_v2_flags": 65,
+    "n_left_by_both": 8,
+    "left": [
+      "password sync uses ldap25ds now",
+      "credentials broke pgsql18rc replication",
+      "password sync uses ldap26ds today",
+      "password reset bricked srx5800e firmware",
+      "token throughput hit h20pcie96 ceiling",
+      "token signing uses mldsa65pk today",
+      "secret wrapping needs aes256kwp mode",
+      "token budget hit llama4mav ceiling"
+    ],
+    "word_before": {
+      "uses": 3,
+      "hit": 2,
+      "broke": 1,
+      "bricked": 1,
+      "needs": 1
+    },
+    "word_after": {
+      "today": 2,
+      "ceiling": 2,
+      "now": 1,
+      "replication": 1,
+      "firmware": 1,
+      "mode": 1
+    }
+  }
+}
