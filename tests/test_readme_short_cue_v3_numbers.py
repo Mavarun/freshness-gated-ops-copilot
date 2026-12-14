@@ -22,11 +22,11 @@ def _caught(p, k):
 
 def test_newest_first_and_head():
     heads = [h for h in TEXT.splitlines() if h.startswith("## ")]
-    assert heads[2].startswith(HEAD)
-    assert heads[3].startswith("## Pre-registered tighter cue rule on a fresh set (2026-12-08)")
+    assert heads[3].startswith(HEAD)
+    assert heads[4].startswith("## Pre-registered tighter cue rule on a fresh set (2026-12-08)")
     p1, b = A["cued"], A["benign"]
     assert (f"catches {_caught(p1, 'v3'):,} of {p1['n']:,} cued pastes but changes {len(b['v3'])} of {b['n']} fresh "
-            f"benign cued sentences (budget 3), so `CUED_SHORT_TOKEN_V3` ships off") in heads[2]
+            f"benign cued sentences (budget 3), so `CUED_SHORT_TOKEN_V3` ships off") in heads[3]
 
 
 def test_table_and_result():
