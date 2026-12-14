@@ -235,6 +235,12 @@ if CUED_SHORT_TOKEN_V5:  # pragma: no cover - flipped only by a passing protocol
 # Dec 8's v2 plus a right-context veto (``short_cue_v6_protocol``, 2026-12-14): no hit when the word right after
 # the token is plural-shaped and the word after that opens no verb argument (the token reads as a name modifying
 # its head noun: "password resets ast2600bmc controllers"). No list of names, no token feature, no left context.
+# Ships False (2026-12-14): S3 failed - 10 of 64 fresh benign cued sentences changed (budget 3); the rule cleared
+# the plural half (v2 9 -> 1 of 32) but none of the other half (9 -> 9 of 32: a singular noun, "today", "failed"
+# after the name). S5 failed too - recall on 24 fresh paste templates fell 0.8750 -> 0.7250 (loss 0.15 > 0.05):
+# a 3rd-person verb with no argument after the secret ("expires tonight", "seems wrong") reads as a head noun.
+# S1 (0.9000 of 21,600), S2 (vacuously, 0 of 117 cued) and S4 (0 of 802) held. Sixth failed fresh set: the
+# cued short-secret series stops here and cued short secrets stay out of scope (README, Dec 14).
 CUED_SHORT_TOKEN_V6 = False
 CUED_V6_PATTERNS = SENSITIVE_PATTERNS + (("random_token_short_cued_v6", CUED_SHORT_RANDOM_TOKEN_V6),)
 if CUED_SHORT_TOKEN_V6:  # pragma: no cover - flipped only by a passing protocol run
