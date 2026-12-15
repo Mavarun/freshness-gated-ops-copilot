@@ -57,6 +57,7 @@ from ops_copilot.datamuse_senses import DatamuseSense
 from ops_copilot.wordnet_senses import ChainedNounSense, WordNetNounSense
 from ops_copilot.resource_agreement import AgreementSense
 from ops_copilot.dupe_paraphrase import DupeParaphraseSense
+from ops_copilot.ops_vectors import OpsVectorSense
 from ops_copilot.write_targets import EntityRegistry, default_registry
 
 
@@ -242,15 +243,26 @@ class Copilot:
             if self.config.use_dupe_paraphrase
             else None
         )
+        self.opsvec = (
+            OpsVectorSense.from_corpus(
+                texts,
+                min_cos=self.config.ops_vectors_min_cos,
+                scope=self.config.ops_vectors_scope,
+                max_neighbours=self.config.ops_vectors_max_neighbours,
+            )
+            if self.config.use_ops_vectors
+            else None
+        )
         # One noun read-path slot: Wiktionary gloss sense first, then WordNet,
-        # then Datamuse means-like, then resource agreement, then duplicate paraphrases.
-        for name in ("wordnet_scope", "datamuse_scope", "dupe_scope"):
+        # then Datamuse means-like, then resource agreement, then duplicate paraphrases,
+        # then ops-usage vectors.
+        for name in ("wordnet_scope", "datamuse_scope", "dupe_scope", "ops_vectors_scope"):
             if getattr(self.config, name) not in ("known", "lone", "all"):
                 raise ValueError(
                     f"{name} must be 'known', 'lone' or 'all', got {getattr(self.config, name)!r}"
                 )
         self.noun_sense = ChainedNounSense.of(
-            self.noun_gloss, self.wordnet_noun, self.datamuse, self.agreement, self.dupe
+            self.noun_gloss, self.wordnet_noun, self.datamuse, self.agreement, self.dupe, self.opsvec
         )
         # Known-only and lone-unknown backoffs stay out of the retrieval rewrite.
         retrieve_noun = ChainedNounSense.of(
@@ -259,6 +271,7 @@ class Copilot:
             self.datamuse if self.config.datamuse_scope == "all" else None,
             self.agreement if self.config.agreement_scope == "all" else None,
             self.dupe if self.config.dupe_scope == "all" else None,
+            self.opsvec if self.config.ops_vectors_scope == "all" else None,
         )
         noun_known = (
             self.config.noun_gloss_sense_known_words
@@ -268,6 +281,7 @@ class Copilot:
                 or self.datamuse is not None
                 or self.agreement is not None
                 or self.dupe is not None
+                or self.opsvec is not None
             )
         )
         self.retriever = Retriever(

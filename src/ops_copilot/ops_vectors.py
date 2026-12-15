@@ -303,3 +303,91 @@ class NeighbourTable:
 def load_table(path: str | None = None) -> NeighbourTable:
     raw = json.loads(gzip.decompress(Path(path or DEFAULT_TABLE).read_bytes()))
     return NeighbourTable({k: [tuple(x) for x in v] for k, v in raw["neighbours"].items()}, raw["meta"])
+
+
+SCOPES = ("known", "lone", "all")
+MIN_WORD_LEN = 3
+
+
+@dataclass
+class OpsVectorSense:
+    """Corpus words whose ops-usage vectors are nearest to a query word (noun read-path backoff).
+
+    A candidate is a table neighbour with cosine >= ``min_cos`` that is a corpus word (directly or
+    by plural fold) and is not the query word itself, in table order (the ``cos_cooc`` rank).
+    Scopes as in ``DupeParaphraseSense``: ``known`` expands corpus words only, ``lone`` also maps
+    an unknown word when it is the query's only unknown content word, ``all`` maps every unknown
+    word. No candidate means the word stays a high-weight unknown and grounding refuses as before.
+    """
+
+    corpus_words: frozenset
+    table: NeighbourTable
+    min_cos: float = 0.65
+    scope: str = "known"
+    max_neighbours: int = 1
+    suspend_unknown: bool = False
+
+    term_kind = "ops_vectors"
+
+    def __post_init__(self) -> None:
+        if self.scope not in SCOPES:
+            raise ValueError(f"scope must be one of {SCOPES}, got {self.scope!r}")
+        if self.min_cos < float(self.table.meta.get("floor", FLOOR)):
+            raise ValueError("min_cos must be >= the table's build floor")
+        if self.max_neighbours < 1:
+            raise ValueError("max_neighbours must be >= 1")
+        self._cache: dict = {}
+
+    @classmethod
+    def from_corpus(cls, corpus_texts: list[str], table: NeighbourTable | None = None, **kw) -> "OpsVectorSense":
+        from ops_copilot.word_vectors import corpus_words
+
+        return cls(frozenset(corpus_words(corpus_texts)), table or load_table(), **kw)
+
+    @property
+    def lone_unknown(self) -> bool:
+        return self.scope == "lone"
+
+    def set_suspend_unknown(self, value: bool) -> None:
+        self.suspend_unknown = bool(value)
+
+    @staticmethod
+    def lookupable(token: str) -> bool:
+        from ops_copilot.text import is_identifier
+
+        return token.isalpha() and not is_identifier(token) and len(token) >= MIN_WORD_LEN
+
+    def _in_corpus(self, w: str) -> str | None:
+        if w in self.corpus_words:
+            return w
+        for v in (w + "s", w + "es"):
+            if v in self.corpus_words and fold_token(v) == w:
+                return v
+        return None
+
+    def candidates(self, token: str) -> list[tuple[str, float]]:
+        tok = token.lower()
+        same = {tok, fold_token(tok)}
+        out = []
+        for other, cos, _score in self.table.get(tok):
+            if cos < self.min_cos or other in same or fold_token(other) in same:
+                continue
+            word = self._in_corpus(other)
+            if word is not None and word not in same and word not in {w for w, _ in out}:
+                out.append((word, float(cos)))
+        return out
+
+    def neighbours(self, token: str) -> tuple:
+        from ops_copilot.semantic import Neighbour
+
+        if not self.lookupable(token):
+            return ()
+        tok = token.lower()
+        known = tok in self.corpus_words or fold_token(tok) in self.corpus_words
+        if not known and (self.scope == "known" or self.suspend_unknown):
+            return ()
+        if tok not in self._cache:
+            self._cache[tok] = tuple(
+                Neighbour(w, c, "ops_vectors") for w, c in self.candidates(tok)[: self.max_neighbours]
+            )
+        return self._cache[tok]

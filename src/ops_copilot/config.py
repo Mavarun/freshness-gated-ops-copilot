@@ -193,6 +193,14 @@ class CopilotConfig:
     dupe_min_ratio: float = 2.0
     dupe_scope: str = "known"
     dupe_max_neighbours: int = 1
+    # Ops-usage vectors (ops_vectors.py, 2026-12-15): PPMI-SVD vectors learned from the
+    # full Server Fault + Unix & Linux dumps map a query word onto its nearest corpus
+    # words (cosine >= ops_vectors_min_cos, cos_cooc rank). Scope known / lone / all as
+    # for WordNet. Off until the frozen protocol (ops_vectors_protocol.py) says otherwise.
+    use_ops_vectors: bool = False
+    ops_vectors_min_cos: float = 0.65
+    ops_vectors_scope: str = "known"
+    ops_vectors_max_neighbours: int = 1
     # PII/secret redaction gate: refuse unauthorized leaks; mask authorized contacts.
     use_pii_gate: bool = True
     # Typo tolerance: unknown plain words snap to a unique corpus word within
