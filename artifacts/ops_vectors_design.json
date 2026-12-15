@@ -1,0 +1,823 @@
+{
+  "n_dev_items": 63,
+  "chosen": {
+    "window": 1,
+    "rank": "cos_cooc"
+  },
+  "floor": 0.65,
+  "floor_curve": [
+    {
+      "floor": 0.3,
+      "hits": 8,
+      "misses": 43
+    },
+    {
+      "floor": 0.35,
+      "hits": 7,
+      "misses": 37
+    },
+    {
+      "floor": 0.4,
+      "hits": 6,
+      "misses": 21
+    },
+    {
+      "floor": 0.45,
+      "hits": 6,
+      "misses": 14
+    },
+    {
+      "floor": 0.5,
+      "hits": 4,
+      "misses": 10
+    },
+    {
+      "floor": 0.55,
+      "hits": 3,
+      "misses": 9
+    },
+    {
+      "floor": 0.6,
+      "hits": 1,
+      "misses": 2
+    },
+    {
+      "floor": 0.65,
+      "hits": 1,
+      "misses": 1
+    },
+    {
+      "floor": 0.7,
+      "hits": 1,
+      "misses": 0
+    },
+    {
+      "floor": 0.75,
+      "hits": 1,
+      "misses": 0
+    },
+    {
+      "floor": 0.8,
+      "hits": 1,
+      "misses": 0
+    },
+    {
+      "floor": 0.85,
+      "hits": 0,
+      "misses": 0
+    }
+  ],
+  "cells": [
+    {
+      "window": 1,
+      "rank": "cos",
+      "n": 63,
+      "covered": 51,
+      "hits": 6,
+      "in_top3": 15,
+      "hit_cos_median": 0.492,
+      "miss_cos_median": 0.469
+    },
+    {
+      "window": 1,
+      "rank": "cos_cooc",
+      "n": 63,
+      "covered": 51,
+      "hits": 8,
+      "in_top3": 15,
+      "hit_cos_median": 0.492,
+      "miss_cos_median": 0.388
+    },
+    {
+      "window": 2,
+      "rank": "cos",
+      "n": 63,
+      "covered": 56,
+      "hits": 3,
+      "in_top3": 14,
+      "hit_cos_median": 0.541,
+      "miss_cos_median": 0.466
+    },
+    {
+      "window": 2,
+      "rank": "cos_cooc",
+      "n": 63,
+      "covered": 56,
+      "hits": 4,
+      "in_top3": 10,
+      "hit_cos_median": 0.5075000000000001,
+      "miss_cos_median": 0.3965
+    },
+    {
+      "window": 5,
+      "rank": "cos",
+      "n": 63,
+      "covered": 54,
+      "hits": 4,
+      "in_top3": 14,
+      "hit_cos_median": 0.514,
+      "miss_cos_median": 0.511
+    },
+    {
+      "window": 5,
+      "rank": "cos_cooc",
+      "n": 63,
+      "covered": 54,
+      "hits": 5,
+      "in_top3": 11,
+      "hit_cos_median": 0.494,
+      "miss_cos_median": 0.39
+    }
+  ],
+  "chosen_rows": [
+    {
+      "pair": "page->alert",
+      "word": "alert",
+      "key": [
+        "page"
+      ],
+      "top1": "messages",
+      "cos": 0.402,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "patch->update",
+      "word": "update",
+      "key": [
+        "patch"
+      ],
+      "top1": "reinstall",
+      "cos": 0.37,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "replicas->pods",
+      "word": "pods",
+      "key": [
+        "replicas"
+      ],
+      "top1": "hpa",
+      "cos": 0.574,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "replicas->instances",
+      "word": "instances",
+      "key": [
+        "replicas"
+      ],
+      "top1": "container",
+      "cos": 0.408,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "enabled->switched on",
+      "word": "switched",
+      "key": [],
+      "top1": "installed",
+      "cos": 0.388,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "utilization->usage",
+      "word": "usage",
+      "key": [
+        "utilization"
+      ],
+      "top1": "utilization",
+      "cos": 0.823,
+      "hit": true,
+      "in_top3": true
+    },
+    {
+      "pair": "utilization->saturation",
+      "word": "saturation",
+      "key": [
+        "utilization"
+      ],
+      "top1": "qps",
+      "cos": 0.323,
+      "hit": false,
+      "in_top3": true
+    },
+    {
+      "pair": "mitigation->remediation",
+      "word": "remediation",
+      "key": [
+        "mitigation"
+      ],
+      "top1": "hardening",
+      "cos": 0.426,
+      "hit": false,
+      "in_top3": true
+    },
+    {
+      "pair": "recommend->suggest",
+      "word": "suggest",
+      "key": [],
+      "top1": "mentioned",
+      "cos": 0.598,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "runbook->playbook",
+      "word": "playbook",
+      "key": [
+        "runbook"
+      ],
+      "top1": "manifest",
+      "cos": 0.559,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "procedure->process",
+      "word": "process",
+      "key": [
+        "procedure"
+      ],
+      "top1": "sessions",
+      "cos": 0.371,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "email->e-mail",
+      "word": "e-mail",
+      "key": [
+        "email"
+      ],
+      "top1": null,
+      "cos": null,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "token->secret",
+      "word": "secret",
+      "key": [
+        "token"
+      ],
+      "top1": "password",
+      "cos": 0.55,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "schedule->calendar",
+      "word": "calendar",
+      "key": [
+        "schedule"
+      ],
+      "top1": "mailbox",
+      "cos": 0.558,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "window->timeframe",
+      "word": "timeframe",
+      "key": [
+        "window"
+      ],
+      "top1": null,
+      "cos": null,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "on-call->on-duty",
+      "word": "on-duty",
+      "key": [
+        "on-call"
+      ],
+      "top1": null,
+      "cos": null,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "on-call->pager",
+      "word": "pager",
+      "key": [
+        "on-call"
+      ],
+      "top1": null,
+      "cos": null,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "primary->lead",
+      "word": "lead",
+      "key": [
+        "primary"
+      ],
+      "top1": "seeing",
+      "cos": 0.343,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "outage->incident",
+      "word": "incident",
+      "key": [
+        "outage"
+      ],
+      "top1": "failures",
+      "cos": 0.378,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "deploy->release",
+      "word": "release",
+      "key": [
+        "deploy"
+      ],
+      "top1": "update",
+      "cos": 0.432,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "remaining->leftover",
+      "word": "leftover",
+      "key": [
+        "remaining"
+      ],
+      "top1": "stale",
+      "cos": 0.372,
+      "hit": false,
+      "in_top3": true
+    },
+    {
+      "pair": "current->present",
+      "word": "present",
+      "key": [],
+      "top1": "target",
+      "cos": 0.387,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "current->latest",
+      "word": "latest",
+      "key": [],
+      "top1": "installed",
+      "cos": 0.551,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "freeze->lockdown",
+      "word": "lockdown",
+      "key": [
+        "freeze"
+      ],
+      "top1": null,
+      "cos": null,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "freeze->moratorium",
+      "word": "moratorium",
+      "key": [
+        "freeze"
+      ],
+      "top1": null,
+      "cos": null,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "production->prod",
+      "word": "prod",
+      "key": [
+        "production"
+      ],
+      "top1": "tests",
+      "cos": 0.369,
+      "hit": false,
+      "in_top3": true
+    },
+    {
+      "pair": "maintenance->upkeep",
+      "word": "upkeep",
+      "key": [
+        "maintenance"
+      ],
+      "top1": null,
+      "cos": null,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "maintenance->servicing",
+      "word": "servicing",
+      "key": [
+        "maintenance"
+      ],
+      "top1": null,
+      "cos": null,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "database->datastore",
+      "word": "datastore",
+      "key": [
+        "database"
+      ],
+      "top1": "cluster",
+      "cos": 0.317,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "feature flag->feature toggle",
+      "word": "toggle",
+      "key": [
+        "feature",
+        "flag"
+      ],
+      "top1": "disable",
+      "cos": 0.386,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "feature flag->feature switch",
+      "word": "switch",
+      "key": [
+        "feature",
+        "flag"
+      ],
+      "top1": "bridge",
+      "cos": 0.384,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "flag->toggle",
+      "word": "toggle",
+      "key": [
+        "flag"
+      ],
+      "top1": "disable",
+      "cos": 0.386,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "flag->switch",
+      "word": "switch",
+      "key": [
+        "flag"
+      ],
+      "top1": "bridge",
+      "cos": 0.384,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "rollback->revert",
+      "word": "revert",
+      "key": [
+        "rollback"
+      ],
+      "top1": "change",
+      "cos": 0.469,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "rollback->undo",
+      "word": "undo",
+      "key": [
+        "rollback"
+      ],
+      "top1": "rollback",
+      "cos": 0.553,
+      "hit": true,
+      "in_top3": true
+    },
+    {
+      "pair": "owns->maintains",
+      "word": "maintains",
+      "key": [
+        "owns"
+      ],
+      "top1": "keep",
+      "cos": 0.353,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "directory->listing",
+      "word": "listing",
+      "key": [
+        "directory"
+      ],
+      "top1": "lists",
+      "cos": 0.64,
+      "hit": false,
+      "in_top3": true
+    },
+    {
+      "pair": "reset->clear",
+      "word": "clear",
+      "key": [
+        "reset"
+      ],
+      "top1": "flush",
+      "cos": 0.351,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "drain->clear",
+      "word": "clear",
+      "key": [
+        "drain"
+      ],
+      "top1": "flush",
+      "cos": 0.351,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "target->goal",
+      "word": "goal",
+      "key": [
+        "target"
+      ],
+      "top1": "order",
+      "cos": 0.415,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "request rate->throughput",
+      "word": "throughput",
+      "key": [
+        "rate",
+        "request"
+      ],
+      "top1": "qps",
+      "cos": 0.456,
+      "hit": false,
+      "in_top3": true
+    },
+    {
+      "pair": "endpoint->URL",
+      "word": "url",
+      "key": [
+        "endpoint"
+      ],
+      "top1": "path",
+      "cos": 0.458,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "key->secret",
+      "word": "secret",
+      "key": [
+        "key"
+      ],
+      "top1": "password",
+      "cos": 0.55,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "path->route",
+      "word": "route",
+      "key": [
+        "path"
+      ],
+      "top1": "public",
+      "cos": 0.384,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "path->location",
+      "word": "location",
+      "key": [
+        "path"
+      ],
+      "top1": "path",
+      "cos": 0.563,
+      "hit": true,
+      "in_top3": true
+    },
+    {
+      "pair": "route->URL",
+      "word": "url",
+      "key": [
+        "route"
+      ],
+      "top1": "path",
+      "cos": 0.458,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "gateway->proxy",
+      "word": "proxy",
+      "key": [
+        "gateway"
+      ],
+      "top1": "https",
+      "cos": 0.689,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "gateway->edge",
+      "word": "edge",
+      "key": [
+        "gateway"
+      ],
+      "top1": "behind",
+      "cos": 0.313,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "start->begin",
+      "word": "begin",
+      "key": [
+        "start"
+      ],
+      "top1": "start",
+      "cos": 0.509,
+      "hit": true,
+      "in_top3": true
+    },
+    {
+      "pair": "error budget->SLO headroom",
+      "word": "slo",
+      "key": [
+        "budget",
+        "error"
+      ],
+      "top1": null,
+      "cos": null,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "error budget->SLO headroom",
+      "word": "headroom",
+      "key": [
+        "budget",
+        "error"
+      ],
+      "top1": "capacity",
+      "cos": 0.305,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "error budget->error allowance",
+      "word": "allowance",
+      "key": [
+        "budget",
+        "error"
+      ],
+      "top1": "monthly",
+      "cos": 0.301,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "service->app",
+      "word": "app",
+      "key": [
+        "service"
+      ],
+      "top1": "container",
+      "cos": 0.372,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "flush->clear",
+      "word": "clear",
+      "key": [
+        "flush"
+      ],
+      "top1": "flush",
+      "cos": 0.351,
+      "hit": true,
+      "in_top3": true
+    },
+    {
+      "pair": "webhook->hook",
+      "word": "hook",
+      "key": [
+        "webhook"
+      ],
+      "top1": "trigger",
+      "cos": 0.443,
+      "hit": false,
+      "in_top3": true
+    },
+    {
+      "pair": "chargeback->dispute",
+      "word": "dispute",
+      "key": [
+        "chargeback"
+      ],
+      "top1": null,
+      "cos": null,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "chargeback->refund",
+      "word": "refund",
+      "key": [
+        "chargeback"
+      ],
+      "top1": null,
+      "cos": null,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "playbook->runbook",
+      "word": "runbook",
+      "key": [
+        "playbook"
+      ],
+      "top1": "playbook",
+      "cos": 0.329,
+      "hit": true,
+      "in_top3": true
+    },
+    {
+      "pair": "checkpoint->snapshot",
+      "word": "snapshot",
+      "key": [
+        "checkpoint"
+      ],
+      "top1": "checkpoint",
+      "cos": 0.475,
+      "hit": true,
+      "in_top3": true
+    },
+    {
+      "pair": "handshake->setup",
+      "word": "setup",
+      "key": [
+        "handshake"
+      ],
+      "top1": "config",
+      "cos": 0.426,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "setting->parameter",
+      "word": "parameter",
+      "key": [],
+      "top1": "flag",
+      "cos": 0.519,
+      "hit": false,
+      "in_top3": false
+    },
+    {
+      "pair": "qps->throughput",
+      "word": "throughput",
+      "key": [
+        "qps"
+      ],
+      "top1": "qps",
+      "cos": 0.456,
+      "hit": true,
+      "in_top3": true
+    },
+    {
+      "pair": "stickiness->pinning",
+      "word": "pinning",
+      "key": [
+        "stickiness"
+      ],
+      "top1": null,
+      "cos": null,
+      "hit": false,
+      "in_top3": false
+    }
+  ]
+}
