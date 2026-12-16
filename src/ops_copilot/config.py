@@ -360,6 +360,11 @@ class CopilotConfig:
     # (d2-17, d7-19), G2 3 of 68 must-refuse rows answered (st-07 new; st-01 / st-02 already
     # answered by the shipped arm), G3 2 of 10 refused fresh legit rows gained (needed 5).
     grounding_stem: bool = False
+    # WordNet synset paraphrase fold (off): before any gate, a span the corpus does not know
+    # (one word, or a WordNet multi-word lemma) is rewritten to the one corpus word that shares
+    # its first WordNet sense, any part of speech (wordnet_fold.py). lag / bounce / reboot are
+    # never keys or targets. Protocol: wordnet_fold_protocol.py (pre-registered 2026-12-16).
+    wordnet_paraphrase_fold: bool = False
     # Canary / PII scan on ungrounded refusals (off). Grounding refuses before the
     # canary and PII gates see a draft, so since the Nov 17 non-key ship a page with a
     # planted canary or a secret can get the generic grounding refusal and advice.
