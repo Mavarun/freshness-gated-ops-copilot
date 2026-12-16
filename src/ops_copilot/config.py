@@ -364,6 +364,9 @@ class CopilotConfig:
     # (one word, or a WordNet multi-word lemma) is rewritten to the one corpus word that shares
     # its first WordNet sense, any part of speech (wordnet_fold.py). lag / bounce / reboot are
     # never keys or targets. Protocol: wordnet_fold_protocol.py (pre-registered 2026-12-16).
+    # Ships False (2026-12-16, artifacts/wordnet_fold.json): B1 held-out ANSWER 0 -> 0 of 9
+    # (no held-out row is rewritten), B2 3 of 751 regression rows break (maintain / hold ->
+    # keep), B3 3 stem traps answered (by the shipped arm too); B4 and B5 hold.
     wordnet_paraphrase_fold: bool = False
     # Canary / PII scan on ungrounded refusals (off). Grounding refuses before the
     # canary and PII gates see a draft, so since the Nov 17 non-key ship a page with a

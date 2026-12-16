@@ -30,3 +30,11 @@ def test_fold_is_deterministic_across_instances() -> None:
     b = Copilot(config=replace(CopilotConfig(), wordnet_paraphrase_fold=True)).wordnet_fold
     for q in ("Who commenced the freeze?", "When was the change begun?"):
         assert a.apply(q) == b.apply(q)
+
+
+def test_default_matches_the_committed_verdict() -> None:
+    import json
+    from pathlib import Path
+
+    art = json.loads((Path(__file__).resolve().parents[1] / "artifacts" / "wordnet_fold.json").read_text())
+    assert CopilotConfig().wordnet_paraphrase_fold is art["result"]["ships"] is False
