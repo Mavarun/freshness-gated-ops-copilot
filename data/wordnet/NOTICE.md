@@ -4,6 +4,7 @@ Both files in this folder are derived from Princeton WordNet 3.0 (the SHA-pinned
 
 - `wn_noun_neighbours.json.gz`: noun lemma -> corpus words reachable through its senses (built by the WordNet neighbour script in `scripts/`).
 - `wn_lemmas.txt.gz`: single-word lemmas of every part of speech plus the irregular forms of the exception lists (built by the dictionary script in `scripts/`).
+- `wn_synset_fold.json.gz`: lemma (single or multi-word, any part of speech) -> corpus words that share its first WordNet sense, mutual first senses only, plus the exception-list forms of those lemmas (built by the WordNet fold script in `scripts/`, Dec 16 protocol).
 
 The repository MIT licence covers the code only. The WordNet licence below applies to these tables and is reproduced as it requires.
 
