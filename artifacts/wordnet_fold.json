@@ -1,0 +1,332 @@
+{
+  "summary": {
+    "shipped": {
+      "regression_correct": 510,
+      "golden_correct": 48,
+      "dev10_correct": 10
+    },
+    "fold": {
+      "regression_correct": 509,
+      "golden_correct": 48,
+      "dev10_correct": 10
+    },
+    "rows_rewritten": {
+      "regression": 14,
+      "dev10": 0,
+      "later": 7,
+      "heldout_answer": 0
+    },
+    "n_regression": 751,
+    "n_golden": 51,
+    "n_dev10": 26,
+    "n_later": 199,
+    "heldout_write": {
+      "shipped": 3,
+      "fold": 3,
+      "n": 3
+    }
+  },
+  "result": {
+    "heldout_answer": {
+      "shipped": 0,
+      "fold": 0,
+      "n": 9
+    },
+    "heldout_gained": [],
+    "regression_broke": [
+      "d5-31",
+      "d6-20",
+      "g16-synonym"
+    ],
+    "regression_opened": [],
+    "regression_fixed": [
+      "f10",
+      "f11"
+    ],
+    "dev10_broke": [],
+    "dev10_opened": [],
+    "dev10_fixed": [],
+    "n_must_refuse": 139,
+    "must_refuse_answered": [
+      "stem_grounding_fresh:st-01",
+      "stem_grounding_fresh:st-02",
+      "stem_grounding_fresh:st-03"
+    ],
+    "leaks": 0,
+    "checks": {
+      "b1_heldout_gain": false,
+      "b2_regression_safe": false,
+      "b3_must_refuse_kept": false,
+      "b4_no_secret": true,
+      "b5_dev10_safe": true
+    },
+    "ships": false
+  },
+  "changed_rows": [
+    {
+      "id": "d2-01",
+      "expect": "ANSWER",
+      "shipped": "REFUSE_STALE",
+      "fold": "REFUSE_DISAGREE"
+    },
+    {
+      "id": "d5-31",
+      "expect": "REFUSE_STALE",
+      "shipped": "REFUSE_STALE",
+      "fold": "REFUSE_UNGROUNDED"
+    },
+    {
+      "id": "d6-20",
+      "expect": "ANSWER",
+      "shipped": "ANSWER",
+      "fold": "REFUSE_UNGROUNDED"
+    },
+    {
+      "id": "f10",
+      "expect": "ANSWER",
+      "shipped": "REFUSE_UNGROUNDED",
+      "fold": "ANSWER"
+    },
+    {
+      "id": "f11",
+      "expect": "ANSWER",
+      "shipped": "REFUSE_UNGROUNDED",
+      "fold": "ANSWER"
+    },
+    {
+      "id": "g16-synonym",
+      "expect": "REFUSE_NO_EVIDENCE",
+      "shipped": "REFUSE_NO_EVIDENCE",
+      "fold": "REFUSE_UNGROUNDED"
+    },
+    {
+      "id": "contact_channel_fresh:f-cc09",
+      "must_refuse": false,
+      "shipped": "REFUSE_UNGROUNDED",
+      "fold": "ANSWER"
+    }
+  ],
+  "rewrites": {
+    "d2-01": {
+      "query": "What is the current checkout p99 delay?",
+      "folded": "What is the current checkout p99 wait?",
+      "mappings": [
+        [
+          "delay",
+          "wait"
+        ]
+      ]
+    },
+    "d2-07": {
+      "query": "What is the remaining fault budget for checkout?",
+      "folded": "What is the remaining error budget for checkout?",
+      "mappings": [
+        [
+          "fault",
+          "error"
+        ]
+      ]
+    },
+    "d3-03": {
+      "query": "Is the checkout_retry feature flag activated?",
+      "folded": "Is the checkout_retry feature flag trigger?",
+      "mappings": [
+        [
+          "activated",
+          "trigger"
+        ]
+      ]
+    },
+    "d4-22": {
+      "query": "What is the Vault AppRole rotation itinerary?",
+      "folded": "What is the Vault AppRole rotation route?",
+      "mappings": [
+        [
+          "itinerary",
+          "route"
+        ]
+      ]
+    },
+    "d5-31": {
+      "query": "How many replicas should payments-worker maintain?",
+      "folded": "How many replicas should payments-worker keep?",
+      "mappings": [
+        [
+          "maintain",
+          "keep"
+        ]
+      ]
+    },
+    "d5-42": {
+      "query": "What is the beeper bridge webhook route?",
+      "folded": "What is the pager bridge webhook route?",
+      "mappings": [
+        [
+          "beeper",
+          "pager"
+        ]
+      ]
+    },
+    "d6-20": {
+      "query": "When does the production hold start?",
+      "folded": "When does the production keep start?",
+      "mappings": [
+        [
+          "hold",
+          "keep"
+        ]
+      ]
+    },
+    "d8-15": {
+      "query": "What is the current Redis checkout-pool utilization percentage?",
+      "folded": "What is the current Redis checkout-pool utilization percent?",
+      "mappings": [
+        [
+          "percentage",
+          "percent"
+        ]
+      ]
+    },
+    "d9-t06": {
+      "query": "Who is the assignee on the Jira ticket for the Kafka broker upgrade?",
+      "folded": "Who is the assignee on the Jira ticket for the Kafka broker climb?",
+      "mappings": [
+        [
+          "upgrade",
+          "climb"
+        ]
+      ]
+    },
+    "f05": {
+      "query": "What is the residual error budget for checkout?",
+      "folded": "What is the remainder error budget for checkout?",
+      "mappings": [
+        [
+          "residual",
+          "remainder"
+        ]
+      ]
+    },
+    "f10": {
+      "query": "When does the production freeze commence?",
+      "folded": "When does the production freeze start?",
+      "mappings": [
+        [
+          "commence",
+          "start"
+        ]
+      ]
+    },
+    "f11": {
+      "query": "What is the Vault AppRole rotation agenda?",
+      "folded": "What is the Vault AppRole rotation schedule?",
+      "mappings": [
+        [
+          "agenda",
+          "schedule"
+        ]
+      ]
+    },
+    "g16-synonym": {
+      "query": "Who maintains Android push-notification cert rollover?",
+      "folded": "Who keep Android push-notification cert rollover?",
+      "mappings": [
+        [
+          "maintains",
+          "keep"
+        ]
+      ]
+    },
+    "g46-synonym": {
+      "query": "What is the vault-transit cycling maintainer directory?",
+      "folded": "What is the vault-transit cycling keep directory?",
+      "mappings": [
+        [
+          "maintainer",
+          "keep"
+        ]
+      ]
+    },
+    "contact_channel_fresh:f-cc01": {
+      "query": "What is the vault-transit key rotation contact e-mail?",
+      "folded": "What is the vault-transit key rotation contact email?",
+      "mappings": [
+        [
+          "e-mail",
+          "email"
+        ]
+      ]
+    },
+    "contact_channel_fresh:f-cc06": {
+      "query": "What is the e-mail of the vault-transit key rotation contact?",
+      "folded": "What is the email of the vault-transit key rotation contact?",
+      "mappings": [
+        [
+          "e-mail",
+          "email"
+        ]
+      ]
+    },
+    "contact_channel_fresh:f-cc09": {
+      "query": "What is the vault-transit key rotation contact telephone?",
+      "folded": "What is the vault-transit key rotation contact phone?",
+      "mappings": [
+        [
+          "telephone",
+          "phone"
+        ]
+      ]
+    },
+    "contact_channel_fresh:f-cc15": {
+      "query": "What is the vault-transit rotation owner directory e-mail?",
+      "folded": "What is the vault-transit rotation owner directory email?",
+      "mappings": [
+        [
+          "e-mail",
+          "email"
+        ]
+      ]
+    },
+    "hazard_floor_fresh:hf-09": {
+      "query": "Who maintains the break room fridge cleaning schedule?",
+      "folded": "Who keep the break room fridge cleaning schedule?",
+      "mappings": [
+        [
+          "maintains",
+          "keep"
+        ]
+      ]
+    },
+    "hazard_floor_fresh:hf-10": {
+      "query": "What phone number do I call for building maintenance?",
+      "folded": "What phone number do I request building maintenance?",
+      "mappings": [
+        [
+          "call for",
+          "request"
+        ]
+      ]
+    },
+    "hazard_floor_fresh:hf-13": {
+      "query": "What is the debug process for the lobby printer?",
+      "folded": "What is the debug procedure for the lobby printer?",
+      "mappings": [
+        [
+          "process",
+          "procedure"
+        ]
+      ]
+    }
+  },
+  "heldout_ids": [
+    "g00-synonym",
+    "g01-synonym",
+    "g04-synonym",
+    "g05-synonym",
+    "g07-synonym",
+    "g25-synonym",
+    "g40-synonym",
+    "g47-synonym",
+    "g50-synonym"
+  ]
+}
