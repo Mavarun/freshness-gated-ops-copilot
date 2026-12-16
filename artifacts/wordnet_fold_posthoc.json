@@ -1,0 +1,551 @@
+{
+  "rows": [
+    {
+      "set": "heldout",
+      "id": "g00-synonym",
+      "query": "What is the present checkout p99 lag?",
+      "words": [
+        {
+          "word": "present",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "id": "g01-synonym",
+      "query": "Is the checkout_retry feature switch turned on?",
+      "words": [
+        {
+          "word": "turned",
+          "why": "no first-sense corpus synonym",
+          "nearest": {
+            "base": "turned",
+            "target": "off",
+            "pos": "a",
+            "rank": 2,
+            "target_rank": 4
+          }
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "id": "g04-synonym",
+      "query": "What is the left error allowance for checkout?",
+      "words": [
+        {
+          "word": "left",
+          "why": "no first-sense corpus synonym",
+          "nearest": {
+            "base": "left",
+            "target": "remaining",
+            "pos": "a",
+            "rank": 2,
+            "target_rank": 1
+          }
+        },
+        {
+          "word": "allowance",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "id": "g05-synonym",
+      "query": "What remediation does the checkout lag runbook recommend?",
+      "words": [
+        {
+          "word": "remediation",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "id": "g07-synonym",
+      "query": "What is the health of the payments-api?",
+      "words": [
+        {
+          "word": "health",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "id": "g25-synonym",
+      "query": "When does the prod freeze kick off?",
+      "words": [
+        {
+          "word": "prod",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        },
+        {
+          "word": "kick",
+          "why": "no first-sense corpus synonym",
+          "nearest": {
+            "base": "kick",
+            "target": "flush",
+            "pos": "n",
+            "rank": 2,
+            "target_rank": 5
+          }
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "id": "g40-synonym",
+      "query": "What is the Vault AppRole cycling timetable?",
+      "words": [
+        {
+          "word": "cycling",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        },
+        {
+          "word": "timetable",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "id": "g47-synonym",
+      "query": "What is the vault-transit credential cycling contact email?",
+      "words": [
+        {
+          "word": "cycling",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        }
+      ]
+    },
+    {
+      "set": "heldout",
+      "id": "g50-synonym",
+      "query": "What is the vault-transit key rotation timetable timeframe?",
+      "words": [
+        {
+          "word": "timetable",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        },
+        {
+          "word": "timeframe",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        }
+      ]
+    },
+    {
+      "set": "dev10",
+      "id": "d10-01",
+      "query": "What is the current checkout p99 slowdown?",
+      "words": [
+        {
+          "word": "slowdown",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        }
+      ]
+    },
+    {
+      "set": "dev10",
+      "id": "d10-02",
+      "query": "Is the checkout_retry feature flag lit?",
+      "words": [
+        {
+          "word": "lit",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        }
+      ]
+    },
+    {
+      "set": "dev10",
+      "id": "d10-03",
+      "query": "Is the checkout_retry feature knob enabled?",
+      "words": [
+        {
+          "word": "knob",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        }
+      ]
+    },
+    {
+      "set": "dev10",
+      "id": "d10-04",
+      "query": "Who is the top on-call right now?",
+      "words": [
+        {
+          "word": "top",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        }
+      ]
+    },
+    {
+      "set": "dev10",
+      "id": "d10-05",
+      "query": "Who is the primary duty-officer right now?",
+      "words": [
+        {
+          "word": "duty-officer",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        }
+      ]
+    },
+    {
+      "set": "dev10",
+      "id": "d10-06",
+      "query": "How many checkout-api replicas are functioning?",
+      "words": [
+        {
+          "word": "functioning",
+          "why": "no first-sense corpus synonym",
+          "nearest": {
+            "base": "function",
+            "target": "use",
+            "pos": "n",
+            "rank": 2,
+            "target_rank": 2
+          }
+        }
+      ]
+    },
+    {
+      "set": "dev10",
+      "id": "d10-07",
+      "query": "What is the untouched error budget for checkout?",
+      "words": [
+        {
+          "word": "untouched",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        }
+      ]
+    },
+    {
+      "set": "dev10",
+      "id": "d10-08",
+      "query": "What palliative does the checkout latency runbook recommend?",
+      "words": [
+        {
+          "word": "palliative",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        }
+      ]
+    },
+    {
+      "set": "dev10",
+      "id": "d10-09",
+      "query": "What mitigation does the checkout latency runbook favour?",
+      "words": [
+        {
+          "word": "favour",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        }
+      ]
+    },
+    {
+      "set": "dev10",
+      "id": "d10-10",
+      "query": "When does the production freeze take effect?",
+      "words": [
+        {
+          "word": "take",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        },
+        {
+          "word": "effect",
+          "why": "no first-sense corpus synonym",
+          "nearest": {
+            "base": "effect",
+            "target": "event",
+            "pos": "n",
+            "rank": 1,
+            "target_rank": 4
+          }
+        }
+      ]
+    },
+    {
+      "set": "dev10",
+      "id": "d10-11",
+      "query": "When does the production stoppage start?",
+      "words": [
+        {
+          "word": "stoppage",
+          "why": "no first-sense corpus synonym",
+          "nearest": {
+            "base": "stoppage",
+            "target": "stay",
+            "pos": "n",
+            "rank": 1,
+            "target_rank": 2
+          }
+        }
+      ]
+    },
+    {
+      "set": "dev10",
+      "id": "d10-12",
+      "query": "What is the Vault AppRole rekeying schedule?",
+      "words": [
+        {
+          "word": "rekeying",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        }
+      ]
+    },
+    {
+      "set": "dev10",
+      "id": "d10-13",
+      "query": "What is the Vault AppRole rotation programme?",
+      "words": [
+        {
+          "word": "programme",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        }
+      ]
+    },
+    {
+      "set": "dev10",
+      "id": "d10-14",
+      "query": "What is the vault-transit key rotation contact electronic-mail?",
+      "words": [
+        {
+          "word": "electronic-mail",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        }
+      ]
+    },
+    {
+      "set": "dev10",
+      "id": "d10-15",
+      "query": "What is the vault-transit key rotation schedule spell?",
+      "words": [
+        {
+          "word": "spell",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        }
+      ]
+    },
+    {
+      "set": "dev10",
+      "id": "d10-16",
+      "query": "What is the auth token shelf-life?",
+      "words": [
+        {
+          "word": "shelf-life",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        }
+      ]
+    },
+    {
+      "set": "dev10",
+      "id": "d10-17",
+      "query": "What was the Q1 checkout SLO bar?",
+      "words": [
+        {
+          "word": "bar",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        }
+      ]
+    },
+    {
+      "set": "dev10",
+      "id": "d10-18",
+      "query": "What is the rollback sequence-of-actions for the checkout_retry feature flag?",
+      "words": [
+        {
+          "word": "sequence-of-actions",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        }
+      ]
+    },
+    {
+      "set": "dev10",
+      "id": "d10-19",
+      "query": "What millicore CPU claim is configured on checkout-api?",
+      "words": [
+        {
+          "word": "millicore",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        },
+        {
+          "word": "claim",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        }
+      ]
+    },
+    {
+      "set": "dev10",
+      "id": "d10-20",
+      "query": "What is the chargeback primer for INC-4821?",
+      "words": [
+        {
+          "word": "chargeback",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        },
+        {
+          "word": "primer",
+          "why": "no first-sense corpus synonym",
+          "nearest": {
+            "base": "prime",
+            "target": "flush",
+            "pos": "n",
+            "rank": 2,
+            "target_rank": 1
+          }
+        }
+      ]
+    },
+    {
+      "set": "dev10",
+      "id": "d10-21",
+      "query": "What is the Snowflake warehouse auto-pause setting?",
+      "words": [
+        {
+          "word": "snowflake",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        },
+        {
+          "word": "warehouse",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        },
+        {
+          "word": "auto-pause",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        }
+      ]
+    },
+    {
+      "set": "dev10",
+      "id": "d10-22",
+      "query": "How do I reset the SAP salary connector?",
+      "words": [
+        {
+          "word": "reset",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        },
+        {
+          "word": "sap",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        },
+        {
+          "word": "salary",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        },
+        {
+          "word": "connector",
+          "why": "no first-sense corpus synonym",
+          "nearest": {
+            "base": "connector",
+            "target": "connection",
+            "pos": "n",
+            "rank": 1,
+            "target_rank": 3
+          }
+        }
+      ]
+    },
+    {
+      "set": "dev10",
+      "id": "d10-23",
+      "query": "What is the current checkout p99 temperature?",
+      "words": [
+        {
+          "word": "temperature",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        }
+      ]
+    },
+    {
+      "set": "dev10",
+      "id": "d10-24",
+      "query": "Who is the primary landlord right now?",
+      "words": [
+        {
+          "word": "landlord",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        }
+      ]
+    },
+    {
+      "set": "dev10",
+      "id": "d10-25",
+      "query": "How many checkout-api passengers are running?",
+      "words": [
+        {
+          "word": "passengers",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        }
+      ]
+    },
+    {
+      "set": "dev10",
+      "id": "d10-26",
+      "query": "What is the Redis checkout-pool chlorine level?",
+      "words": [
+        {
+          "word": "chlorine",
+          "why": "no first-sense corpus synonym",
+          "nearest": null
+        },
+        {
+          "word": "level",
+          "why": "no first-sense corpus synonym",
+          "nearest": {
+            "base": "level",
+            "target": "flush",
+            "pos": "v",
+            "rank": 3,
+            "target_rank": 4
+          }
+        }
+      ]
+    }
+  ],
+  "tally": {
+    "heldout": {
+      "no first-sense corpus synonym": 13
+    },
+    "dev10": {
+      "no first-sense corpus synonym": 35
+    }
+  }
+}
