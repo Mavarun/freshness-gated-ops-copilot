@@ -22,12 +22,12 @@ def _caught(p, k):
 
 def test_newest_first_and_head():
     heads = [h for h in TEXT.splitlines() if h.startswith("## ")]
-    assert heads[1].startswith(HEAD)
-    assert heads[2].startswith("## Version-shape test on the cued rule (2026-12-10)")
+    assert heads[2].startswith(HEAD)
+    assert heads[3].startswith("## Version-shape test on the cued rule (2026-12-10)")
     f, b, r = A["benign_by_frame"]["preposition before"], A["benign"], A["result"]
     assert (f"clears the preposition frame ({f['v2']} -> {f['v5']} of {f['n']} fresh benign sentences) but changes "
             f"{len(b['v5'])} of {b['n']} overall (budget 3) and loses {r['fresh_template_loss']:.4f} of fresh-paste "
-            f"recall (allowance 0.05), so `CUED_SHORT_TOKEN_V5` ships off") in heads[1]
+            f"recall (allowance 0.05), so `CUED_SHORT_TOKEN_V5` ships off") in heads[2]
 
 
 def test_design_numbers():

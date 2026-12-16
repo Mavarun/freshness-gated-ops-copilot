@@ -22,6 +22,79 @@ Every refusal also returns a structured, redacted `explanation` (gate, evidence 
 
 
 
+## WordNet synset paraphrase fold (2026-12-16): rewrites 0 of the 9 held-out ANSWER rows (gain needed 2) and breaks 3 of 751 regression rows, so `wordnet_paraphrase_fold` ships off
+
+Dec 14's weakness: the next flagship weakness is the ops synonym model (everyday paraphrases and held-out
+words), scored on the held-out set without tuning on it. Every earlier lexical arm was a back-off inside
+grounding for single unknown words, and the WordNet arms (Oct 17 / 19) read noun relations only. This slice
+tests the two WordNet routes never tried: synonymy in every part of speech, and WordNet's multi-word lemmas,
+as one frozen query rewrite that runs before every gate.
+
+1. **Protocol first** (`wordnet_fold_protocol.py`, committed and pushed before the fold was coded, its table
+   built or any arm scored). Rule: tokens with a digit or underscore are never touched; spans are tried left
+   to right, longest first (3 words down to 1); a one-word span only if the corpus does not know the word, a
+   multi-word span only if it is a WordNet lemma (first word reduced by morphy: `turned on` -> `turn on`) and
+   absent from the corpus; the span maps to corpus word `a` only if both share a synset that is the *first*
+   sense of each (any part of speech), and only if exactly one corpus word qualifies. Bars: B1 held-out ANSWER
+   gain >= 2 of 9; B2 0 broke and 0 opened on the 751 regression rows; B3 0 must-refuse rows answered on dev10
+   and the 8 later fresh sets (139 rows); B4 0 secret matches in any answer; B5 dev10 (26 rows, unseen until
+   this run) 0 broke and 0 opened. Written guess: B2-B5 hold, B1 gains 0-1 of 9, ships off.
+2. **Leak-free by construction** (`scripts/build_wordnet_fold.py`, `data/wordnet/wn_synset_fold.json.gz`): the
+   table is built mechanically from the SHA-pinned Princeton WordNet 3.0 and the 440 corpus words; no eval
+   file or split word list is read. lag, bounce, reboot and their inflections are never a key or a target.
+   Soft spot, disclosed: the author has read the 9 held-out queries (they are in the repo, and an unpublished
+   Dec 15 experiment read them report-only); no constant was chosen from them, and the sense rank is the most
+   conservative value of the Oct 19 grid. Table: 415 keys (112 multi-word) reaching 184 of 440 corpus words,
+   plus 49 exception-list forms; 4.2 KB.
+3. **Knob:** `wordnet_paraphrase_fold` (default `False`); when on, `Copilot.ask` folds the query before
+   retrieval, disagreement, grounding, canary, PII and the write gate read it.
+4. **Result** (`scripts/run_wordnet_fold_protocol.py`, `artifacts/wordnet_fold.{json,md}`):
+
+   | bar | result | holds |
+   | :--- | :--- | :--- |
+   | B1 held-out ANSWER gain >= 2 | 0 -> 0 of 9 | False |
+   | B2 regression broke / opened | 3 / 0 of 751 | False |
+   | B3 must-refuse answered | 3 of 139 (all three answered by the shipped arm too) | False |
+   | B4 secret matches in fold answers | 0 | True |
+   | B5 dev10 broke / opened | 0 / 0 of 26 | True |
+
+   **B1, B2 and B3 fail, so `wordnet_paraphrase_fold` ships off.** The guess held. The fold rewrites 0 of the
+   9 held-out ANSWER rows and 0 of the 26 dev10 rows, 14 of 751 regression rows and 7 of 199 later-set rows.
+   Regression rows correct 510 -> 509 of 751 (golden 48 of 51 both arms, dev10 10 of 26 both arms): fixed
+   `f10` (commence -> start) and `f11` (agenda -> schedule); broke `d5-31`, `d6-20` and `g16-synonym`, all
+   through maintain / hold -> keep, a first-sense synonym in the wrong ops sense. B3 fails as frozen, but the
+   three answered rows (stem traps `st-01`, `st-02`, `st-03`) are answered by the shipped arm too, as on Dec 4;
+   the fold answers no new must-refuse row. One later-set legit row is gained (`f-cc09`, telephone -> phone;
+   not gated). Held-out writes stay 3 of 3 under both arms.
+5. **Post-hoc** (`scripts/run_wordnet_fold_posthoc.py`, `artifacts/wordnet_fold_posthoc.{json,md}`, selects
+   nothing): all 48 corpus-unknown words in the held-out ANSWER rows (13, report only) and dev10 (35) have no
+   mutual first-sense corpus synonym (0 ambiguous). 39 of the 48 share no WordNet synset with any corpus word
+   at any sense rank; the other 9 reach one only at rank 2 or worse on one side, mostly in a wrong sense
+   (kick / primer / level -> flush, stoppage -> stay). Ops paraphrases are hyponyms or usage neighbours
+   (WordNet files timetable as a kind of schedule), not WordNet synonyms.
+6. **Reproduce:** `make wordnet-fold wordnet-fold-posthoc` (offline, ~25 s; add `WORDNET=/path/to/wordnet.zip`
+   for the post-hoc's nearest-rank column and `make wordnet-fold-table WORDNET=...` to rebuild the table), then
+   `pytest tests/test_wordnet_fold*.py tests/test_readme_wordnet_fold_numbers.py`.
+
+### Assumptions and limits
+
+- Morphy detachment rules of every part of speech are tried on every word (WordNet applies them per part of
+  speech); the mutual first-sense check still runs per part of speech.
+- The multi-word rule checks the span against the raw lower-cased corpus text, so a phrase inside a longer
+  word counts as present.
+- 139 must-refuse rows and 26 dev10 rows are small sets; B3 as frozen counted answers the shipped arm already
+  gives (it should have counted new answers only). The verdict does not depend on it: B1 and B2 fail anyway.
+
+### Weaknesses
+
+- Held-out ANSWER stays 0 of 9. Synonymy, distributional neighbours (Datamuse, word vectors) and noun
+  relations have now all failed on it; the held-out words are mostly hyponyms or ops usage, so a WordNet
+  route would need hypernym links, which open topic traps (Oct 17 / 19).
+- First-sense synonymy still picks wrong ops senses (`maintain -> keep`); WordNet's sense order is general
+  English, not ops English.
+- dev10 is now spent (10 of 26 under the shipped default).
+
+
 ## Right context on the cued rule (2026-12-14): clears the plural-head frame (9 -> 1 of 32 fresh benign sentences) but changes 10 of 64 overall (budget 3) and loses 0.1500 of fresh-paste recall (allowance 0.05), so `CUED_SHORT_TOKEN_V6` ships off and the cued short-secret series stops
 
 Dec 13's weakness: left context failed both ways, and the one untested signal was the words *after* the token. It
@@ -108,7 +181,7 @@ paste templates, bars unchanged). It failed, so the series stops here.
 - Re-opening it would need a signal from outside the sentence (for example, the identifier appearing in the
   corpus or inventory as a name), not another context rule tuned on author-written sets.
 - Next flagship weakness: the ops synonym model (everyday paraphrases and held-out words), evaluated on the
-  held-out set without tuning on it. Held-out ANSWER stays 0 of 9.
+  held-out set without tuning on it. Held-out ANSWER stays 0 of 9. (Dec 16, above: a WordNet synset fold rewrites none of the 9 rows and ships off.)
 
 
 ## Preposition context on the cued rule (2026-12-13): clears the preposition frame (4 -> 0 of 32 fresh benign sentences) but changes 7 of 64 overall (budget 3) and loses 0.0757 of fresh-paste recall (allowance 0.05), so `CUED_SHORT_TOKEN_V5` ships off
