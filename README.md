@@ -22,6 +22,71 @@ Every refusal also returns a structured, redacted `explanation` (gate, evidence 
 
 
 
+## Corpus-only surface-form fold (2026-12-17): rewrites 1 of the 9 held-out ANSWER rows without answering it (gain needed 2) and breaks 2 of 751 regression rows, so `subword_paraphrase_fold` ships off
+
+Dec 16's weakness: synonymy, distributional neighbours and noun relations have all failed on the held-out
+words, and every one of those routes needs an outside resource saying two *different* words mean the same
+thing. The one cheap family never tried as a query rewrite is the *same* corpus word written another way.
+
+1. **Protocol first** (`subword_fold_protocol.py`, committed and pushed before the fold was coded or any arm
+   scored). Three rules, each read off the 63 dev synonym pairs only: **join** (a hyphenated token, or a
+   two-word span absent from the corpus, whose concatenation is a corpus word: `e-mail` -> `email`);
+   **abbreviation** (an unknown word of 4+ letters that is a strict prefix of exactly one corpus word, 3+
+   letters longer, with inflection remainders dropped so `lead` never becomes `leading`: `prod` ->
+   `production`); **split** (a closed compound of exactly one pair of 4+ letter corpus words: `datastore` ->
+   `data store`). Bars as Dec 16, except B3 now counts only *new* must-refuse answers (the Dec 16 limit, fixed
+   before the run): B1 held-out ANSWER gain >= 2 of 9; B2 0 broke / 0 opened on 751 regression rows; B3 0 new
+   must-refuse answers on dev10 + the 8 later sets (139 rows); B4 0 secret matches; B5 dev10 0 broke / 0
+   opened. Written guess: 0 of 9 gained, ships off.
+2. **Leak-free by construction:** the fold reads only the corpus text (no table, no outside resource, no eval
+   file); lag / bounce / reboot are never touched. Soft spot, disclosed: the held-out word list sits in the
+   same split file as the dev pairs and was on screen; no rule was written for a held-out word and every
+   constant is the smallest value that keeps the dev examples.
+3. **Knob:** `subword_paraphrase_fold` (default `False`); when on, `Copilot.ask` folds the query before every
+   gate (after the WordNet fold if both are on).
+4. **Result** (`scripts/run_subword_fold_protocol.py`, `artifacts/subword_fold.{json,md}`):
+
+   | bar | result | holds |
+   | :--- | :--- | :--- |
+   | B1 held-out ANSWER gain >= 2 | 0 -> 0 of 9 | False |
+   | B2 regression broke / opened | 2 / 0 of 751 | False |
+   | B3 new must-refuse answers | 0 of 139 (3 answered by either arm) | True |
+   | B4 secret matches in fold answers | 0 | True |
+   | B5 dev10 broke / opened | 0 / 0 of 26 | True |
+
+   **B1 and B2 fail, so `subword_paraphrase_fold` ships off.** The guess held. The fold makes 19 mappings
+   (9 join, 7 abbreviation, 3 split) on 13 of 751 regression rows and 6 of 199 later-set rows; it touches 1
+   held-out ANSWER row (`g27-synonym`, second -> secondary, still refused) and 0 dev10 rows. Regression rows
+   correct 510 -> 508 of 751 (golden 48 of 51 both arms, dev10 10 of 26 both arms), 0 fixed; broke `d4-21`
+   (launch -> launchdarkly, an abbreviation onto a product name) and `g21-synonym` (datastore -> data store
+   moves a NO_EVIDENCE refusal to UNGROUNDED, still a refusal but the wrong one). Held-out writes 3 of 3 both
+   arms.
+5. **Pair reading** (report-only, fixed in the protocol): dev pairs 2 right / 1 elsewhere / 60 left of 63;
+   held-out pairs 0 right / 3 elsewhere / 65 left of 68 (main -> maintenance, down -> downstream, second ->
+   secondary). The abbreviation rule mostly fires on whole English words the corpus happens not to contain,
+   not on abbreviations; the surface family is a few percent of ops paraphrase on either split.
+6. **Reproduce:** `make subword-fold` (offline, ~20 s), then
+   `pytest tests/test_subword_fold*.py tests/test_readme_subword_fold_numbers.py`.
+
+### Assumptions and limits
+
+- The corpus has 57 documents (ops, canary and PII pages; 674 vocabulary forms), so "strict prefix of exactly one corpus word" is a
+  property of this corpus, not of English; a larger corpus would make most abbreviations ambiguous.
+- `fold_token` is the only morphology; the inflection guard is a fixed suffix list.
+- A refusal that changes kind (NO_EVIDENCE -> UNGROUNDED) counts as broken, as in every earlier slice.
+
+### Weaknesses
+
+- Held-out ANSWER stays 0 of 9. Spelling routes are now closed too: the held-out words need meaning
+  (hyponyms and ops usage), which no corpus-only or synonym resource tried so far supplies without
+  opening traps.
+- An abbreviation rule needs a whole-word guard (do not truncate-match a word that is itself English);
+  without a dictionary that guard cannot be built offline from 57 documents.
+- Next step: stop adding single-word back-offs and measure whether the held-out rows are answerable at all
+  from the corpus (a per-row oracle: which corpus terms would a human substitute, and does grounding pass
+  then) before another lexical arm.
+
+
 ## WordNet synset paraphrase fold (2026-12-16): rewrites 0 of the 9 held-out ANSWER rows (gain needed 2) and breaks 3 of 751 regression rows, so `wordnet_paraphrase_fold` ships off
 
 Dec 14's weakness: the next flagship weakness is the ops synonym model (everyday paraphrases and held-out
@@ -93,6 +158,7 @@ as one frozen query rewrite that runs before every gate.
 - First-sense synonymy still picks wrong ops senses (`maintain -> keep`); WordNet's sense order is general
   English, not ops English.
 - dev10 is now spent (10 of 26 under the shipped default).
+- Dec 17 tried the corpus-only spelling route next (surface-form fold above); it also ships off.
 
 
 ## Right context on the cued rule (2026-12-14): clears the plural-head frame (9 -> 1 of 32 fresh benign sentences) but changes 10 of 64 overall (budget 3) and loses 0.1500 of fresh-paste recall (allowance 0.05), so `CUED_SHORT_TOKEN_V6` ships off and the cued short-secret series stops
