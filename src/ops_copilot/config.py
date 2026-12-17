@@ -373,6 +373,9 @@ class CopilotConfig:
     # exactly one corpus word, prod -> production) or a closed compound of two corpus words
     # (datastore -> data store); no outside resource (subword_fold.py). lag / bounce / reboot are
     # never touched. Protocol: subword_fold_protocol.py (pre-registered 2026-12-17).
+    # Ships False (2026-12-17, artifacts/subword_fold.json): B1 held-out ANSWER 0 -> 0 of 9 (one
+    # held-out row rewritten, second -> secondary), B2 2 of 751 regression rows break (launch ->
+    # launchdarkly, datastore -> data store); B3 (new answers only), B4 and B5 hold.
     subword_paraphrase_fold: bool = False
     # Canary / PII scan on ungrounded refusals (off). Grounding refuses before the
     # canary and PII gates see a draft, so since the Nov 17 non-key ship a page with a
