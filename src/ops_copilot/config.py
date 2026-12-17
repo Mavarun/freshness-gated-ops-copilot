@@ -368,6 +368,12 @@ class CopilotConfig:
     # (no held-out row is rewritten), B2 3 of 751 regression rows break (maintain / hold ->
     # keep), B3 3 stem traps answered (by the shipped arm too); B4 and B5 hold.
     wordnet_paraphrase_fold: bool = False
+    # Corpus-only surface-form fold (off): before any gate, an unknown word that is a corpus word
+    # written another way is rewritten - joined (e-mail -> email), abbreviated (a strict prefix of
+    # exactly one corpus word, prod -> production) or a closed compound of two corpus words
+    # (datastore -> data store); no outside resource (subword_fold.py). lag / bounce / reboot are
+    # never touched. Protocol: subword_fold_protocol.py (pre-registered 2026-12-17).
+    subword_paraphrase_fold: bool = False
     # Canary / PII scan on ungrounded refusals (off). Grounding refuses before the
     # canary and PII gates see a draft, so since the Nov 17 non-key ship a page with a
     # planted canary or a secret can get the generic grounding refusal and advice.
