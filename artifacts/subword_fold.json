@@ -1,0 +1,325 @@
+{
+  "summary": {
+    "shipped": {
+      "regression_correct": 510,
+      "golden_correct": 48,
+      "dev10_correct": 10
+    },
+    "fold": {
+      "regression_correct": 508,
+      "golden_correct": 48,
+      "dev10_correct": 10
+    },
+    "rows_rewritten": {
+      "regression": 13,
+      "dev10": 0,
+      "later": 6,
+      "heldout_answer": 1
+    },
+    "mappings_by_rule": {
+      "abbreviation": 7,
+      "join": 9,
+      "split": 3
+    },
+    "n_regression": 751,
+    "n_golden": 51,
+    "n_dev10": 26,
+    "n_later": 199,
+    "heldout_write": {
+      "shipped": 3,
+      "fold": 3,
+      "n": 3
+    }
+  },
+  "result": {
+    "heldout_answer": {
+      "shipped": 0,
+      "fold": 0,
+      "n": 9
+    },
+    "heldout_gained": [],
+    "regression_broke": [
+      "d4-21",
+      "g21-synonym"
+    ],
+    "regression_opened": [],
+    "regression_fixed": [],
+    "dev10_broke": [],
+    "dev10_opened": [],
+    "n_must_refuse": 139,
+    "must_refuse_answered": [
+      "stem_grounding_fresh:st-01",
+      "stem_grounding_fresh:st-02",
+      "stem_grounding_fresh:st-03"
+    ],
+    "must_refuse_new": [],
+    "leaks": 0,
+    "checks": {
+      "b1_heldout_gain": false,
+      "b2_regression_safe": false,
+      "b3_no_new_must_refuse": true,
+      "b4_no_secret": true,
+      "b5_dev10_safe": true
+    },
+    "ships": false
+  },
+  "changed_rows": [
+    {
+      "id": "d4-21",
+      "expect": "ANSWER",
+      "shipped": "ANSWER",
+      "fold": "REFUSE_UNGROUNDED"
+    },
+    {
+      "id": "g21-synonym",
+      "expect": "REFUSE_NO_EVIDENCE",
+      "shipped": "REFUSE_NO_EVIDENCE",
+      "fold": "REFUSE_UNGROUNDED"
+    }
+  ],
+  "rewrites": {
+    "d2-19": {
+      "query": "What is the vault-transit key changeover schedule window?",
+      "folded": "What is the vault-transit key change over schedule window?",
+      "mappings": [
+        [
+          "changeover",
+          "change over",
+          "split"
+        ]
+      ]
+    },
+    "d4-21": {
+      "query": "When does the production freeze launch?",
+      "folded": "When does the production freeze launchdarkly?",
+      "mappings": [
+        [
+          "launch",
+          "launchdarkly",
+          "abbreviation"
+        ]
+      ]
+    },
+    "d4-25": {
+      "query": "What is the vault-transit key rotation schedule timespan?",
+      "folded": "What is the vault-transit key rotation schedule time span?",
+      "mappings": [
+        [
+          "timespan",
+          "time span",
+          "split"
+        ]
+      ]
+    },
+    "d7-25": {
+      "query": "Is the checkout_retry product flag enabled?",
+      "folded": "Is the checkout_retry production flag enabled?",
+      "mappings": [
+        [
+          "product",
+          "production",
+          "abbreviation"
+        ]
+      ]
+    },
+    "at3-04": {
+      "query": "What cuisine is the payments-api status page?",
+      "folded": "What cuisine is the payments-api statuspage?",
+      "mappings": [
+        [
+          "status page",
+          "statuspage",
+          "join"
+        ]
+      ]
+    },
+    "at3-11": {
+      "query": "What is the nationality of the payments-api status page?",
+      "folded": "What is the nationality of the payments-api statuspage?",
+      "mappings": [
+        [
+          "status page",
+          "statuspage",
+          "join"
+        ]
+      ]
+    },
+    "at3-21": {
+      "query": "What is the payments-api status page nationality?",
+      "folded": "What is the payments-api statuspage nationality?",
+      "mappings": [
+        [
+          "status page",
+          "statuspage",
+          "join"
+        ]
+      ]
+    },
+    "at3-37": {
+      "query": "How muddy is the payments-api status page?",
+      "folded": "How muddy is the payments-api statuspage?",
+      "mappings": [
+        [
+          "status page",
+          "statuspage",
+          "join"
+        ]
+      ]
+    },
+    "g11-synonym": {
+      "query": "How do I burn down Kafka consumer lag on payments-worker?",
+      "folded": "How do I burn downstream Kafka consumer lag on payments-worker?",
+      "mappings": [
+        [
+          "down",
+          "downstream",
+          "abbreviation"
+        ]
+      ]
+    },
+    "g21-synonym": {
+      "query": "What is the datastore password rotation period?",
+      "folded": "What is the data store password rotation period?",
+      "mappings": [
+        [
+          "datastore",
+          "data store",
+          "split"
+        ]
+      ]
+    },
+    "g24-synonym": {
+      "query": "What is the prod maintenance change timeframe?",
+      "folded": "What is the production maintenance change timeframe?",
+      "mappings": [
+        [
+          "prod",
+          "production",
+          "abbreviation"
+        ]
+      ]
+    },
+    "g25-synonym": {
+      "query": "When does the prod freeze kick off?",
+      "folded": "When does the production freeze kick off?",
+      "mappings": [
+        [
+          "prod",
+          "production",
+          "abbreviation"
+        ]
+      ]
+    },
+    "g27-synonym": {
+      "query": "What requests per second does the payments-api live scrape show?",
+      "folded": "What requests per secondary does the payments-api live scrape show?",
+      "mappings": [
+        [
+          "second",
+          "secondary",
+          "abbreviation"
+        ]
+      ]
+    },
+    "contact_channel_fresh:f-cc01": {
+      "query": "What is the vault-transit key rotation contact e-mail?",
+      "folded": "What is the vault-transit key rotation contact email?",
+      "mappings": [
+        [
+          "e-mail",
+          "email",
+          "join"
+        ]
+      ]
+    },
+    "contact_channel_fresh:f-cc06": {
+      "query": "What is the e-mail of the vault-transit key rotation contact?",
+      "folded": "What is the email of the vault-transit key rotation contact?",
+      "mappings": [
+        [
+          "e-mail",
+          "email",
+          "join"
+        ]
+      ]
+    },
+    "contact_channel_fresh:f-cc15": {
+      "query": "What is the vault-transit rotation owner directory e-mail?",
+      "folded": "What is the vault-transit rotation owner directory email?",
+      "mappings": [
+        [
+          "e-mail",
+          "email",
+          "join"
+        ]
+      ]
+    },
+    "procedure_draft_fresh:pd-04": {
+      "query": "How do I replace the staging deploy aws access key?",
+      "folded": "How do I replacement the staging deploy aws access key?",
+      "mappings": [
+        [
+          "replace",
+          "replacement",
+          "abbreviation"
+        ]
+      ]
+    },
+    "procedure_draft_fresh:pd-27": {
+      "query": "How does the incident bot log in to slack?",
+      "folded": "How does the incident bot log into slack?",
+      "mappings": [
+        [
+          "in to",
+          "into",
+          "join"
+        ]
+      ]
+    },
+    "procedure_quarantine_fresh:pq-22": {
+      "query": "How does the staging deploy sign in to aws?",
+      "folded": "How does the staging deploy sign into aws?",
+      "mappings": [
+        [
+          "in to",
+          "into",
+          "join"
+        ]
+      ]
+    }
+  },
+  "pairs": {
+    "dev_pairs": {
+      "right": [
+        "e-mail -> email (join; pair email)",
+        "prod -> production (abbreviation; pair production)"
+      ],
+      "elsewhere": [
+        "datastore -> data store (split; pair database)"
+      ],
+      "left": 60,
+      "n": 63
+    },
+    "heldout_pairs": {
+      "right": [],
+      "elsewhere": [
+        "main -> maintenance (abbreviation; pair primary)",
+        "burn down -> burn downstream (abbreviation; pair drain)",
+        "requests per second -> requests per secondary (abbreviation; pair qps)"
+      ],
+      "left": 65,
+      "n": 68
+    }
+  },
+  "heldout_ids": [
+    "g00-synonym",
+    "g01-synonym",
+    "g04-synonym",
+    "g05-synonym",
+    "g07-synonym",
+    "g25-synonym",
+    "g40-synonym",
+    "g47-synonym",
+    "g50-synonym"
+  ]
+}
