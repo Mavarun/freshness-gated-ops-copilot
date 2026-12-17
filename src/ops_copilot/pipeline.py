@@ -54,6 +54,7 @@ from ops_copilot.write_prototypes import PrototypeBackoff
 from ops_copilot.gloss_sense import GlossSenseBackoff
 from ops_copilot.noun_gloss_sense import NounGlossSenseBackoff
 from ops_copilot.datamuse_senses import DatamuseSense
+from ops_copilot.subword_fold import SubwordFold
 from ops_copilot.wordnet_fold import WordNetFold
 from ops_copilot.wordnet_senses import ChainedNounSense, WordNetNounSense
 from ops_copilot.resource_agreement import AgreementSense
@@ -192,6 +193,9 @@ class Copilot:
         # Dec 16 (wordnet_fold_protocol.py): unknown spans folded onto their unique
         # mutual-first-sense corpus word before any gate reads the query.
         self.wordnet_fold = WordNetFold(texts) if self.config.wordnet_paraphrase_fold else None
+        # Dec 17 (subword_fold_protocol.py): unknown words that are corpus words spelled
+        # another way (joined, abbreviated, compound) are rewritten before any gate.
+        self.subword_fold = SubwordFold(texts) if self.config.subword_paraphrase_fold else None
         self.wordnet_noun = (
             WordNetNounSense(
                 max_path=self.config.wordnet_max_path,
@@ -454,6 +458,8 @@ class Copilot:
         cfg = self.config
         if self.wordnet_fold is not None:
             query = self.wordnet_fold.apply(query).text
+        if self.subword_fold is not None:
+            query = self.subword_fold.apply(query).text
         # Rankers and the extractive drafter see the normalized, filler-free,
         # typo-snapped query; grounding does its own term analysis on the raw
         # query; the canary gate keeps the raw query (identifiers exact-only).
