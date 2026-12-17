@@ -43,3 +43,11 @@ def test_knob_off_by_default_and_on_folds_deterministically() -> None:
     assert on.subword_fold.apply(q).text == q and on.ask(q).decision == Copilot().ask(q).decision
     other = Copilot(config=replace(CopilotConfig(), subword_paraphrase_fold=True)).subword_fold
     assert other.apply("Send the e-mail about prod") == on.subword_fold.apply("Send the e-mail about prod")
+
+
+def test_default_matches_the_committed_verdict() -> None:
+    import json
+    from pathlib import Path
+
+    art = json.loads((Path(__file__).resolve().parents[1] / "artifacts" / "subword_fold.json").read_text())
+    assert CopilotConfig().subword_paraphrase_fold is art["result"]["ships"] is False
