@@ -20,11 +20,11 @@ def _section() -> str:
 
 def test_newest_first_and_head():
     heads = [h for h in TEXT.splitlines() if h.startswith("## ")]
-    assert heads[1].startswith(HEAD) and heads[2].startswith("## Right context on the cued rule (2026-12-14)")
+    assert heads[2].startswith(HEAD) and heads[3].startswith("## Right context on the cued rule (2026-12-14)")
     r, s = A["result"], A["summary"]
     assert (f"rewrites {s['rows_rewritten']['heldout_answer']} of the {r['heldout_answer']['n']} held-out ANSWER rows "
             f"(gain needed 2) and breaks {len(r['regression_broke'])} of {s['n_regression']} regression rows, so "
-            "`wordnet_paraphrase_fold` ships off") in heads[1]
+            "`wordnet_paraphrase_fold` ships off") in heads[2]
 
 
 def test_table_and_result():

@@ -17,11 +17,11 @@ def _section() -> str:
 
 def test_newest_first_and_head():
     heads = [h for h in TEXT.splitlines() if h.startswith("## ")]
-    assert heads[8].startswith(HEAD)
-    assert heads[9].startswith("## Stem-aware key-term grounding (2026-12-04)")
+    assert heads[9].startswith(HEAD)
+    assert heads[10].startswith("## Stem-aware key-term grounding (2026-12-04)")
     o = A["outside"]
     assert (f"catches {A['recall']['pooled']:.3f} of fresh short secrets but flags {o['n_flagged']} of "
-            f"{o['n_tokens']} outside short tokens (budget 5%), so `RANDOM_TOKEN_SHORT` ships off") in heads[8]
+            f"{o['n_tokens']} outside short tokens (budget 5%), so `RANDOM_TOKEN_SHORT` ships off") in heads[9]
 
 
 def test_table():

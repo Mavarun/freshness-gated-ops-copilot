@@ -22,11 +22,11 @@ def _caught(p, k):
 
 def test_newest_first_and_head():
     heads = [h for h in TEXT.splitlines() if h.startswith("## ")]
-    assert heads[4].startswith(HEAD)
-    assert heads[5].startswith("## Known-name stems on top of the cued rule (2026-12-09)")
+    assert heads[5].startswith(HEAD)
+    assert heads[6].startswith("## Known-name stems on top of the cued rule (2026-12-09)")
     p1, b = A["cued"], A["benign"]
     assert (f"catches {_caught(p1, 'v4'):,} of {p1['n']:,} cued pastes but changes {len(b['v4'])} of {b['n']} fresh "
-            f"benign cued sentences (budget 3), so `CUED_SHORT_TOKEN_V4` ships off") in heads[4]
+            f"benign cued sentences (budget 3), so `CUED_SHORT_TOKEN_V4` ships off") in heads[5]
 
 
 def test_design_numbers():
