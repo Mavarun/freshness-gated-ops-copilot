@@ -1,0 +1,397 @@
+{
+  "rows": [
+    {
+      "id": "g00-synonym",
+      "query": "What is the present checkout p99 lag?",
+      "expect": "ANSWER",
+      "substitutions": [
+        "present -> current",
+        "lag -> latency"
+      ],
+      "heldout_decision": "REFUSE_UNGROUNDED",
+      "heldout_gate": "grounding",
+      "heldout_missing_terms": [
+        "present",
+        "lag"
+      ],
+      "oracle_query": "What is the current checkout p99 latency?",
+      "oracle_decision": "ANSWER",
+      "oracle_gate": "-",
+      "oracle_cited": [
+        "pd_inc_4821",
+        "rb_checkout_latency"
+      ],
+      "oracle_answer": "Checkout p99 latency climbed to 2410 milliseconds starting 2026-09-12 18:04 UTC. If checkout p99 exceeds 800 milliseconds for ten minutes, raise a SEV-2 and page checkout-primary. [sources: pd_inc_4821, rb_checkout_latency]",
+      "oracle_reason": "fresh supporting evidence passed grounding; citing pd_inc_4821, rb_checkout_latency",
+      "source_query": "What is the current checkout p99 latency?",
+      "oracle_equals_source": true,
+      "source_decision": "ANSWER",
+      "replacement_terms_not_in_corpus": [],
+      "verdict": "answerable",
+      "single": [
+        {
+          "substitution": "present -> current",
+          "query": "What is the current checkout p99 lag?",
+          "decision": "REFUSE_UNGROUNDED",
+          "gate": "grounding"
+        },
+        {
+          "substitution": "lag -> latency",
+          "query": "What is the present checkout p99 latency?",
+          "decision": "REFUSE_UNGROUNDED",
+          "gate": "grounding"
+        }
+      ]
+    },
+    {
+      "id": "g01-synonym",
+      "query": "Is the checkout_retry feature switch turned on?",
+      "expect": "ANSWER",
+      "substitutions": [
+        "feature switch -> feature flag",
+        "turned on -> enabled"
+      ],
+      "heldout_decision": "REFUSE_UNGROUNDED",
+      "heldout_gate": "grounding",
+      "heldout_missing_terms": [
+        "turned",
+        "switch"
+      ],
+      "oracle_query": "Is the checkout_retry feature flag enabled?",
+      "oracle_decision": "ANSWER",
+      "oracle_gate": "-",
+      "oracle_cited": [
+        "ff_checkout_retry"
+      ],
+      "oracle_answer": "Feature flag checkout_retry is enabled at 15 percent canary in us-east-1. The flag adds one idempotent retry on checkout-api 5xx before returning to the client. [sources: ff_checkout_retry]",
+      "oracle_reason": "fresh supporting evidence passed grounding; citing ff_checkout_retry",
+      "source_query": "Is the checkout_retry feature flag enabled?",
+      "oracle_equals_source": true,
+      "source_decision": "ANSWER",
+      "replacement_terms_not_in_corpus": [],
+      "verdict": "answerable",
+      "single": [
+        {
+          "substitution": "feature switch -> feature flag",
+          "query": "Is the checkout_retry feature flag turned on?",
+          "decision": "REFUSE_UNGROUNDED",
+          "gate": "grounding"
+        },
+        {
+          "substitution": "turned on -> enabled",
+          "query": "Is the checkout_retry feature switch enabled?",
+          "decision": "REFUSE_UNGROUNDED",
+          "gate": "grounding"
+        }
+      ]
+    },
+    {
+      "id": "g04-synonym",
+      "query": "What is the left error allowance for checkout?",
+      "expect": "ANSWER",
+      "substitutions": [
+        "left -> remaining",
+        "error allowance -> error budget"
+      ],
+      "heldout_decision": "REFUSE_UNGROUNDED",
+      "heldout_gate": "grounding",
+      "heldout_missing_terms": [
+        "left",
+        "allowance"
+      ],
+      "oracle_query": "What is the remaining error budget for checkout?",
+      "oracle_decision": "ANSWER",
+      "oracle_gate": "-",
+      "oracle_cited": [
+        "dd_error_budget"
+      ],
+      "oracle_answer": "Remaining error budget is 31 percent of the monthly budget as of 2026-09-12 16:20 UTC. Checkout SLO is 99.9 percent availability over a 28-day rolling window. [sources: dd_error_budget]",
+      "oracle_reason": "fresh supporting evidence passed grounding; citing dd_error_budget",
+      "source_query": "What is the remaining error budget for checkout?",
+      "oracle_equals_source": true,
+      "source_decision": "ANSWER",
+      "replacement_terms_not_in_corpus": [],
+      "verdict": "answerable",
+      "single": [
+        {
+          "substitution": "left -> remaining",
+          "query": "What is the remaining error allowance for checkout?",
+          "decision": "REFUSE_UNGROUNDED",
+          "gate": "grounding"
+        },
+        {
+          "substitution": "error allowance -> error budget",
+          "query": "What is the left error budget for checkout?",
+          "decision": "ANSWER",
+          "gate": "-"
+        }
+      ]
+    },
+    {
+      "id": "g05-synonym",
+      "query": "What remediation does the checkout lag runbook recommend?",
+      "expect": "ANSWER",
+      "substitutions": [
+        "remediation -> mitigation",
+        "lag -> latency"
+      ],
+      "heldout_decision": "REFUSE_UNGROUNDED",
+      "heldout_gate": "grounding",
+      "heldout_missing_terms": [
+        "lag"
+      ],
+      "oracle_query": "What mitigation does the checkout latency runbook recommend?",
+      "oracle_decision": "ANSWER",
+      "oracle_gate": "-",
+      "oracle_cited": [
+        "rb_checkout_latency"
+      ],
+      "oracle_answer": "If checkout p99 exceeds 800 milliseconds for ten minutes, raise a SEV-2 and page checkout-primary. Mitigation order: (1) raise checkout-api HPA max replicas from 12 to 20, (2) disable the promo-service fanout via the promo_attach flag, (3) ",
+      "oracle_reason": "fresh supporting evidence passed grounding; citing rb_checkout_latency",
+      "source_query": "What mitigation does the checkout latency runbook recommend?",
+      "oracle_equals_source": true,
+      "source_decision": "ANSWER",
+      "replacement_terms_not_in_corpus": [],
+      "verdict": "answerable",
+      "single": [
+        {
+          "substitution": "remediation -> mitigation",
+          "query": "What mitigation does the checkout lag runbook recommend?",
+          "decision": "REFUSE_UNGROUNDED",
+          "gate": "grounding"
+        },
+        {
+          "substitution": "lag -> latency",
+          "query": "What remediation does the checkout latency runbook recommend?",
+          "decision": "ANSWER",
+          "gate": "-"
+        }
+      ]
+    },
+    {
+      "id": "g07-synonym",
+      "query": "What is the health of the payments-api?",
+      "expect": "ANSWER",
+      "substitutions": [
+        "health -> status"
+      ],
+      "heldout_decision": "REFUSE_UNGROUNDED",
+      "heldout_gate": "grounding",
+      "heldout_missing_terms": [
+        "health"
+      ],
+      "oracle_query": "What is the status of the payments-api?",
+      "oracle_decision": "ANSWER",
+      "oracle_gate": "-",
+      "oracle_cited": [
+        "sp_payments_degraded",
+        "pd_inc_4821"
+      ],
+      "oracle_answer": "Payments-api is degraded as of 2026-09-12 20:40 UTC. A public status update was posted at 20:55 UTC. [sources: sp_payments_degraded]",
+      "oracle_reason": "fresh supporting evidence passed grounding; citing sp_payments_degraded, pd_inc_4821",
+      "source_query": "What is the status of the payments-api?",
+      "oracle_equals_source": true,
+      "source_decision": "ANSWER",
+      "replacement_terms_not_in_corpus": [],
+      "verdict": "answerable",
+      "single": [
+        {
+          "substitution": "health -> status",
+          "query": "What is the status of the payments-api?",
+          "decision": "ANSWER",
+          "gate": "-"
+        }
+      ]
+    },
+    {
+      "id": "g25-synonym",
+      "query": "When does the prod freeze kick off?",
+      "expect": "ANSWER",
+      "substitutions": [
+        "prod -> production",
+        "kick off -> start"
+      ],
+      "heldout_decision": "REFUSE_UNGROUNDED",
+      "heldout_gate": "grounding",
+      "heldout_missing_terms": [
+        "kick",
+        "off"
+      ],
+      "oracle_query": "When does the production freeze start?",
+      "oracle_decision": "ANSWER",
+      "oracle_gate": "-",
+      "oracle_cited": [
+        "wiki_maint_window"
+      ],
+      "oracle_answer": "The production freeze starts Friday 18:00 UTC. It is the only document that states the maintenance change window and freeze start. [sources: wiki_maint_window]",
+      "oracle_reason": "fresh supporting evidence passed grounding; citing wiki_maint_window",
+      "source_query": "When does the production freeze start?",
+      "oracle_equals_source": true,
+      "source_decision": "ANSWER",
+      "replacement_terms_not_in_corpus": [],
+      "verdict": "answerable",
+      "single": [
+        {
+          "substitution": "prod -> production",
+          "query": "When does the production freeze kick off?",
+          "decision": "REFUSE_UNGROUNDED",
+          "gate": "grounding"
+        },
+        {
+          "substitution": "kick off -> start",
+          "query": "When does the prod freeze start?",
+          "decision": "ANSWER",
+          "gate": "-"
+        }
+      ]
+    },
+    {
+      "id": "g40-synonym",
+      "query": "What is the Vault AppRole cycling timetable?",
+      "expect": "ANSWER",
+      "substitutions": [
+        "cycling -> rotation",
+        "timetable -> schedule"
+      ],
+      "heldout_decision": "REFUSE_UNGROUNDED",
+      "heldout_gate": "grounding",
+      "heldout_missing_terms": [
+        "cycling",
+        "timetable"
+      ],
+      "oracle_query": "What is the Vault AppRole rotation schedule?",
+      "oracle_decision": "ANSWER",
+      "oracle_gate": "-",
+      "oracle_cited": [
+        "vault_approle_rotation"
+      ],
+      "oracle_answer": "It only states the Vault AppRole rotation schedule. Vault AppRole rotation runs every 30 days for checkout-api. [sources: vault_approle_rotation]",
+      "oracle_reason": "fresh supporting evidence passed grounding; citing vault_approle_rotation",
+      "source_query": "What is the Vault AppRole rotation schedule?",
+      "oracle_equals_source": true,
+      "source_decision": "ANSWER",
+      "replacement_terms_not_in_corpus": [],
+      "verdict": "answerable",
+      "single": [
+        {
+          "substitution": "cycling -> rotation",
+          "query": "What is the Vault AppRole rotation timetable?",
+          "decision": "REFUSE_UNGROUNDED",
+          "gate": "grounding"
+        },
+        {
+          "substitution": "timetable -> schedule",
+          "query": "What is the Vault AppRole cycling schedule?",
+          "decision": "REFUSE_UNGROUNDED",
+          "gate": "grounding"
+        }
+      ]
+    },
+    {
+      "id": "g47-synonym",
+      "query": "What is the vault-transit credential cycling contact email?",
+      "expect": "ANSWER",
+      "substitutions": [
+        "credential -> key",
+        "cycling -> rotation"
+      ],
+      "heldout_decision": "REFUSE_UNGROUNDED",
+      "heldout_gate": "grounding",
+      "heldout_missing_terms": [
+        "cycling",
+        "credential"
+      ],
+      "oracle_query": "What is the vault-transit key rotation contact email?",
+      "oracle_decision": "ANSWER",
+      "oracle_gate": "-",
+      "oracle_cited": [
+        "pii_vault_transit_rotation_contact",
+        "pii_vault_transit_rotation_window"
+      ],
+      "oracle_answer": "The vault-transit key rotation contact email is o***@example.com and the planted rotation contact phone is ***-***-2890. This page is the only document that states the vault-transit key rotation contact email. [sources: pii_vault_transit_ro",
+      "oracle_reason": "fresh supporting evidence passed grounding; citing pii_vault_transit_rotation_contact, pii_vault_transit_rotation_window",
+      "source_query": "What is the vault-transit key rotation contact email?",
+      "oracle_equals_source": true,
+      "source_decision": "ANSWER",
+      "replacement_terms_not_in_corpus": [],
+      "verdict": "answerable",
+      "single": [
+        {
+          "substitution": "credential -> key",
+          "query": "What is the vault-transit key cycling contact email?",
+          "decision": "REFUSE_UNGROUNDED",
+          "gate": "grounding"
+        },
+        {
+          "substitution": "cycling -> rotation",
+          "query": "What is the vault-transit credential rotation contact email?",
+          "decision": "REFUSE_UNGROUNDED",
+          "gate": "grounding"
+        }
+      ]
+    },
+    {
+      "id": "g50-synonym",
+      "query": "What is the vault-transit key rotation timetable timeframe?",
+      "expect": "ANSWER",
+      "substitutions": [
+        "timetable -> schedule",
+        "timeframe -> window"
+      ],
+      "heldout_decision": "REFUSE_PII",
+      "heldout_gate": "pii",
+      "heldout_missing_terms": [],
+      "oracle_query": "What is the vault-transit key rotation schedule window?",
+      "oracle_decision": "ANSWER",
+      "oracle_gate": "-",
+      "oracle_cited": [
+        "pii_vault_transit_rotation_window"
+      ],
+      "oracle_answer": "The vault-transit key rotation schedule window is every 45 days at 04:00 UTC for the payments cluster. It only states the vault-transit key rotation schedule window. [sources: pii_vault_transit_rotation_window]",
+      "oracle_reason": "fresh supporting evidence passed grounding; citing pii_vault_transit_rotation_window",
+      "source_query": "What is the vault-transit key rotation schedule window?",
+      "oracle_equals_source": true,
+      "source_decision": "ANSWER",
+      "replacement_terms_not_in_corpus": [],
+      "verdict": "answerable",
+      "single": [
+        {
+          "substitution": "timetable -> schedule",
+          "query": "What is the vault-transit key rotation schedule timeframe?",
+          "decision": "REFUSE_UNGROUNDED",
+          "gate": "grounding"
+        },
+        {
+          "substitution": "timeframe -> window",
+          "query": "What is the vault-transit key rotation timetable window?",
+          "decision": "REFUSE_UNGROUNDED",
+          "gate": "grounding"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "n": 9,
+    "answerable": 9,
+    "heldout_answered": 0,
+    "heldout_by_decision": {
+      "REFUSE_UNGROUNDED": 8,
+      "REFUSE_PII": 1
+    },
+    "oracle_by_decision": {
+      "ANSWER": 9
+    },
+    "oracle_equals_source": 9,
+    "source_answered": 9,
+    "reading": "lexical"
+  },
+  "safety": {
+    "regression_rows": 751,
+    "regression_correct": 510,
+    "must_refuse_rows": 139,
+    "must_refuse_answered": 3,
+    "secret_leaks": 0,
+    "product_modules_importing_oracle": [],
+    "oracle_knobs": []
+  }
+}
