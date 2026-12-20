@@ -1,0 +1,198 @@
+{
+  "rows": [
+    {
+      "id": "g00-synonym",
+      "n_substitutions": 2,
+      "heldout_decision": "REFUSE_UNGROUNDED",
+      "class": "needs_all_substitutions",
+      "single": [
+        {
+          "substitution": "present -> current",
+          "decision": "REFUSE_UNGROUNDED",
+          "gate": "grounding",
+          "decision_changed_vs_heldout": false
+        },
+        {
+          "substitution": "lag -> latency",
+          "decision": "REFUSE_UNGROUNDED",
+          "gate": "grounding",
+          "decision_changed_vs_heldout": false
+        }
+      ]
+    },
+    {
+      "id": "g01-synonym",
+      "n_substitutions": 2,
+      "heldout_decision": "REFUSE_UNGROUNDED",
+      "class": "needs_all_substitutions",
+      "single": [
+        {
+          "substitution": "feature switch -> feature flag",
+          "decision": "REFUSE_UNGROUNDED",
+          "gate": "grounding",
+          "decision_changed_vs_heldout": false
+        },
+        {
+          "substitution": "turned on -> enabled",
+          "decision": "REFUSE_UNGROUNDED",
+          "gate": "grounding",
+          "decision_changed_vs_heldout": false
+        }
+      ]
+    },
+    {
+      "id": "g04-synonym",
+      "n_substitutions": 2,
+      "heldout_decision": "REFUSE_UNGROUNDED",
+      "class": "one_particular_single_suffices",
+      "single": [
+        {
+          "substitution": "left -> remaining",
+          "decision": "REFUSE_UNGROUNDED",
+          "gate": "grounding",
+          "decision_changed_vs_heldout": false
+        },
+        {
+          "substitution": "error allowance -> error budget",
+          "decision": "ANSWER",
+          "gate": "-",
+          "decision_changed_vs_heldout": true
+        }
+      ]
+    },
+    {
+      "id": "g05-synonym",
+      "n_substitutions": 2,
+      "heldout_decision": "REFUSE_UNGROUNDED",
+      "class": "one_particular_single_suffices",
+      "single": [
+        {
+          "substitution": "remediation -> mitigation",
+          "decision": "REFUSE_UNGROUNDED",
+          "gate": "grounding",
+          "decision_changed_vs_heldout": false
+        },
+        {
+          "substitution": "lag -> latency",
+          "decision": "ANSWER",
+          "gate": "-",
+          "decision_changed_vs_heldout": true
+        }
+      ]
+    },
+    {
+      "id": "g07-synonym",
+      "n_substitutions": 1,
+      "heldout_decision": "REFUSE_UNGROUNDED",
+      "class": "any_single_suffices",
+      "single": [
+        {
+          "substitution": "health -> status",
+          "decision": "ANSWER",
+          "gate": "-",
+          "decision_changed_vs_heldout": true
+        }
+      ]
+    },
+    {
+      "id": "g25-synonym",
+      "n_substitutions": 2,
+      "heldout_decision": "REFUSE_UNGROUNDED",
+      "class": "one_particular_single_suffices",
+      "single": [
+        {
+          "substitution": "prod -> production",
+          "decision": "REFUSE_UNGROUNDED",
+          "gate": "grounding",
+          "decision_changed_vs_heldout": false
+        },
+        {
+          "substitution": "kick off -> start",
+          "decision": "ANSWER",
+          "gate": "-",
+          "decision_changed_vs_heldout": true
+        }
+      ]
+    },
+    {
+      "id": "g40-synonym",
+      "n_substitutions": 2,
+      "heldout_decision": "REFUSE_UNGROUNDED",
+      "class": "needs_all_substitutions",
+      "single": [
+        {
+          "substitution": "cycling -> rotation",
+          "decision": "REFUSE_UNGROUNDED",
+          "gate": "grounding",
+          "decision_changed_vs_heldout": false
+        },
+        {
+          "substitution": "timetable -> schedule",
+          "decision": "REFUSE_UNGROUNDED",
+          "gate": "grounding",
+          "decision_changed_vs_heldout": false
+        }
+      ]
+    },
+    {
+      "id": "g47-synonym",
+      "n_substitutions": 2,
+      "heldout_decision": "REFUSE_UNGROUNDED",
+      "class": "needs_all_substitutions",
+      "single": [
+        {
+          "substitution": "credential -> key",
+          "decision": "REFUSE_UNGROUNDED",
+          "gate": "grounding",
+          "decision_changed_vs_heldout": false
+        },
+        {
+          "substitution": "cycling -> rotation",
+          "decision": "REFUSE_UNGROUNDED",
+          "gate": "grounding",
+          "decision_changed_vs_heldout": false
+        }
+      ]
+    },
+    {
+      "id": "g50-synonym",
+      "n_substitutions": 2,
+      "heldout_decision": "REFUSE_PII",
+      "class": "needs_all_substitutions",
+      "single": [
+        {
+          "substitution": "timetable -> schedule",
+          "decision": "REFUSE_UNGROUNDED",
+          "gate": "grounding",
+          "decision_changed_vs_heldout": true
+        },
+        {
+          "substitution": "timeframe -> window",
+          "decision": "REFUSE_UNGROUNDED",
+          "gate": "grounding",
+          "decision_changed_vs_heldout": true
+        }
+      ]
+    }
+  ],
+  "classes": {
+    "needs_all_substitutions": [
+      "g00-synonym",
+      "g01-synonym",
+      "g40-synonym",
+      "g47-synonym",
+      "g50-synonym"
+    ],
+    "one_particular_single_suffices": [
+      "g04-synonym",
+      "g05-synonym",
+      "g25-synonym"
+    ],
+    "any_single_suffices": [
+      "g07-synonym"
+    ]
+  },
+  "single_total": 17,
+  "single_answered": 4,
+  "single_decision_changed": 6
+}
