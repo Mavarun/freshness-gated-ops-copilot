@@ -16,6 +16,7 @@ def _section() -> str:
 
 def test_newest_first_and_head():
     heads = [h for h in TEXT.splitlines() if h.startswith("## ")]
+    heads = heads[heads.index(next(h for h in heads if h.startswith(HEAD))):]
     assert heads[0].startswith(HEAD) and heads[1].startswith("## WordNet synset paraphrase fold (2026-12-16)")
     r, s = A["result"], A["summary"]
     assert (f"rewrites {s['rows_rewritten']['heldout_answer']} of the {r['heldout_answer']['n']} held-out ANSWER rows "

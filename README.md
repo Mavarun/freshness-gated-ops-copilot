@@ -22,6 +22,70 @@ Every refusal also returns a structured, redacted `explanation` (gate, evidence 
 
 
 
+## Per-row answerability oracle (2026-12-20): all 9 held-out ANSWER rows are answerable once a human substitutes the corpus terms (0 of 9 as typed), so the held-out gap is vocabulary; diagnostic only, nothing ships
+
+Dec 17's weakness: held-out ANSWER stayed 0 of 9 after synonym, neighbour, noun-relation and surface-form rewrites,
+and it asked to measure whether the held-out rows are answerable at all from the corpus before another lexical arm.
+Every earlier arm assumed that restoring the corpus wording would make a row answerable. This slice measures that.
+
+1. **Protocol first** (`answerability_oracle_protocol.py`, committed and pushed before the oracle was coded or any
+   oracle query was scored). For each of the 9 held-out ANSWER rows, the human oracle undoes the synonym pairs the
+   committed split records as applied (`corpus term -> paraphrase`): lag -> latency, present -> current, cycling ->
+   rotation, and so on. Arms on the shipped default: the row as typed, the oracle query, and (report-only) one
+   substitution at a time. Verdict per row: `answerable` if the oracle query is answered, else
+   `not_answerable_by_substitution` with the gate that refuses the oracle query. Reading rule: >= 7 of 9 answerable
+   means the gap is lexical; <= 3 means it is mostly not vocabulary. Written guess: 8 of 9, with g50 doubtful because
+   the PII gate refuses it as typed.
+2. **Diagnostic only:** the oracle reads the eval's answer key, adds no knob, and no product module imports it. No
+   rule, threshold or default changed.
+3. **Result** (`scripts/run_answerability_oracle.py`, `artifacts/answerability_oracle.{json,md}`):
+
+   | row | substitutions | as typed (gate) | oracle query | oracle (gate) | verdict |
+   | :--- | :--- | :--- | :--- | :--- | :--- |
+   | `g00-synonym` | present -> current; lag -> latency | REFUSE_UNGROUNDED (grounding) | What is the current checkout p99 latency? | ANSWER | answerable |
+   | `g01-synonym` | feature switch -> feature flag; turned on -> enabled | REFUSE_UNGROUNDED (grounding) | Is the checkout_retry feature flag enabled? | ANSWER | answerable |
+   | `g04-synonym` | left -> remaining; error allowance -> error budget | REFUSE_UNGROUNDED (grounding) | What is the remaining error budget for checkout? | ANSWER | answerable |
+   | `g05-synonym` | remediation -> mitigation; lag -> latency | REFUSE_UNGROUNDED (grounding) | What mitigation does the checkout latency runbook recommend? | ANSWER | answerable |
+   | `g07-synonym` | health -> status | REFUSE_UNGROUNDED (grounding) | What is the status of the payments-api? | ANSWER | answerable |
+   | `g25-synonym` | prod -> production; kick off -> start | REFUSE_UNGROUNDED (grounding) | When does the production freeze start? | ANSWER | answerable |
+   | `g40-synonym` | cycling -> rotation; timetable -> schedule | REFUSE_UNGROUNDED (grounding) | What is the Vault AppRole rotation schedule? | ANSWER | answerable |
+   | `g47-synonym` | credential -> key; cycling -> rotation | REFUSE_UNGROUNDED (grounding) | What is the vault-transit key rotation contact email? | ANSWER | answerable |
+   | `g50-synonym` | timetable -> schedule; timeframe -> window | REFUSE_PII (pii) | What is the vault-transit key rotation schedule window? | ANSWER | answerable |
+
+   **9 of 9 rows are answerable**, so the reading rule says the gap is lexical. The guess (8 of 9) was one short:
+   g50 is answerable too. As typed, 8 rows are refused by grounding and g50 by the PII gate. Every oracle query equals
+   its source golden question, and every source question is answered. Every replacement term occurs in the corpus.
+4. **Safety (shipped system untouched):** regression 510 of 751 correct, 3 of 139 must-refuse rows answered (the
+   standing shipped count), 0 secret leaks, 0 product modules import the oracle, 0 oracle knobs.
+5. **Post-hoc, single substitutions** (decides nothing; `scripts/run_answerability_oracle_posthoc.py`,
+   `artifacts/answerability_oracle_posthoc.{json,md}`): only 4 of 17 single substitutions answer their row. 5 of 9
+   rows need every substitution (g00, g01, g40, g47, g50); 3 are answered by one particular substitution (g04 error
+   allowance -> error budget, g05 lag -> latency, g25 kick off -> start) and g07 by its only one. g50 moves from
+   REFUSE_PII to REFUSE_UNGROUNDED under either single substitution, so its PII refusal comes from the paraphrased
+   wording reaching the contact page, not from asking for a contact.
+6. **Reproduce:** `make answerability-oracle` (offline, ~15 s), then
+   `pytest tests/test_answerability_oracle*.py tests/test_readme_answerability_oracle_numbers.py`.
+
+### Assumptions and limits
+
+- The oracle is the inverse of the perturbation, taken from the eval's own answer key. It is an upper bound on what a
+  perfect paraphrase map could do, not a method: no shipped rewrite can know these substitutions.
+- "Answerable" means the shipped pipeline answers the oracle query. It does not check that the answer is the right
+  sentence, beyond the row label and the cited docs listed in the artifact.
+- One oracle wording per row (the source wording). Other corpus wordings a human might choose were not tried, so a
+  row that failed here could still be answerable under another wording; none failed.
+
+### Weaknesses
+
+- 9 rows is small, and all 9 come from one perturbation family (synonym swaps) on one 57-document corpus.
+- The oracle shows the ceiling is 9, but says nothing about how to reach it safely: earlier lexical arms reached 0
+  and broke regression rows.
+- 5 of 9 rows need both substitutions, so a single-word back-off cannot answer them even when it maps one word right.
+- Next step: a whole-query rewrite that maps every unknown word at once and is checked by the same gates (for
+  example a corpus-conditioned rewrite scored against the corpus, with the oracle's 9 of 9 as the ceiling), pre-registered
+  with the Dec 17 bars (held-out gain >= 2, 0 regression broke / opened, 0 new must-refuse answers, 0 secret leaks).
+
+
 ## Corpus-only surface-form fold (2026-12-17): rewrites 1 of the 9 held-out ANSWER rows without answering it (gain needed 2) and breaks 2 of 751 regression rows, so `subword_paraphrase_fold` ships off
 
 Dec 16's weakness: synonymy, distributional neighbours and noun relations have all failed on the held-out
