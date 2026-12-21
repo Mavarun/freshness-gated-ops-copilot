@@ -383,6 +383,9 @@ class CopilotConfig:
     # if the unchanged shipped gates answer it (whole_query_rewrite.py). Other refusals, including PII,
     # canary, stale and disagreement, are never rewritten. Protocol: whole_query_rewrite_protocol.py
     # (pre-registered 2026-12-21).
+    # Ships False (2026-12-21, artifacts/whole_query_rewrite.json): B1 passes (held-out ANSWER 0 -> 7 of 9),
+    # but B2 fails (102 broke / 105 opened of 751), B3 fails (20 new must-refuse answers of 139) and B5 fails
+    # (dev10 3 broke / 3 opened); B4 holds (0 secrets).
     whole_query_rewrite: bool = False
     # Canary / PII scan on ungrounded refusals (off). Grounding refuses before the
     # canary and PII gates see a draft, so since the Nov 17 non-key ship a page with a
