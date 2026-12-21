@@ -377,6 +377,13 @@ class CopilotConfig:
     # held-out row rewritten, second -> secondary), B2 2 of 751 regression rows break (launch ->
     # launchdarkly, datastore -> data store); B3 (new answers only), B4 and B5 hold.
     subword_paraphrase_fold: bool = False
+    # Corpus-conditioned whole-query rewrite (off): when the shipped pipeline refuses a query as
+    # ungrounded or without evidence, every unsupported span is replaced together with corpus wording
+    # chosen by the corpus score of the whole rewritten query, and the rewritten query is answered only
+    # if the unchanged shipped gates answer it (whole_query_rewrite.py). Other refusals, including PII,
+    # canary, stale and disagreement, are never rewritten. Protocol: whole_query_rewrite_protocol.py
+    # (pre-registered 2026-12-21).
+    whole_query_rewrite: bool = False
     # Canary / PII scan on ungrounded refusals (off). Grounding refuses before the
     # canary and PII gates see a draft, so since the Nov 17 non-key ship a page with a
     # planted canary or a secret can get the generic grounding refusal and advice.

@@ -55,6 +55,8 @@ from ops_copilot.gloss_sense import GlossSenseBackoff
 from ops_copilot.noun_gloss_sense import NounGlossSenseBackoff
 from ops_copilot.datamuse_senses import DatamuseSense
 from ops_copilot.subword_fold import SubwordFold
+from ops_copilot.whole_query_rewrite import WholeQueryRewriter
+from ops_copilot.whole_query_rewrite_protocol import TRIGGER_DECISIONS
 from ops_copilot.wordnet_fold import WordNetFold
 from ops_copilot.wordnet_senses import ChainedNounSense, WordNetNounSense
 from ops_copilot.resource_agreement import AgreementSense
@@ -196,6 +198,11 @@ class Copilot:
         # Dec 17 (subword_fold_protocol.py): unknown words that are corpus words spelled
         # another way (joined, abbreviated, compound) are rewritten before any gate.
         self.subword_fold = SubwordFold(texts) if self.config.subword_paraphrase_fold else None
+        # Dec 21 (whole_query_rewrite_protocol.py): after the shipped gates refuse a query as
+        # ungrounded or without evidence, map every unsupported span at once (whole_query_rewrite.py).
+        self.whole_query_rewriter = (
+            WholeQueryRewriter(self.corpus.docs) if self.config.whole_query_rewrite else None
+        )
         self.wordnet_noun = (
             WordNetNounSense(
                 max_path=self.config.wordnet_max_path,
@@ -454,6 +461,37 @@ class Copilot:
         )
 
     def ask(self, query: str, *, session_id: str | None = None) -> CopilotResult:
+        result = self._ask_shipped(query, session_id=session_id)
+        if self.whole_query_rewriter is not None:
+            result = self._whole_query_rewrite(query, result)
+        return result
+
+    def _whole_query_rewrite(self, query: str, result: CopilotResult) -> CopilotResult:
+        """Dec 21 whole-query rewrite: only an ungrounded / no-evidence refusal is rewritten, and the
+        rewritten query is returned only when the unchanged shipped gates answer it."""
+        if result.decision.value not in TRIGGER_DECISIONS:
+            return result
+        missing = (result.explanation or {}).get("missing_terms") or []
+        rw = self.whole_query_rewriter.rewrite(query, missing)
+        if not rw.changed:
+            return result
+        from dataclasses import replace as _replace
+
+        if getattr(self, "_whole_query_verifier", None) is None:
+            self._whole_query_verifier = Copilot(
+                corpus=self.corpus, config=_replace(self.config, whole_query_rewrite=False)
+            )
+        rewritten = self._whole_query_verifier.ask(rw.text)
+        if rewritten.decision.value != "ANSWER":
+            return result
+        rewritten.explanation = {
+            **(rewritten.explanation or {}),
+            "rewritten_from": query,
+            "rewrite_mappings": [list(m) for m in rw.mappings],
+        }
+        return rewritten
+
+    def _ask_shipped(self, query: str, *, session_id: str | None = None) -> CopilotResult:
         started = time.perf_counter()
         cfg = self.config
         if self.wordnet_fold is not None:
