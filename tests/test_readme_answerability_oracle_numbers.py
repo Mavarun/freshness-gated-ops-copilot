@@ -18,6 +18,7 @@ def _section() -> str:
 
 def test_newest_first_and_head():
     heads = [h for h in TEXT.splitlines() if h.startswith("## ")]
+    heads = heads[heads.index(next(h for h in heads if h.startswith(HEAD))):]
     assert heads[0].startswith(HEAD) and heads[1].startswith("## Corpus-only surface-form fold (2026-12-17)")
     s = A["summary"]
     assert (f"all {s['answerable']} held-out ANSWER rows are answerable once a human substitutes the corpus terms "
