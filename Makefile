@@ -429,3 +429,6 @@ answerability-oracle:
 
 answerability-oracle-posthoc:
 	python scripts/run_answerability_oracle_posthoc.py
+
+whole-query-rewrite:
+	python scripts/run_whole_query_rewrite_protocol.py
