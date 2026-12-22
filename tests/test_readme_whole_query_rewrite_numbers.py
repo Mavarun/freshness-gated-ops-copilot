@@ -18,6 +18,7 @@ def _section() -> str:
 
 def test_newest_first_and_head():
     heads = [h for h in TEXT.splitlines() if h.startswith("## ")]
+    heads = heads[heads.index(next(h for h in heads if h.startswith(HEAD))):]
     assert heads[0].startswith(HEAD) and heads[1].startswith("## Per-row answerability oracle (2026-12-20)")
     h = S["heldout_answer"]
     assert (f"answers {h['rewrite']} of the {h['n']} held-out ANSWER rows ({h['shipped']} as shipped) but breaks "

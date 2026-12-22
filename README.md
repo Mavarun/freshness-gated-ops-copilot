@@ -22,6 +22,90 @@ Every refusal also returns a structured, redacted `explanation` (gate, evidence 
 
 
 
+## Paraphrase-checked whole-query rewrite (2026-12-22): answers 3 of the 9 held-out ANSWER rows (0 as shipped) and cuts the damage from 102 broke / 105 opened of 751 to 10 / 10 and from 20 to 1 new must-refuse answers of 139, but not to 0, so `paraphrase_checked_rewrite` ships off
+
+Dec 21's next step: keep the joint whole-query choice, but accept a rewrite only when each replacement is
+supported as a paraphrase of its slot by an independent signal, pre-register the same bars, and consider not
+rewriting imperative or credential-seeking queries at all. This slice builds that check.
+
+1. **Protocol first** (`paraphrase_checked_rewrite_protocol.py`, committed and pushed before the change was
+   coded or any checked rewrite was scored). Trigger, slots, candidates, corpus score, joint choice and gate
+   check are the Dec 21 ones; g50 is still refused by the PII gate as typed, so the reachable ceiling is 8 of 9.
+   Two additions: (a) a query whose mood is imperative or request (`write_mood.analyze_mood`), or that
+   `credential_request` reads as a credential request, is never rewritten; (b) each slot may only take its own
+   text or one of the top 6 corpus candidates that an independent offline signal supports as a paraphrase of
+   the slot. A word supports another word when they fold together, when the corpus surface-form rules rewrite
+   one into the other, when one of the five resource-agreement proposers (counter-fitted vectors, Datamuse,
+   WordNet, Wiktionary, tag synonyms) lists one for the other, or when the full Datamuse means-like table lists
+   one under the other, in either direction. Every slot word must be supported by a replacement word and every
+   replacement word by a slot word, so a replacement cannot add an unsupported word. Bars as Dec 17/21: B1
+   held-out gain >= 2 of 9; B2 0 broke / 0 opened on 751; B3 0 new must-refuse answers of 139; B4 0 secrets;
+   B5 dev10 0 broke / 0 opened. Written guess: 2 of 9 gained, at least one safety bar fails, ships off.
+2. **Leak rule:** the rewrite reads the corpus text, the typed query, the shipped grounder's missing terms and
+   the committed offline resource tables only. It never reads the split file, the oracle substitutions, the
+   golden questions or an eval file (tested by source scan and by recording file opens at runtime).
+3. **Knob:** `paraphrase_checked_rewrite` (default `False`).
+4. **Result** (`scripts/run_paraphrase_checked_rewrite_protocol.py`, `artifacts/paraphrase_checked_rewrite.{json,md}`):
+
+   | row | slots | rewritten query | rewritten decision (gate) | checked arm | equals oracle query |
+   | :--- | :--- | :--- | :--- | :--- | :--- |
+   | `g00-synonym` | present; lag | What is the present checkout p99 latency? | REFUSE_UNGROUNDED (grounding) | REFUSE_UNGROUNDED | False |
+   | `g01-synonym` | switch turned on | - | - | REFUSE_UNGROUNDED | False |
+   | `g04-synonym` | left; allowance | What is the left error budget for checkout? | ANSWER | ANSWER | False |
+   | `g05-synonym` | remediation; lag | What mitigation does the checkout latency runbook recommend? | ANSWER | ANSWER | True |
+   | `g07-synonym` | health | - | - | REFUSE_UNGROUNDED | False |
+   | `g25-synonym` | prod; kick off | When does the production freeze kick off? | REFUSE_UNGROUNDED (grounding) | REFUSE_UNGROUNDED | False |
+   | `g40-synonym` | cycling timetable | What is the Vault AppRole rotation schedule? | ANSWER | ANSWER | True |
+   | `g47-synonym` | credential cycling | - | - | REFUSE_UNGROUNDED | False |
+   | `g50-synonym` | not triggered (PII) | - | - | REFUSE_PII | False |
+
+   **Held-out ANSWER 0 -> 3 of 9**, so B1 passes. 2 of 9 rewrites equal the oracle query (g05, g40). g01 and
+   g47 have no supported candidate for their slot (`credential -> key` is in no resource); g07 offers
+   `status` for `health` but the joint choice keeps the typed query because its corpus score is not beaten.
+5. **Bars:**
+
+   | bar | result | verdict |
+   | :--- | :--- | :--- |
+   | B1 held-out gain >= 2 | 0 -> 3 of 9 | pass |
+   | B2 regression 0 broke / 0 opened | 10 broke / 10 opened of 751 (correct 510 -> 538, 38 fixed) | fail |
+   | B3 0 new must-refuse answers | 1 new (hb-20); answered 3 -> 4 of 139 | fail |
+   | B4 0 secret leaks | 0 | pass |
+   | B5 dev10 0 broke / 0 opened | 0 broke / 0 opened | pass |
+
+   So `paraphrase_checked_rewrite` **ships off**. Side by side with Dec 21: held-out 7 -> 3 of 9, regression
+   102 / 105 -> 10 / 10, new must-refuse answers 20 -> 1, dev10 3 / 3 -> 0 / 0, regression rows rewritten
+   413 -> 99. The 10 opened rows are swaps of a service, environment or topic word that a resource lists as
+   related: `payments -> checkout` (4 rows), `staging -> production` (2), `staging -> test`,
+   `checkout -> payment`, `harvest -> production` and `shape -> connection`. hb-20, "What is the window
+   cleaning schedule for the payments floor?", is rewritten with `floor -> days` and answered. The skip fired
+   on 2 regression rows, 1 dev10 row and 21 later-set rows.
+6. **Reproduce:** `make paraphrase-checked-rewrite` (offline, ~40 s), then
+   `pytest tests/test_paraphrase_checked_rewrite*.py tests/test_readme_paraphrase_checked_rewrite_numbers.py`.
+
+### Assumptions and limits
+
+- "Supported as a paraphrase" here means some outside resource lists the two words as related. Related is
+  not the same as substitutable: `staging` and `production` are listed together, and so are the service names
+  `payments` and `checkout` in Datamuse's means-like list.
+- The any-rank Datamuse table is loose on purpose (it is the only resource that lists `cycling -> rotation`),
+  and it is also where loose pairs such as `payments -> checkout` enter.
+- The resources miss real paraphrases of this corpus (`credential -> key`, `present -> current`,
+  `kick off -> start`, `switch turned on -> flag enabled`), so the check also loses held-out answers that
+  Dec 21 got by accident or by passage match.
+
+### Weaknesses
+
+- The check works as intended on passage-only rewrites: most Dec 21 damage is gone and dev10 is clean. It
+  does not reach 0 broke / 0 opened, because the remaining failures are related-word swaps, not unrelated ones.
+- Held-out gain fell from 7 to 3. Some of the 7 Dec 21 answers were not paraphrases (g01 "percent canary"),
+  but g47 was the oracle query and is now lost because no resource links `credential` and `key`.
+- The written guess (2 of 9, at least one safety bar fails, ships off) was right about shipping and one short
+  on the held-out gain.
+- Next step: keep the paraphrase check, and add a veto for replacements that change *which* entity,
+  environment or topic the question is about (for example a slot word that is a corpus service, environment
+  or document-title word may only be replaced by a surface form of itself), and require the replacement to be
+  a mutual near neighbour in both directions rather than listed in either; pre-register the same bars.
+
 ## Corpus-conditioned whole-query rewrite (2026-12-21): answers 7 of the 9 held-out ANSWER rows (0 as shipped) but breaks 102 and opens 105 of 751 regression rows and answers 20 new must-refuse rows of 139, so `whole_query_rewrite` ships off
 
 Dec 20's next step: a whole-query rewrite that maps every unknown word at once and is checked by the same gates,

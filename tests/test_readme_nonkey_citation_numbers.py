@@ -22,11 +22,11 @@ def _j(name: str) -> dict:
 
 def test_it_follows_the_hazard_section():
     heads = [h for h in (ROOT / "README.md").read_text(encoding="utf-8").splitlines() if h.startswith("## ")]
-    assert heads[17].startswith("## Hazard scan floor and duplicate-question paraphrases (2026-11-23)")
-    assert heads[18].startswith("## Contact-channel authorization (2026-11-21)")
-    assert heads[19].startswith("## Hazard scan scope (2026-11-20, second slice)")
-    assert heads[20].startswith("## Hazard scan on ungrounded refusals (2026-11-20)")
-    assert heads[21].startswith(HEAD)
+    assert heads[18].startswith("## Hazard scan floor and duplicate-question paraphrases (2026-11-23)")
+    assert heads[19].startswith("## Contact-channel authorization (2026-11-21)")
+    assert heads[20].startswith("## Hazard scan scope (2026-11-20, second slice)")
+    assert heads[21].startswith("## Hazard scan on ungrounded refusals (2026-11-20)")
+    assert heads[22].startswith(HEAD)
 
 
 def test_headline_and_ship_call():
