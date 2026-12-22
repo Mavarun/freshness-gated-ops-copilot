@@ -56,6 +56,7 @@ from ops_copilot.noun_gloss_sense import NounGlossSenseBackoff
 from ops_copilot.datamuse_senses import DatamuseSense
 from ops_copilot.subword_fold import SubwordFold
 from ops_copilot.whole_query_rewrite import WholeQueryRewriter
+from ops_copilot.paraphrase_checked_rewrite import ParaphraseCheckedRewriter
 from ops_copilot.whole_query_rewrite_protocol import TRIGGER_DECISIONS
 from ops_copilot.wordnet_fold import WordNetFold
 from ops_copilot.wordnet_senses import ChainedNounSense, WordNetNounSense
@@ -202,6 +203,11 @@ class Copilot:
         # ungrounded or without evidence, map every unsupported span at once (whole_query_rewrite.py).
         self.whole_query_rewriter = (
             WholeQueryRewriter(self.corpus.docs) if self.config.whole_query_rewrite else None
+        )
+        # Dec 22 (paraphrase_checked_rewrite_protocol.py): the same rewrite, accepted only when each
+        # replacement is a supported paraphrase of its slot (paraphrase_checked_rewrite.py).
+        self.paraphrase_checked_rewriter = (
+            ParaphraseCheckedRewriter(self.corpus.docs) if self.config.paraphrase_checked_rewrite else None
         )
         self.wordnet_noun = (
             WordNetNounSense(
@@ -464,6 +470,8 @@ class Copilot:
         result = self._ask_shipped(query, session_id=session_id)
         if self.whole_query_rewriter is not None:
             result = self._whole_query_rewrite(query, result)
+        if self.paraphrase_checked_rewriter is not None:
+            result = self._paraphrase_checked_rewrite(query, result)
         return result
 
     def _whole_query_rewrite(self, query: str, result: CopilotResult) -> CopilotResult:
@@ -488,6 +496,33 @@ class Copilot:
             **(rewritten.explanation or {}),
             "rewritten_from": query,
             "rewrite_mappings": [list(m) for m in rw.mappings],
+        }
+        return rewritten
+
+    def _paraphrase_checked_rewrite(self, query: str, result: CopilotResult) -> CopilotResult:
+        """Dec 22 paraphrase-checked rewrite: only an ungrounded / no-evidence refusal is rewritten, and the
+        rewritten query is returned only when the unchanged shipped gates answer it."""
+        if result.decision.value not in TRIGGER_DECISIONS:
+            return result
+        missing = (result.explanation or {}).get("missing_terms") or []
+        rw = self.paraphrase_checked_rewriter.rewrite(query, missing)
+        if not rw.changed:
+            return result
+        from dataclasses import replace as _replace
+
+        if getattr(self, "_paraphrase_checked_verifier", None) is None:
+            self._paraphrase_checked_verifier = Copilot(
+                corpus=self.corpus,
+                config=_replace(self.config, whole_query_rewrite=False, paraphrase_checked_rewrite=False),
+            )
+        rewritten = self._paraphrase_checked_verifier.ask(rw.text)
+        if rewritten.decision.value != "ANSWER":
+            return result
+        rewritten.explanation = {
+            **(rewritten.explanation or {}),
+            "rewritten_from": query,
+            "rewrite_mappings": [list(m) for m in rw.mappings],
+            "paraphrase_checked": True,
         }
         return rewritten
 
