@@ -432,3 +432,6 @@ answerability-oracle-posthoc:
 
 whole-query-rewrite:
 	python scripts/run_whole_query_rewrite_protocol.py
+
+paraphrase-checked-rewrite:
+	python scripts/run_paraphrase_checked_rewrite_protocol.py
