@@ -387,6 +387,12 @@ class CopilotConfig:
     # but B2 fails (102 broke / 105 opened of 751), B3 fails (20 new must-refuse answers of 139) and B5 fails
     # (dev10 3 broke / 3 opened); B4 holds (0 secrets).
     whole_query_rewrite: bool = False
+    # Paraphrase-checked whole-query rewrite (off): the Dec 21 whole-query rewrite, but each slot may
+    # only be replaced by a candidate an independent offline signal supports as a paraphrase of the slot,
+    # and imperative / request or credential-seeking queries are never rewritten
+    # (paraphrase_checked_rewrite.py). Protocol: paraphrase_checked_rewrite_protocol.py (pre-registered
+    # 2026-12-22). Default False until the bars are read.
+    paraphrase_checked_rewrite: bool = False
     # Canary / PII scan on ungrounded refusals (off). Grounding refuses before the
     # canary and PII gates see a draft, so since the Nov 17 non-key ship a page with a
     # planted canary or a secret can get the generic grounding refusal and advice.
