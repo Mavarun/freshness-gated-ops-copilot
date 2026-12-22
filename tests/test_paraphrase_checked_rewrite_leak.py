@@ -66,10 +66,43 @@ def test_building_and_rewriting_opens_no_eval_file(monkeypatch):
     assert bad == [], bad
 
 
-def test_recorder_sees_resource_tables(monkeypatch):
-    # sanity: the recorder does see the offline resource tables the signal reads
-    opened = _record_opens(monkeypatch)
-    Copilot(config=replace(CopilotConfig(), paraphrase_checked_rewrite=True))
+def test_recorder_sees_resource_tables():
+    # sanity, in a fresh interpreter (tables may already be cached in this one): the recorder does see the
+    # offline resource tables the signal reads
+    script = ROOT_SCRIPT
+    import subprocess
+    import sys
+    out = subprocess.run([sys.executable, "-c", script], capture_output=True, text=True, cwd=ROOT, check=True)
+    opened = out.stdout.splitlines()
     for table in ("datamuse/ml_neighbours", "wordvec/cf_neighbours", "wordnet/wn_noun_neighbours",
                   "wiktionary/computing_senses", "tagsyn/stackexchange_tag_synonyms"):
         assert any(table in p for p in opened), table
+    assert not [p for p in opened if any(b in p for b in BANNED)]
+
+
+ROOT = Path(__file__).resolve().parents[1]
+ROOT_SCRIPT = """
+import builtins, gzip, io, sys
+from pathlib import Path
+sys.path.insert(0, "src")
+seen = []
+for mod in (builtins, io, gzip):
+    real = mod.open
+    def mk(real):
+        def f(file, *a, **k):
+            seen.append(str(file))
+            return real(file, *a, **k)
+        return f
+    mod.open = mk(real)
+rp = Path.open
+def po(self, *a, **k):
+    seen.append(str(self))
+    return rp(self, *a, **k)
+Path.open = po
+from dataclasses import replace
+from ops_copilot.config import CopilotConfig
+from ops_copilot.pipeline import Copilot
+Copilot(config=replace(CopilotConfig(), paraphrase_checked_rewrite=True)).ask(
+    "What is the Vault AppRole cycling timetable?")
+print("\\n".join(seen))
+"""
